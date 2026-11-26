@@ -1,0 +1,43 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"appcave-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"appcave-main appcave-main--padded","layout":{"type":"constrained"}} -->
+<main id="main" class="wp-block-group appcave-main appcave-main--padded">
+	<!-- wp:group {"tagName":"article","className":"appcave-article","layout":{"type":"constrained"}} -->
+	<article class="wp-block-group appcave-article">
+		<!-- wp:post-title {"level":1,"className":"appcave-page-title"} /-->
+		<!-- wp:post-date {"className":"appcave-meta"} /-->
+		<!-- wp:post-featured-image {"className":"appcave-featured"} /-->
+		<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+		<!-- wp:post-terms {"term":"category","className":"appcave-meta"} /-->
+		<!-- wp:post-terms {"term":"post_tag","className":"appcave-meta"} /-->
+	</article>
+	<!-- /wp:group -->
+
+	<!-- wp:post-navigation-link {"type":"previous","showTitle":true} /-->
+	<!-- wp:post-navigation-link {"showTitle":true} /-->
+
+	<!-- wp:comments {"className":"appcave-comments"} -->
+	<div class="wp-block-comments appcave-comments">
+		<!-- wp:comments-title /-->
+		<!-- wp:comment-template -->
+			<!-- wp:group {"layout":{"type":"default"}} -->
+			<div class="wp-block-group">
+				<!-- wp:comment-author-name /-->
+				<!-- wp:comment-date {"className":"appcave-meta"} /-->
+				<!-- wp:comment-content /-->
+				<!-- wp:comment-reply-link /-->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:comment-template -->
+		<!-- wp:comments-pagination -->
+			<!-- wp:comments-pagination-previous /-->
+			<!-- wp:comments-pagination-numbers /-->
+			<!-- wp:comments-pagination-next /-->
+		<!-- /wp:comments-pagination -->
+		<!-- wp:post-comments-form /-->
+	</div>
+	<!-- /wp:comments -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"appcave-footer"} /-->

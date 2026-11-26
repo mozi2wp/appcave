@@ -280,5 +280,15 @@
 				}
 			}
 		}
-	}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "header-simple", "title": "Header (simple)", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "footer-simple", "title": "Footer (simple)", "area": "footer" }
+	],
+	"customTemplates": [
+		{ "name": "page-no-title", "title": "Page without title", "postTypes": [ "page" ] },
+		{ "name": "page-download", "title": "Download page", "postTypes": [ "page" ] }
+	]
 }

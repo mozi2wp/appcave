@@ -3,7 +3,9 @@
  * AppCave theme setup.
  *
  * Phase 1 (tokens): base styles, dark mode, colour-mode toggle and the
- * no-flash head script. Patterns, templates and parts come in later phases.
+ * no-flash head script.
+ * Phase 2 (frame): header and footer parts, templates, skip link, navigation
+ * labels and overlay styling. Section patterns come in later phases.
  *
  * @package AppCave
  */
@@ -30,7 +32,11 @@ function appcave_version() {
  */
 function appcave_setup() {
 	load_theme_textdomain( 'appcave', get_template_directory() . '/languages' );
-	add_editor_style( 'assets/css/base.css' );
+	add_editor_style( array( 'assets/css/base.css', 'assets/css/frame.css' ) );
+
+	// The theme prints its own skip link (works without JavaScript, matches the design).
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_block_template_skip_link' );
+	remove_action( 'wp_footer', 'the_block_template_skip_link' );
 }
 add_action( 'after_setup_theme', 'appcave_setup' );
 
@@ -85,6 +91,7 @@ function appcave_enqueue_assets() {
 
 	wp_enqueue_style( 'appcave-base', $uri . '/assets/css/base.css', array(), appcave_version() );
 	wp_enqueue_style( 'appcave-dark', $uri . '/assets/css/dark.css', array( 'appcave-base' ), appcave_version() );
+	wp_enqueue_style( 'appcave-frame', $uri . '/assets/css/frame.css', array( 'appcave-base' ), appcave_version() );
 
 	wp_register_script(
 		'appcave-theme-toggle',
@@ -123,6 +130,20 @@ function appcave_register_block_styles() {
 	register_block_style(
 		'core/button',
 		array(
+			'name'  => 'small',
+			'label' => __( 'Small', 'appcave' ),
+		)
+	);
+	register_block_style(
+		'core/button',
+		array(
+			'name'  => 'ghost-small',
+			'label' => __( 'Ghost small', 'appcave' ),
+		)
+	);
+	register_block_style(
+		'core/button',
+		array(
 			'name'  => 'theme-toggle',
 			'label' => __( 'Light/dark toggle', 'appcave' ),
 		)
@@ -132,6 +153,13 @@ function appcave_register_block_styles() {
 		array(
 			'name'  => 'card',
 			'label' => __( 'Card', 'appcave' ),
+		)
+	);
+	register_block_style(
+		'core/site-title',
+		array(
+			'name'  => 'app-mark',
+			'label' => __( 'With app mark', 'appcave' ),
 		)
 	);
 }
@@ -177,3 +205,39 @@ function appcave_render_theme_toggle( $block_content, $block ) {
 	);
 }
 add_filter( 'render_block_core/button', 'appcave_render_theme_toggle', 10, 2 );
+
+/**
+ * Skip link, first thing in <body>. Every template's <main> has id="main".
+ */
+function appcave_skip_link() {
+	printf(
+		'<a class="appcave-skip-link" href="#main">%s</a>' . "\n",
+		esc_html__( 'Skip to content', 'appcave' )
+	);
+}
+add_action( 'wp_body_open', 'appcave_skip_link', 1 );
+
+/**
+ * Label each Navigation block's <nav> landmark with the block's name.
+ *
+ * The name is set in the List View ("Rename"), so every menu gets its own
+ * label ("Main", "Page sections", "Legal") without custom attributes.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_navigation_label( $block_content, $block ) {
+	$name = isset( $block['attrs']['metadata']['name'] ) ? trim( (string) $block['attrs']['metadata']['name'] ) : '';
+	if ( '' === $name ) {
+		return $block_content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	if ( $tags->next_tag( 'nav' ) ) {
+		$tags->set_attribute( 'aria-label', $name );
+		return $tags->get_updated_html();
+	}
+	return $block_content;
+}
+add_filter( 'render_block_core/navigation', 'appcave_navigation_label', 10, 2 );

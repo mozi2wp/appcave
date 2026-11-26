@@ -1,22 +1,9 @@
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-	<!-- wp:query {"queryId":1,"query":{"inherit":true},"layout":{"type":"default"}} -->
-	<div class="wp-block-query">
-		<!-- wp:post-template -->
-			<!-- wp:post-title {"isLink":true} /-->
-			<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
-		<!-- /wp:post-template -->
-		<!-- wp:query-pagination -->
-			<!-- wp:query-pagination-previous /-->
-			<!-- wp:query-pagination-numbers /-->
-			<!-- wp:query-pagination-next /-->
-		<!-- /wp:query-pagination -->
-		<!-- wp:query-no-results -->
-			<!-- wp:paragraph -->
-			<p>Nothing found.</p>
-			<!-- /wp:paragraph -->
-		<!-- /wp:query-no-results -->
-	</div>
-	<!-- /wp:query -->
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"appcave-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"appcave-main appcave-main--padded","layout":{"type":"constrained"}} -->
+<main id="main" class="wp-block-group appcave-main appcave-main--padded">
+	<!-- wp:pattern {"slug":"appcave/template-index"} /-->
 </main>
 <!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"appcave-footer"} /-->

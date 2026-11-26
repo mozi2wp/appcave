@@ -30,10 +30,11 @@ for ( const mode of [ 'light', 'dark' ] ) {
 
 		const s = await page.evaluate( () => {
 			const cs = ( el ) => getComputedStyle( el );
-			const h1 = document.querySelector( 'h1' );
-			const btn = document.querySelector( '.wp-block-button:not(.is-style-ghost):not(.is-style-theme-toggle) .wp-block-button__link' );
-			const ghost = document.querySelector( '.is-style-ghost .wp-block-button__link' );
-			const card = document.querySelector( '.is-style-card' );
+			const scope = document.querySelector( '.wp-block-post-content' ) || document;
+			const h1 = scope.querySelector( 'h1' );
+			const btn = scope.querySelector( '.wp-block-button:not(.is-style-ghost):not(.is-style-theme-toggle) .wp-block-button__link' );
+			const ghost = scope.querySelector( '.is-style-ghost .wp-block-button__link' );
+			const card = scope.querySelector( '.is-style-card' );
 			const loaded = ( fam ) => [ ...document.fonts ].some( ( f ) => f.family.replace( /"/g, '' ) === fam && f.status === 'loaded' );
 			return {
 				bg: cs( document.body ).backgroundColor,
@@ -99,7 +100,8 @@ test( 'toggle switches mode, label and saved choice', async ( { page } ) => {
 test( 'keyboard focus shows a 3px ring', async ( { page } ) => {
 	await open( page, 'light' );
 	let found = false;
-	for ( let i = 0; i < 15 && ! found; i++ ) {
+	// Phase 2 added the skip link, header links and buttons before the content.
+		for ( let i = 0; i < 40 && ! found; i++ ) {
 		await page.keyboard.press( 'Tab' );
 		found = await page.evaluate( () => document.activeElement?.textContent?.trim() === 'feature list' );
 	}
@@ -117,6 +119,9 @@ test.describe( 'without JavaScript', () => {
 		const res = await page.goto( PAGE );
 		test.skip( res.status() === 404, 'Create the tokens-test page first.' );
 		await expect( page.locator( 'html' ) ).toHaveAttribute( 'data-theme', 'auto' );
-		await expect( page.locator( '.is-style-theme-toggle' ) ).toBeHidden();
+		// Header and test content both have a toggle; every one must be hidden.
+		for ( const toggle of await page.locator( '.is-style-theme-toggle' ).all() ) {
+			await expect( toggle ).toBeHidden();
+		}
 	} );
 } );

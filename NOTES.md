@@ -1,9 +1,9 @@
 # Progress notes
 
 ## Current state
-- Phase: 1 (Tokens) — checks passed 2026-11-27 (npm run fonts, npm run contrast, composer lint, npm test 6/6). One spacing fix after review; re-run npm test, then commit to close Phase 1.
-- Last completed task: Phase 1 files (theme.json, base.css, dark.css, theme-toggle.js, head script, font tooling, contrast script, tokens test)
-- Next task: Phase 2 (Frame), after the Phase 1 commit.
+- Phase: 2 (Frame) — first test run 2026-11-27: 8 frame tests failed because WordPress served a stale pattern cache (built in Phase 1 before patterns/ existed), so every part and template pattern rendered empty. Fixed by bumping Version to 0.2.0 and turning on WP_DEVELOPMENT_MODE 'theme' in wp-config.php. Also fixed: phpcs alignment warning in patterns/footer.php, skip-link test measured mid-transition. Second run: 10/14 passed; fixed the header Download button not hiding below 560px (core .wp-block-buttons > .wp-block-button rule won) and skipped axe page-has-heading-one on the empty front and download pages. Re-run npm test.
+- Last completed task: Phase 1 committed. Phase 2 files: parts, templates, frame patterns, frame.css, skip link, nav labels, tests/frame.spec.js.
+- Next task: run the Phase 2 checks, fix what fails, commit "Phase 2: frame". Then Phase 3 (Core sections).
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -61,11 +61,35 @@
 - `npm run contrast -- --design-accents` (all four design accents): teal and orange fail in light mode for accent-coloured text on the 14% accent tint (badges, eyebrow numbers): teal 4.19, orange 3.94 / 4.21 (needs 4.5). Phase 6 must fix this when it adds styles/colors: suggested light values teal #0F7068 (4.51), orange #AE3C0C (4.57), or a lighter tint. This also affects the Game look, whose default accent is #C2410C.
 - "success on surface-2" is not checked: it only appears in the decorative (aria-hidden) phone mockup, where it is 4.42:1.
 
+## Phase 2 notes (2026-11-27)
+- Files: parts/header.html, header-simple.html, footer.html, footer-simple.html (each just loads a hidden PHP pattern from patterns/ so every string is translatable); templates/front-page, page, page-no-title, page-download, single, index, archive, search, 404; patterns/posts-loop.php and template-*.php; assets/css/frame.css; tests/frame.spec.js.
+- Extra part: footer-simple (Download.dc.html has its own one-line footer). PLAN.md listed 3 parts; there are now 4.
+- theme.json: templateParts (header, header-simple, footer, footer-simple) and customTemplates "Page without title" and "Download page".
+- Every <main> has id="main". The theme prints its own skip link on wp_body_open (works without JavaScript, styled as the design's .skip) and removes core's JS skip link. frame.spec.js checks there is exactly one.
+- Nav landmarks are labelled from the Navigation block's List View name (metadata.name) by a render_block filter: "Main", "Page sections", "Legal".
+- Header: sticky, 86% base + blur(12px) backdrop, hairline border; sticks under the admin bar (and to the top below 600px, where the admin bar scrolls away).
+- Mobile menu: core Navigation overlay, collapse point moved from 600px to 960px in CSS, restyled as the design's 280px dropdown panel (absolute, under the menu button) instead of full screen. Core keeps the focus trap, Escape and aria attributes. Differences from the design: the panel has its own close button (core markup), and the page does not scroll while the menu is open (core behaviour).
+- "Download APK" is a Navigation Link with class appcave-nav-cta, shown only inside the open panel.
+- Header links point to home_url('/#features') etc., so they work from any page. Download links point to home_url('/download/'): the demo assumes a page with the slug "download".
+- App mark: Site Title block style "With app mark" draws the 36px accent tile and the demo mark in CSS; hidden when a Site Logo is set.
+- Leading icons on buttons: extra classes appcave-icon-download and appcave-icon-back (CSS mask, follows text colour, back arrow flips in RTL).
+- Block styles added early (needed by the header): Button "Small" and "Ghost small". A block can only have one style, so ghost + small is its own style. Phase 3 adds "Large" and should keep this pattern.
+- Footer social links use core Social Icons (platform logos) styled as 44px outlined circles. The design used generic icons only as placeholders.
+- Breadcrumb and the download layout are left for Phase 5; page-download.html is only the simple frame around post content for now.
+- Not done: no screenshot comparison against the artboards yet, no manual keyboard pass, no editor check that every block in the patterns is valid (open each part in the Site Editor and look for "unexpected content" warnings).
+
+- Temporary: frame.spec.js skips axe "page-has-heading-one" on the empty front page and download page, because their h1 comes from the Phase 3 hero and the Phase 5 download card. Phases 3 and 5 must remove skipHeadingOne from those calls.
+
+### Pattern cache (important for every later phase)
+- WordPress caches the list of files in patterns/ per theme version. New pattern files are ignored until the Version in style.css changes, unless wp-config.php has define( 'WP_DEVELOPMENT_MODE', 'theme' ); (set on the local site 2026-11-27). Keep that line on the dev site; never ship it.
+- frame.spec.js fails with "header pattern loaded" when this happens.
+
 ## Open issues
 - User to confirm the plugin name and slug.
 - Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ by hand before Phase 8.
 - `npm test` passes with Edge (2026-11-27, Phase 0 smoke test).
 - Phase 1 verified 2026-11-27: fonts copied and loading, `composer lint` clean (phpcs.xml.dist array syntax updated), `npm test` 6/6, screenshots at 390/1280 in light and dark reviewed against Main.dc.html.
 - Fixed after the screenshot review: removed the zero paragraph margins from theme.json (they cancelled block-gap spacing, so text touched headings); Buttons block gap set to 12px as in the design.
+- Front page: Settings > Reading must use a static page. front-page.html renders post content, so "Your latest posts" on the front page shows the wrong thing.
 - For Phase 3: the 3-column card grid in the design (.grid-3: 2 columns from 640px, 3 from 1024px) needs its own pattern layout; the fixture's auto-fill grid is only a stand-in.
 - Theme URI and Author URI are placeholders (https://example.com/). Replace before Phase 8.
