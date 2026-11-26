@@ -1,9 +1,9 @@
 # Progress notes
 
 ## Current state
-- Phase: 0 (setup) — DONE 2026-11-27
-- Last completed task: Phase 0 — smoke test passed with Edge (commit 1b06d8c)
-- Next task: Phase 1 (Tokens) — theme.json for the Utility look, dark.css, toggle and no-flash scripts, self-hosted fonts, base element styles
+- Phase: 1 (Tokens) — IN PROGRESS. All files written 2026-11-27; waiting for the checks on the local site.
+- Last completed task: Phase 1 files (theme.json, base.css, dark.css, theme-toggle.js, head script, font tooling, contrast script, tokens test)
+- Next task: run `npm run fonts`, activate AppCave, create the tokens-test page, run `npm test` and `composer lint`; fix anything that fails, then close Phase 1.
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -40,7 +40,30 @@
   - Game: Baloo 2 600/700/800, Nunito 400/600/700/800
   - Social: Outfit 500/600/700, DM Sans 400/500/600
 
+## Phase 1 notes (2026-11-27)
+- Files: style.css (header only), theme.json, functions.php, assets/css/base.css, assets/css/dark.css, assets/js/theme-toggle.js, tools/copy-fonts.js, tools/contrast.js, tests/tokens.spec.js, tests/fixtures/tokens-test.html.
+- templates/index.html and templates/page.html are TEMPORARY minimal templates so WordPress accepts the theme. Phase 2 replaces them.
+- Layout: contentSize/wideSize 1136px + root padding var(--wp--custom--gutter) (16px, 32px from 768px) = the design's 1200px .wrap.
+- Responsive steps live in base.css by redefining preset variables on html:root: h2 31→39px at 768; h1 39→49px at 768, 56px at 1280; spacing 70 72→96px at 768.
+- Dark mode: dark.css maps every --wp--preset--color--* (and the two shadows, phone colour) to --wp--custom--dark--*. Style variations only need to change settings.custom.dark.
+- Default mode comes from settings.custom.colorMode (Utility: auto), printed as data-theme on <html> by the language_attributes filter. Inline head script applies the saved choice (localStorage key appcave-color-mode) and adds class appcave-js.
+- Toggle: Button block with style "Light/dark toggle" (is-style-theme-toggle) is rendered as a 44px icon button with sun/moon SVGs by a render_block filter; script loads only when one is on the page; hidden without JavaScript.
+- Block styles registered so far: Button "Ghost", Button "Light/dark toggle", Group "Card". (Small, Large, Alt section, Alert, Eyebrow, etc. are Phase 3.)
+- Fonts: npm packages @fontsource-variable/inter and @fontsource-variable/plus-jakarta-sans; `npm run fonts` copies latin + latin-ext variable woff2 files and OFL.txt into assets/fonts/<family>/. Those files are committed and shipped. Heading font (Plus Jakarta Sans latin) is preloaded.
+
+### Deviations from the design (and why)
+- Heading weight is 700, not 600: Main.dc.html sets no font-weight on h1–h3, so the browser default (bold = 700) applies. Corrects the earlier design finding above.
+- Border colour #8A8F9C → #898E9B: the original is 2.998:1 on base, just under the 3:1 UI minimum. One step darker gives 3.04:1.
+- Focus ring: the design also forces border-radius 6px on every focused element, which turns pill buttons square on focus. The theme keeps the 6px radius for links, summaries and [tabindex] only; buttons keep their own radius.
+
+### Contrast results (npm run contrast)
+- Utility look, its own accent (indigo), light and dark: 42 checks, 0 failures.
+- `npm run contrast -- --design-accents` (all four design accents): teal and orange fail in light mode for accent-coloured text on the 14% accent tint (badges, eyebrow numbers): teal 4.19, orange 3.94 / 4.21 (needs 4.5). Phase 6 must fix this when it adds styles/colors: suggested light values teal #0F7068 (4.51), orange #AE3C0C (4.57), or a lighter tint. This also affects the Game look, whose default accent is #C2410C.
+- "success on surface-2" is not checked: it only appears in the decorative (aria-hidden) phone mockup, where it is 4.42:1.
+
 ## Open issues
 - User to confirm the plugin name and slug.
 - Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ by hand before Phase 8.
-- `npm test` passes with Edge (2026-11-27). Not verified yet: `composer lint` (nothing to lint until Phase 1 adds PHP).
+- `npm test` passes with Edge (2026-11-27, Phase 0 smoke test).
+- Phase 1, not verified yet (needs the local site): fonts copied and loading, `composer lint` on functions.php, `npm test` (tests/tokens.spec.js), visual comparison of the tokens-test screenshots with Main.dc.html. Checked so far: `php -l functions.php` and `node --check` on all JS pass; contrast script passes.
+- Theme URI and Author URI are placeholders (https://example.com/). Replace before Phase 8.

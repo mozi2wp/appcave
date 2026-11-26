@@ -4,10 +4,14 @@
   "description": "Dev tooling only (Playwright + axe-core). Not shipped in the theme zip.",
   "scripts": {
     "test": "playwright test",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "fonts": "node tools/copy-fonts.js",
+    "contrast": "node tools/contrast.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/plus-jakarta-sans": "^5",
     "@playwright/test": "^1"
   }
 }

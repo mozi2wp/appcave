@@ -1,0 +1,67 @@
+/**
+ * AppCave dark mode.
+ *
+ * theme.json has no dark concept, so the colour presets are swapped here.
+ * Dark values come from settings.custom.dark in theme.json (and in each style
+ * variation), so every look and accent keeps a matching dark partner.
+ *
+ * data-theme on <html>: "light", "dark" or "auto" (follows the system).
+ */
+
+:root[data-theme="dark"] {
+	--wp--preset--color--base: var(--wp--custom--dark--base);
+	--wp--preset--color--surface: var(--wp--custom--dark--surface);
+	--wp--preset--color--surface-2: var(--wp--custom--dark--surface-2);
+	--wp--preset--color--contrast: var(--wp--custom--dark--contrast);
+	--wp--preset--color--muted: var(--wp--custom--dark--muted);
+	--wp--preset--color--border: var(--wp--custom--dark--border);
+	--wp--preset--color--hairline: var(--wp--custom--dark--hairline);
+	--wp--preset--color--accent: var(--wp--custom--dark--accent);
+	--wp--preset--color--on-accent: var(--wp--custom--dark--on-accent);
+	--wp--preset--color--accent-2: var(--wp--custom--dark--accent-2);
+	--wp--preset--color--success: var(--wp--custom--dark--success);
+	--wp--preset--color--warning: var(--wp--custom--dark--warning);
+	--wp--preset--color--error: var(--wp--custom--dark--error);
+	--wp--preset--color--success-bg: var(--wp--custom--dark--success-bg);
+	--wp--preset--color--warning-bg: var(--wp--custom--dark--warning-bg);
+	--wp--preset--color--error-bg: var(--wp--custom--dark--error-bg);
+	--wp--preset--shadow--card: var(--wp--custom--dark--shadow-card);
+	--wp--preset--shadow--raised: var(--wp--custom--dark--shadow-raised);
+	--wp--custom--phone: var(--wp--custom--dark--phone);
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="auto"] {
+		--wp--preset--color--base: var(--wp--custom--dark--base);
+		--wp--preset--color--surface: var(--wp--custom--dark--surface);
+		--wp--preset--color--surface-2: var(--wp--custom--dark--surface-2);
+		--wp--preset--color--contrast: var(--wp--custom--dark--contrast);
+		--wp--preset--color--muted: var(--wp--custom--dark--muted);
+		--wp--preset--color--border: var(--wp--custom--dark--border);
+		--wp--preset--color--hairline: var(--wp--custom--dark--hairline);
+		--wp--preset--color--accent: var(--wp--custom--dark--accent);
+		--wp--preset--color--on-accent: var(--wp--custom--dark--on-accent);
+		--wp--preset--color--accent-2: var(--wp--custom--dark--accent-2);
+		--wp--preset--color--success: var(--wp--custom--dark--success);
+		--wp--preset--color--warning: var(--wp--custom--dark--warning);
+		--wp--preset--color--error: var(--wp--custom--dark--error);
+		--wp--preset--color--success-bg: var(--wp--custom--dark--success-bg);
+		--wp--preset--color--warning-bg: var(--wp--custom--dark--warning-bg);
+		--wp--preset--color--error-bg: var(--wp--custom--dark--error-bg);
+		--wp--preset--shadow--card: var(--wp--custom--dark--shadow-card);
+		--wp--preset--shadow--raised: var(--wp--custom--dark--shadow-raised);
+		--wp--custom--phone: var(--wp--custom--dark--phone);
+		color-scheme: dark;
+	}
+}
+
+:root[data-theme="dark"] body {
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="auto"] body {
+		color-scheme: dark;
+	}
+}
