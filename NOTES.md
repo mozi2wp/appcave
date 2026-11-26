@@ -1,16 +1,18 @@
 # Progress notes
 
 ## Current state
-- Phase: 0 (setup) — files done, local tool installs waiting on the user (see "Open issues")
-- Last completed task: Phase 0 — design files saved to design/, version facts recorded, tooling config written
-- Next task: user runs the CMD setup commands, then confirms the GeneratePress question below; then Phase 1 (Tokens)
+- Phase: 0 (setup) — tools installed; Playwright browser launch to be re-checked with Edge
+- Last completed task: Phase 0 — tools installed, git initialised (first commit d7807d9, 2026-11-27)
+- Next task: user re-runs npm test; when it passes, Phase 1 (Tokens)
 
 ## Decisions
-- Theme name / slug / text domain: NOT DECIDED
-- Plugin name / slug: NOT DECIDED
-- Parent theme: NOT DECIDED — PLAN.md says "no GeneratePress, standalone block theme", but this folder is named gp-child and the Project is described as a "GeneratePress child theme". Must be settled before Phase 1.
+- Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
+- Plugin name / slug: NOT DECIDED (proposed: "AppCave Companion" / appcave-companion — waiting for user confirmation)
+- Parent theme: none — standalone block theme, no GeneratePress (confirmed 2026-11-27, matches PLAN.md).
+- Requires at least: WordPress 7.1 (decided 2026-11-27) → use core Tabs and core Accordion blocks.
+- Theme folder: D:\XAMPP\htdocs\dev\wp-content\themes\appcave (renamed from gp-child, 2026-11-27).
 - Local site: XAMPP at D:\XAMPP\htdocs\dev (assumed URL http://localhost/dev), used instead of wp-env/Docker from the runbook.
-- Repo root: this folder (D:\XAMPP\htdocs\dev\wp-content\themes\gp-child). The plugin will get its own folder under wp-content\plugins in Phase 7.
+- Repo root: this folder (D:\XAMPP\htdocs\dev\wp-content\themes\appcave). Git initialised locally, no remote yet. The plugin will get its own folder under wp-content\plugins in Phase 7.
 - Shell: Windows CMD only (no PowerShell). The runbook's PowerShell commands do not apply.
 
 ## Findings (checked 2026-11-27)
@@ -23,8 +25,12 @@
 - Core Breadcrumbs block: WP 7.0+ → candidate for the download-page breadcrumb.
 - Core Icon block: WP 7.0+, icon-set registration API in 7.1 → candidate for feature icons.
 - WP 7.1 adds native hover/focus state styling in theme.json and responsive styles → may replace some custom CSS.
-- Proposed floor: `Requires at least: 7.1` if core Tabs is used; 6.9 if tabs stay a custom block style + script. Confirm with the user.
 - Already installed on the local site: Theme Check and Plugin Check plugins. GeneratePress parent theme is also installed.
+
+## Setup results (2026-11-27)
+- Installed (from lock files): PHP_CodeSniffer 3.13.6, WordPress Coding Standards 3.4.1, PHPCompatibilityWP 2.1.8, @playwright/test 1.65.1, @axe-core/playwright 4.14.1 (axe-core 4.14.1).
+- vendor\bin\phpcs.bat present.
+- First `npm test` failed: `browserType.launch: spawn EPERM` on Playwright's bundled chrome-headless-shell.exe in %LOCALAPPDATA%\ms-playwright. Windows refused to start the downloaded browser (likely antivirus or Smart App Control). Fix applied: playwright.config.js now uses the installed Microsoft Edge (channel "msedge"); set PW_CHANNEL= (empty) to go back to the bundled browser.
 
 ## Design findings
 - design/ holds 7 artboards + canvas.json (copied from design.zip unchanged).
@@ -35,8 +41,8 @@
   - Social: Outfit 500/600/700, DM Sans 400/500/600
 
 ## Open issues
-- User to run the CMD setup block (Git, Node, Composer, npm/composer installs, Playwright browser) and paste back the version output.
-- User to confirm WordPress version on the XAMPP site is 7.1.x.
-- User to decide: GeneratePress child theme vs standalone block theme (blocks Phase 1).
-- User to decide theme and plugin names.
-- Not verified: that `npm test` and `composer lint` run, because tools could not be installed from this session.
+- User to re-run `npm test` (now using Edge) and confirm it passes.
+- WordPress version on the XAMPP site not yet confirmed as 7.1.x (output of the php version command not seen).
+- User to confirm the plugin name and slug.
+- Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ by hand before Phase 8.
+- Not verified yet: that `npm test` passes and `composer lint` runs.

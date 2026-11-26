@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="App Landing Theme">
+<ruleset name="AppCave">
 	<description>WordPress Coding Standards for the theme.</description>
 
 	<file>.</file>
@@ -15,12 +15,14 @@
 	<rule ref="PHPCompatibilityWP"/>
 	<config name="testVersion" value="7.4-"/>
 
-	<!-- Set the text domain once the theme name is decided (see NOTES.md). -->
-	<!--
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array" value="THEME-SLUG"/>
+			<property name="text_domain" type="array" value="appcave"/>
 		</properties>
 	</rule>
-	-->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array" value="appcave"/>
+		</properties>
+	</rule>
 </ruleset>
