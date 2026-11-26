@@ -138,6 +138,22 @@ html {
 	}
 }
 
+/* Header buttons never wrap their label. */
+.appcave-header .wp-block-button__link {
+	white-space: nowrap;
+}
+
+/* On small phones "Back to overview" becomes a 44px arrow button.
+   The text stays in the DOM (font-size 0), so it is still the accessible name. */
+@media (width < 480px) {
+	.appcave-header .appcave-icon-back > .wp-block-button__link {
+		width: 44px;
+		padding: 0;
+		gap: 0;
+		font-size: 0;
+	}
+}
+
 /* ── Main navigation ────────────────────────────────────────── */
 .appcave-header .appcave-nav {
 	position: relative;

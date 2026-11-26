@@ -1,9 +1,8 @@
 # Progress notes
 
 ## Current state
-- Phase: 2 (Frame) — first test run 2026-11-27: 8 frame tests failed because WordPress served a stale pattern cache (built in Phase 1 before patterns/ existed), so every part and template pattern rendered empty. Fixed by bumping Version to 0.2.0 and turning on WP_DEVELOPMENT_MODE 'theme' in wp-config.php. Also fixed: phpcs alignment warning in patterns/footer.php, skip-link test measured mid-transition. Second run: 10/14 passed; fixed the header Download button not hiding below 560px (core .wp-block-buttons > .wp-block-button rule won) and skipped axe page-has-heading-one on the empty front and download pages. Re-run npm test.
-- Last completed task: Phase 1 committed. Phase 2 files: parts, templates, frame patterns, frame.css, skip link, nav labels, tests/frame.spec.js.
-- Next task: run the Phase 2 checks, fix what fails, commit "Phase 2: frame". Then Phase 3 (Core sections).
+- Phase: 2 (Frame) — complete 2026-11-27, waiting for the user's commit. composer lint clean, npm test 14/14, Theme Check: no errors from Phase 2 code, all 9 patterns valid in the block editor, browser review at 320/390/1024px light and dark, keyboard menu pass (open, Tab, Escape returns focus).
+- Next task: Phase 3 (Core sections).
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -79,6 +78,9 @@
 - Not done: no screenshot comparison against the artboards yet, no manual keyboard pass, no editor check that every block in the patterns is valid (open each part in the Site Editor and look for "unexpected content" warnings).
 
 - Temporary: frame.spec.js skips axe "page-has-heading-one" on the empty front page and download page, because their h1 comes from the Phase 3 hero and the Phase 5 download card. Phases 3 and 5 must remove skipHeadingOne from those calls.
+
+- Verification fixes (2026-11-27): menu button uses core's three-line "menu" icon as in the design; header buttons never wrap; below 480px "Back to overview" shows as a 44px arrow button (text kept as accessible name), which keeps the simple header from overflowing at 320px; the light/dark toggle is no longer hidden inside the editor; .distignore now excludes *.zip.
+- Theme Check (2026-11-27) REQUIRED items, all for Phase 8: readme.txt missing, screenshot.png missing, phpcs.xml.dist and design.zip present in the dev folder (both excluded by .distignore, so the release zip is clean). WP_DEBUG was off during the check.
 
 ### Pattern cache (important for every later phase)
 - WordPress caches the list of files in patterns/ per theme version. New pattern files are ignored until the Version in style.css changes, unless wp-config.php has define( 'WP_DEVELOPMENT_MODE', 'theme' ); (set on the local site 2026-11-27). Keep that line on the dev site; never ship it.

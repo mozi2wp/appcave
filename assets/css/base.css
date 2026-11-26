@@ -129,6 +129,12 @@ summary:focus-visible,
 	font-size: 15px;
 }
 
+/* Short button labels never wrap. */
+.wp-block-button.is-style-small > .wp-block-button__link,
+.wp-block-button.is-style-ghost-small > .wp-block-button__link {
+	white-space: nowrap;
+}
+
 /* Optional leading icons, added as extra CSS classes on a Button block:
    appcave-icon-download, appcave-icon-back. Icon follows the text colour. */
 .appcave-icon-download > .wp-block-button__link::before,
@@ -176,8 +182,9 @@ summary:focus-visible,
 }
 
 /* Light/dark toggle: moon in light mode, sun in dark mode.
-   Hidden without JavaScript, because it cannot work then. */
-html:not(.appcave-js) .is-style-theme-toggle {
+   Hidden without JavaScript, because it cannot work then
+   (but always shown in the editor, so it can be selected there). */
+html:not(.appcave-js) body:not(.editor-styles-wrapper) .is-style-theme-toggle {
 	display: none;
 }
 
@@ -201,6 +208,29 @@ html:not(.appcave-js) .is-style-theme-toggle {
 	:root[data-theme="auto"] .appcave-toggle__moon {
 		display: none;
 	}
+}
+
+/* In the editor the render filter does not run, so draw the toggle as the
+   same 44px icon button (moon) to keep the header preview true to the site. */
+.editor-styles-wrapper .is-style-theme-toggle > .wp-block-button__link {
+	width: 44px;
+	min-height: 44px;
+	height: 44px;
+	padding: 0;
+	font-size: 0;
+	border: 1.5px solid var(--wp--preset--color--hairline);
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: none;
+}
+
+.editor-styles-wrapper .is-style-theme-toggle > .wp-block-button__link::before {
+	content: "";
+	width: 20px;
+	height: 20px;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* ── Card (Group block style) ───────────────────────────────── */

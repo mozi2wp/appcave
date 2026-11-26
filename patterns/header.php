@@ -24,7 +24,7 @@ $appcave_download = home_url( '/download/' );
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:navigation {"overlayMenu":"mobile","className":"appcave-nav","metadata":{"name":"<?php echo esc_attr_x( 'Main', 'navigation label', 'appcave' ); ?>"},"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"flex","justifyContent":"center"}} -->
+		<!-- wp:navigation {"overlayMenu":"mobile","icon":"menu","className":"appcave-nav","metadata":{"name":"<?php echo esc_attr_x( 'Main', 'navigation label', 'appcave' ); ?>"},"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"flex","justifyContent":"center"}} -->
 			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Features', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_home . '#features' ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Install guide', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_home . '#install' ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Versions', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_home . '#versions' ); ?>","kind":"custom","isTopLevelLink":true} /-->
