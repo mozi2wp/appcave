@@ -1,9 +1,9 @@
 # Progress notes
 
 ## Current state
-- Phase: 1 (Tokens) — IN PROGRESS. All files written 2026-11-27; waiting for the checks on the local site.
+- Phase: 1 (Tokens) — checks passed 2026-11-27 (npm run fonts, npm run contrast, composer lint, npm test 6/6). One spacing fix after review; re-run npm test, then commit to close Phase 1.
 - Last completed task: Phase 1 files (theme.json, base.css, dark.css, theme-toggle.js, head script, font tooling, contrast script, tokens test)
-- Next task: run `npm run fonts`, activate AppCave, create the tokens-test page, run `npm test` and `composer lint`; fix anything that fails, then close Phase 1.
+- Next task: Phase 2 (Frame), after the Phase 1 commit.
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -65,5 +65,7 @@
 - User to confirm the plugin name and slug.
 - Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ by hand before Phase 8.
 - `npm test` passes with Edge (2026-11-27, Phase 0 smoke test).
-- Phase 1, not verified yet (needs the local site): fonts copied and loading, `composer lint` on functions.php, `npm test` (tests/tokens.spec.js), visual comparison of the tokens-test screenshots with Main.dc.html. Checked so far: `php -l functions.php` and `node --check` on all JS pass; contrast script passes.
+- Phase 1 verified 2026-11-27: fonts copied and loading, `composer lint` clean (phpcs.xml.dist array syntax updated), `npm test` 6/6, screenshots at 390/1280 in light and dark reviewed against Main.dc.html.
+- Fixed after the screenshot review: removed the zero paragraph margins from theme.json (they cancelled block-gap spacing, so text touched headings); Buttons block gap set to 12px as in the design.
+- For Phase 3: the 3-column card grid in the design (.grid-3: 2 columns from 640px, 3 from 1024px) needs its own pattern layout; the fixture's auto-fill grid is only a stand-in.
 - Theme URI and Author URI are placeholders (https://example.com/). Replace before Phase 8.
