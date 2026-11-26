@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circlet — Social app landing page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/861f3f7b20fc36f4c24e00d1d3fa890a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+/* ── SOCIAL SKIN: tokens only. Layout/components come from app-base.css ── */
+.kb.skin-social{
+  --bg:#F7F6F2; --surface:#FFFFFF; --surface-2:#EFEDE6; --text:#1A1C1B; --muted:#585E5B;
+  --border:#8A8F8B; --hair:#E4E1D8; --accent:var(--ac-light); --on-accent:#FFFFFF; --accent-2:#E8B04B;
+  --success:#157F3D; --warning:#8F5200; --error:#B42318;
+  --success-bg:#E7F5EC; --warning-bg:#FDF3E1; --error-bg:#FCEBEA; --phone:#1A1C1B;
+  --shadow:0 1px 2px rgba(26,28,27,.05),0 10px 30px rgba(15,118,110,.08);
+  --shadow-2:0 2px 4px rgba(26,28,27,.06),0 28px 60px rgba(15,118,110,.14);
+  --display:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --focus:var(--accent); --r-card:20px; --r-card-lg:28px; --r-btn:999px; --r-icon:18px; --r-media:32px; --h-weight:600; --btn-weight:600;
+  background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; color-scheme:light;
+}
+.kb.skin-social[data-theme="dark"]{
+  --bg:#0E1312; --surface:#161C1B; --surface-2:#1F2726; --text:#EEF3F1; --muted:#A3B0AC;
+  --border:#6B7774; --hair:#27302E; --accent:var(--ac-dark); --on-accent:#062B27; --accent-2:#F2C66D;
+  --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+  --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517; --phone:#000000;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  .kb.skin-social[data-theme="auto"]{
+    --bg:#0E1312; --surface:#161C1B; --surface-2:#1F2726; --text:#EEF3F1; --muted:#A3B0AC;
+    --border:#6B7774; --hair:#27302E; --accent:var(--ac-dark); --on-accent:#062B27; --accent-2:#F2C66D;
+    --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+    --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517; --phone:#000000;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+.kb.skin-social .h1{letter-spacing:-0.03em}
+.kb.skin-social .feat-ic{border-radius:999px}
+
+/* ── Chat mock screens (decorative) ─────────────────────────── */
+.av{width:30px; height:30px; border-radius:999px; flex:none; display:inline-flex; align-items:center; justify-content:center; font:600 11px/1 var(--display); color:#1A1C1B}
+.av.a1{background:#F6C9A8} .av.a2{background:#B9E3D6} .av.a3{background:#D6CCF5} .av.a4{background:#F4E1A1} .av.a5{background:#C9DDF6}
+.stack{display:flex} .stack .av{border:2px solid var(--surface); margin-left:-8px} .stack .av:first-child{margin-left:0}
+.bub{max-width:78%; padding:8px 11px; border-radius:16px; font-size:11.5px; line-height:1.35}
+.bub.them{background:var(--surface-2); color:var(--text); border-bottom-left-radius:6px; align-self:flex-start}
+.bub.me{background:var(--accent); color:var(--on-accent); border-bottom-right-radius:6px; align-self:flex-end}
+.chatrow{display:flex; align-items:center; gap:10px; padding:8px; border-radius:14px}
+.chatrow.on{background:color-mix(in srgb, var(--accent) 10%, transparent)}
+.chatrow .ln{height:7px}
+.unread{min-width:18px; height:18px; padding:0 5px; border-radius:99px; background:var(--accent); color:var(--on-accent); font:600 10px/18px var(--body); text-align:center}
+.wave{display:flex; align-items:center; gap:2px; height:22px}
+.wave i{display:block; width:3px; border-radius:2px; background:currentColor; opacity:.9}
+.compose{margin-top:auto; display:flex; align-items:center; gap:8px; height:38px; border-radius:999px; background:var(--surface-2); padding:0 6px 0 14px; font-size:11px; color:var(--muted)}
+.compose span.send{margin-left:auto; width:28px; height:28px; border-radius:99px; background:var(--accent)}
+.album{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px}
+.album i{aspect-ratio:1; border-radius:10px; display:block}
+.ev{border-radius:16px; padding:12px; background:color-mix(in srgb, var(--accent-2) 22%, var(--surface)); display:flex; flex-direction:column; gap:6px}
+.pollopt{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px; background:var(--surface-2); font-size:11.5px; position:relative; overflow:hidden}
+.pollopt b{position:absolute; inset:0 auto 0 0; background:color-mix(in srgb, var(--accent) 18%, transparent); border-radius:12px}
+.pollopt span{position:relative}
+.tog{width:30px; height:18px; border-radius:99px; background:var(--accent); position:relative; flex:none}
+.tog::after{content:""; position:absolute; right:2px; top:2px; width:14px; height:14px; border-radius:99px; background:#fff}
+.tog.off{background:var(--border)} .tog.off::after{right:auto; left:2px}
+</style>
+</helmet>
+
+<div class="kb skin-social" data-theme="{{theme}}" style="--ac-light: {{accent}}; --ac-dark: {{accentDark}}; min-height: 100vh">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px">
+    <a href="#top" aria-label="{{appName}} home" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text)">
+      <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+      </span>
+      <span style="font: 600 21px/1 var(--display)">{{appName}}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screens">Screenshots</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <button type="button" class="icon-btn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+      </button>
+      <a class="btn btn-primary btn-sm hdr-dl" href="Social-Download.dc.html">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+        Get {{appName}}
+      </a>
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Open menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+        <nav class="menu-panel" aria-label="Mobile">
+          <a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+          <a href="Social-Download.dc.html" class="btn btn-primary" style="margin-top: 6px; justify-content: center">Download APK</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline: none">
+
+<!-- ═════ Hero ═════ -->
+<section id="top" class="wrap" aria-labelledby="hero-title">
+  <div class="hero">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <span class="badge b-cur" style="align-self: flex-start">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+        New in 5.0: shared photo albums
+      </span>
+      <h1 id="hero-title" class="h1">Group chats for the people who actually matter.</h1>
+      <p style="font-size: 19px; color: var(--muted); max-width: 52ch">{{appName}} keeps your close friends and family in small private circles. No public feed, no follower counts — just conversations, plans and photos with your people.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <a class="btn btn-primary" href="Social-Download.dc.html" style="min-height: 56px; padding: 0 28px; font-size: 17px">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          Download APK
+        </a>
+        <a class="btn btn-ghost" href="#privacy" style="min-height: 56px">How we protect you</a>
+      </div>
+      <dl class="facts" aria-label="App details">
+        <div class="fact"><dt>Version</dt><dd>5.0.2</dd></div>
+        <div class="fact"><dt>Size</dt><dd>42 MB</dd></div>
+        <div class="fact"><dt>Requires</dt><dd>Android 8.0+</dd></div>
+        <div class="fact"><dt>Ages</dt><dd>13 and up</dd></div>
+      </dl>
+      <div style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--muted)">
+        <span class="stack" aria-hidden="true"><span class="av a1">AK</span><span class="av a2">RS</span><span class="av a3">MJ</span><span class="av a4">ZT</span></span>
+        Free forever · no ads in chats
+      </div>
+    </div>
+
+    <!-- Decorative hero phone: group chat -->
+    <div aria-hidden="true" style="display: flex; justify-content: center; position: relative">
+      <div style="position: absolute; width: 360px; height: 360px; max-width: 100%; border-radius: 999px; top: 8%; background: color-mix(in srgb, var(--accent) 14%, transparent)"></div>
+      <div style="position: absolute; width: 140px; height: 140px; border-radius: 999px; right: 6%; bottom: 10%; background: color-mix(in srgb, var(--accent-2) 30%, transparent)"></div>
+      <div class="phone" style="position: relative">
+        <div class="screen" style="gap: 8px">
+          <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--hair)">
+            <span class="stack"><span class="av a1">AK</span><span class="av a2">RS</span><span class="av a3">MJ</span></span>
+            <div style="display: flex; flex-direction: column"><span style="font: 600 14px/1.2 var(--display)">Weekend crew</span><span style="font-size: 11px; color: var(--muted)">5 members</span></div>
+          </div>
+          <div class="bub them">Picnic on Saturday?</div>
+          <div class="bub them">I can bring the speaker</div>
+          <div class="bub me">Yes! I'll make a poll for the time</div>
+          <div class="ev">
+            <span style="font: 600 12px/1.2 var(--display)">Poll · What time?</span>
+            <div class="pollopt"><b style="width: 64%"></b><span>11:00 am</span><span style="margin-left: auto">3</span></div>
+            <div class="pollopt"><b style="width: 30%"></b><span>2:00 pm</span><span style="margin-left: auto">1</span></div>
+          </div>
+          <div class="bub them" style="display: flex; align-items: center; gap: 8px; color: var(--accent)"><span style="width: 18px; height: 18px; border-radius: 99px; background: var(--accent); flex: none"></span><span class="wave"><i style="height: 8px"></i><i style="height: 16px"></i><i style="height: 10px"></i><i style="height: 20px"></i><i style="height: 12px"></i><i style="height: 18px"></i><i style="height: 8px"></i><i style="height: 14px"></i></span><span style="color: var(--muted)">0:12</span></div>
+          <div class="compose">Message<span class="send"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 01 Features ═════ -->
+<section id="features" class="sec sec-alt" aria-labelledby="features-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>01</b>Features</span>
+    <h2 id="features-title" class="h2">Everything a close group needs</h2>
+    <p class="lede">Built for small groups of people who know each other, not for going viral.</p>
+    <div class="grid grid-3">
+      <article class="card"><span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M16 14.2a5 5 0 0 1 5 5.8"></path></svg></span><h3>Private circles</h3><p>Invite-only groups of up to 50 people. Nobody can find a circle unless you share the link.</p></article>
+      <article class="card"><span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v5"></path></svg></span><h3>Voice notes</h3><p>Hold to record, swipe to cancel, and play back at 1.5× speed.</p></article>
+      <article class="card"><span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg></span><h3>Shared albums</h3><p>Everyone adds photos from the trip to one album, in full quality.</p></article>
+      <article class="card"><span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><h3>Plans and polls</h3><p>Pick a time with a quick poll, then turn it into an event with reminders.</p></article>
+      <article class="card"><span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></span><h3>Calm notifications</h3><p>Get a quiet daily summary for busy circles, and real alerts only for mentions.</p></article>
+      <article class="card"><span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6a10 10 0 0 1 14 0"></path><path d="M8.5 16a5 5 0 0 1 7 0"></path><path d="M12 19.5h.01"></path></svg></span><h3>Works on slow networks</h3><p>Data saver mode keeps chats smooth on 2G and patchy connections.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 02 Split ═════ -->
+<section id="calm" class="sec" aria-labelledby="calm-title">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow"><b>02</b>Less noise</span>
+      <h2 id="calm-title" class="h2">Social, without the scrolling</h2>
+      <p class="lede">There's no endless feed to get lost in. Open {{appName}}, catch up with your people, and get on with your day.</p>
+      <ul class="checks">
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>No public profiles or follower counts</span></li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>No ads inside your conversations</span></li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>"Caught up" screen when you've seen everything</span></li>
+      </ul>
+      <a class="btn btn-ghost" href="#features">See all features</a>
+    </div>
+    <figure class="split-media media-ph" style="margin: 0">
+      <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>
+      <figcaption>Lifestyle photo · 1200 × 900</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════ 03 Split reversed ═════ -->
+<section id="plans" class="sec sec-alt" aria-labelledby="plans-title">
+  <div class="wrap split split-rev">
+    <div>
+      <span class="eyebrow"><b>03</b>Plan together</span>
+      <h2 id="plans-title" class="h2">From "we should meet up" to actually meeting</h2>
+      <p class="lede">Polls settle the time, events send reminders, and the shared album collects the photos afterwards.</p>
+      <ul class="checks">
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>One-tap RSVP: going, maybe, can't</span></li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Adds to your phone's calendar</span></li>
+      </ul>
+      <a class="btn btn-primary" href="Social-Download.dc.html">Download APK</a>
+    </div>
+    <figure class="split-media media-ph" style="margin: 0">
+      <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>
+      <figcaption>Event screen render · 1200 × 900</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════ 04 Screenshots carousel ═════ -->
+<section id="screens" class="sec" aria-labelledby="screens-title">
+  <div class="wrap">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px">
+      <div>
+        <span class="eyebrow"><b>04</b>Screenshots</span>
+        <h2 id="screens-title" class="h2">A closer look</h2>
+      </div>
+      <div class="car-ctrls">
+        <button type="button" class="icon-btn" onClick="{{togglePlay}}" aria-label="{{playLabel}}" title="{{playLabel}}">
+          <sc-if value="{{autoplaying}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+          <sc-if value="{{notAutoplaying}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"></path></svg></sc-if>
+        </button>
+        <button type="button" class="icon-btn" onClick="{{prev}}" aria-label="Previous screenshots"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button>
+        <button type="button" class="icon-btn" onClick="{{next}}" aria-label="Next screenshots"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button>
+      </div>
+    </div>
+    <div class="car" role="region" aria-roledescription="carousel" aria-label="App screenshots" onMouseEnter="{{hoverOn}}" onMouseLeave="{{hoverOff}}" onFocus="{{focusOn}}" onBlur="{{focusOff}}" onKeyDown="{{carKey}}" onTouchStart="{{touchStart}}" onTouchEnd="{{touchEnd}}">
+      <div class="car-view">
+        <div class="car-track" style="--i: {{idx}}">
+          <sc-for list="{{shots}}" as="s" hint-placeholder-count="4">
+            <figure class="car-slide" role="group" aria-roledescription="slide" aria-label="{{s.pos}}" aria-hidden="{{s.hidden}}">
+              <div class="phone phone-sm" aria-hidden="true"><div class="screen" style="gap: 8px">
+                <span style="font: 600 15px/1 var(--display)">{{s.title}}</span>
+                <sc-if value="{{s.isChats}}" hint-placeholder-val="{{ false }}">
+                  <sc-for list="{{s.rows}}" as="r" hint-placeholder-count="5">
+                    <div class="{{r.cls}}"><span class="{{r.av}}">{{r.ini}}</span><div style="flex: 1; display: flex; flex-direction: column; gap: 5px"><span style="font: 600 11.5px/1.2 var(--display)">{{r.name}}</span><span class="ln" style="width: {{r.w}}"></span></div><sc-if value="{{r.n}}" hint-placeholder-val="{{ false }}"><span class="unread">{{r.n}}</span></sc-if></div>
+                  </sc-for>
+                </sc-if>
+                <sc-if value="{{s.isThread}}" hint-placeholder-val="{{ false }}">
+                  <sc-for list="{{s.msgs}}" as="m" hint-placeholder-count="5"><div class="{{m.cls}}">{{m.t}}</div></sc-for>
+                  <div class="compose">Message<span class="send"></span></div>
+                </sc-if>
+                <sc-if value="{{s.isAlbum}}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size: 11px; color: var(--muted)">{{s.sub}}</span>
+                  <div class="album"><i style="background: #F6C9A8"></i><i style="background: #B9E3D6"></i><i style="background: #D6CCF5"></i><i style="background: #F4E1A1"></i><i style="background: #C9DDF6"></i><i style="background: #F6C9A8"></i><i style="background: #D6CCF5"></i><i style="background: #B9E3D6"></i><i style="background: #F4E1A1"></i><i style="background: #C9DDF6"></i><i style="background: #B9E3D6"></i><i style="background: #F6C9A8"></i></div>
+                </sc-if>
+                <sc-if value="{{s.isEvent}}" hint-placeholder-val="{{ false }}">
+                  <div class="ev"><span style="font: 600 13px/1.2 var(--display)">Saturday picnic</span><span style="font-size: 11px; color: var(--muted)">Sat · 11:00 am · Lake Park</span><span class="stack"><span class="av a1">AK</span><span class="av a2">RS</span><span class="av a3">MJ</span><span class="av a4">ZT</span></span></div>
+                  <div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px"><span class="gbtnx" style="height: 32px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 600 11px/32px var(--body); text-align: center">Going</span><span style="height: 32px; border-radius: 999px; background: var(--surface-2); font: 600 11px/32px var(--body); text-align: center">Maybe</span><span style="height: 32px; border-radius: 999px; background: var(--surface-2); font: 600 11px/32px var(--body); text-align: center">Can't</span></div>
+                  <div class="pollopt"><b style="width: 70%"></b><span>Bring food</span><span style="margin-left: auto">4</span></div>
+                  <div class="pollopt"><b style="width: 40%"></b><span>Bring games</span><span style="margin-left: auto">2</span></div>
+                </sc-if>
+                <sc-if value="{{s.isSettings}}" hint-placeholder-val="{{ false }}">
+                  <sc-for list="{{s.toggles}}" as="t" hint-placeholder-count="4">
+                    <div style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; background: var(--surface-2); font-size: 11.5px"><span style="flex: 1">{{t.l}}</span><span class="{{t.cls}}"></span></div>
+                  </sc-for>
+                </sc-if>
+              </div></div>
+              <figcaption>{{s.caption}}</figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </div>
+      <div class="car-dots" role="group" aria-label="Choose screenshot position">
+        <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+          <button type="button" class="{{d.cls}}" onClick="{{d.go}}" aria-label="{{d.label}}" aria-current="{{d.current}}"><span aria-hidden="true"></span></button>
+        </sc-for>
+      </div>
+      <p class="sr" aria-live="{{live}}" aria-atomic="true">{{liveMsg}}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 05 App info table ═════ -->
+<section id="info" class="sec sec-alt" aria-labelledby="info-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>05</b>App information</span>
+    <h2 id="info-title" class="h2">Everything about this release</h2>
+    <div class="info">
+      <div class="info-head">
+        <span class="appicon" aria-hidden="true" style="width: 56px; height: 56px; border-radius: 999px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></span>
+        <div class="t"><h3>{{appName}} — Private Group Chat</h3><p>Social · by Circlet Inc. (fictional)</p></div>
+        <span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Latest version</span>
+        <a class="btn btn-primary" href="Social-Download.dc.html">Download 42 MB</a>
+      </div>
+      <dl class="info-grid">
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg></span><div><dt>Version</dt><dd>5.0.2 (build 502)</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"></path><path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path></svg></span><div><dt>File size</dt><dd>42 MB</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span><div><dt>Downloads</dt><dd>500K+</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></span><div><dt>Requires</dt><dd>Android 8.0 or newer</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div><dt>Tested up to</dt><dd>Android 16</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg></span><div><dt>Publisher</dt><dd>Circlet Inc.</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><div><dt>Last updated</dt><dd><time datetime="2026-10-21">21 Oct 2026</time></dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><div><dt>Category</dt><dd>Social · Messaging</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><div><dt>Age requirement</dt><dd>13 and up</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><div><dt>Encryption</dt><dd>End-to-end for chats</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></span><div><dt>Ads</dt><dd>None inside chats</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><div><dt>Languages</dt><dd>English, Urdu, Hindi, Arabic +20</dd></div></div>
+      </dl>
+      <div class="info-foot"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v5h1"></path></svg>Sample figures for a fictional app. Replace with your release data.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 06 Privacy & safety ═════ -->
+<section id="privacy" class="sec" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>06</b>Privacy and safety</span>
+    <h2 id="privacy-title" class="h2">You're in control of who sees what</h2>
+    <ul class="ilist">
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><div><h3>Encrypted chats</h3><p>Messages, voice notes and photos are end-to-end encrypted. Not even we can read them.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M8 11h6"></path></svg></span><div><h3>Not searchable</h3><p>People can only reach you through an invite or a username you share.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></span><div><h3>Block and report</h3><p>Two taps from any message. Reports go to a human review team.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span><div><h3>Your data, your call</h3><p>Export everything or delete your account from settings, any time.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><div><h3>Teen protections</h3><p>Accounts under 18 start private, with stricter invite rules by default.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></span><div><h3>Kind by design</h3><p>No likes or public counts, so there's nothing to compete over.</p></div></li>
+    </ul>
+    <div class="grid grid-2" style="align-items: start">
+      <div class="card">
+        <h3 style="font-size: 19px">Permissions, and why</h3>
+        <div class="perm"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0"></path></svg></span><div><h3>Contacts <span class="badge b-neutral" style="margin-left: 6px">Optional</span></h3><p>Only if you choose "Find friends". Numbers are matched as anonymous codes.</p></div></div>
+        <div class="perm"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v5"></path></svg></span><div><h3>Microphone and camera <span class="badge b-neutral" style="margin-left: 6px">Optional</span></h3><p>Only while you record a voice note or take a photo.</p></div></div>
+        <div class="perm"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg></span><div><h3>Photos <span class="badge b-neutral" style="margin-left: 6px">Selected only</span></h3><p>You pick which photos to share. The app never scans your gallery.</p></div></div>
+        <div style="padding-top: 18px"><h3 style="font-size: 17px">Never requested</h3><ul class="never"><li>Background location</li><li>SMS</li><li>Call logs</li></ul></div>
+      </div>
+      <div class="card">
+        <span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+        <h3>Get {{appName}} only from here</h3>
+        <p>Copies on other sites can be changed to read your messages. Check the file's SHA-256 code on the download page before installing.</p>
+        <a class="btn btn-ghost" href="Social-Download.dc.html" style="margin-top: 20px">Go to download page</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 07 Install guide ═════ -->
+<section id="install" class="sec sec-alt" aria-labelledby="install-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>07</b>Install guide</span>
+    <h2 id="install-title" class="h2">Install in three steps</h2>
+    <ol class="steps">
+      <li class="card step"><h3>Download the APK</h3><p>Tap <strong style="color: var(--text)">Download APK</strong>. The file is 42 MB.</p></li>
+      <li class="card step"><h3>Allow this one install</h3><p>If asked, allow your browser in <span class="path">Settings › Apps › Special access › Install unknown apps</span>.</p></li>
+      <li class="card step"><h3>Sign up with your number</h3><p>Open {{appName}}, verify your phone number, then create or join a circle.</p></li>
+    </ol>
+    <div class="note note-warn" role="note">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+      <p><strong>We'll never ask for your verification code.</strong> Anyone who messages you asking for it is trying to take over your account. Switch "Install unknown apps" back off after installing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 08 Versions ═════ -->
+<section id="versions" class="sec" aria-labelledby="versions-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>08</b>Updates</span>
+    <h2 id="versions-title" class="h2">Version history</h2>
+    <div class="tbl-box" tabindex="0" role="region" aria-labelledby="versions-title">
+      <table class="tbl">
+        <caption>Each release with its date, size and main changes</caption>
+        <thead><tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col">Size</th><th scope="col">What changed</th><th scope="col"><span class="sr">Download</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5.0.2 <span class="badge b-cur" style="margin-left: 8px">Latest</span></th><td class="m">Oct 2026</td><td class="m">42 MB</td><td class="m">Shared albums, faster photo uploads</td><td><a href="Social-Download.dc.html">Download<span class="sr"> version 5.0.2</span></a></td></tr>
+          <tr><th scope="row">4.9.0</th><td class="m">Sep 2026</td><td class="m">40 MB</td><td class="m">Events with RSVP and reminders</td><td><a href="Social-Download.dc.html">Download<span class="sr"> version 4.9.0</span></a></td></tr>
+          <tr><th scope="row">4.8.3</th><td class="m">Aug 2026</td><td class="m">39 MB</td><td class="m">Data saver mode for slow networks</td><td><a href="Social-Download.dc.html">Download<span class="sr"> version 4.8.3</span></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 09 FAQ ═════ -->
+<section id="faq" class="sec sec-alt" aria-labelledby="faq-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>09</b>FAQ</span>
+    <h2 id="faq-title" class="h2">Frequently asked questions</h2>
+    <div class="acc-list">
+      <details class="acc"><summary>Is {{appName}} free?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Yes, and there are no ads in your chats. An optional supporter plan adds extra storage for albums.</p></div></details>
+      <details class="acc"><summary>Do my friends need {{appName}} too?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Yes. Send them an invite link from any circle; it opens this page so they can install safely.</p></div></details>
+      <details class="acc"><summary>Can I move my chats to a new phone?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Turn on encrypted backup in <span class="path">Settings › Chats › Backup</span>, then sign in on the new phone and restore.</p></div></details>
+      <details class="acc"><summary>I'm not getting the verification code<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Check the number and country code, wait two minutes, then tap "Call me instead". Signal-blocking apps can also stop the message.</p></div></details>
+      <details class="acc"><summary>How do I report someone?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Press and hold any message, then tap Report. You can block the person at the same time.</p></div></details>
+      <details class="acc"><summary>How do I delete my account?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Go to <span class="path">Settings › Account › Delete account</span>. Your data is removed within 30 days.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 10 Community ═════ -->
+<section id="community" class="sec" aria-labelledby="community-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>10</b>Stay in touch</span>
+    <h2 id="community-title" class="h2">Follow {{appName}}</h2>
+    <ul class="social">
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></span><span><strong>Instagram</strong><span class="h">Tips and stories</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></span><span><strong>X</strong><span class="h">Product news</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"></path><path d="M8 9h8M8 12h5"></path></svg></span><span><strong>Help center</strong><span class="h">Guides and support</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════ CTA ═════ -->
+<section class="wrap" aria-labelledby="cta-title" style="padding-bottom: 96px">
+  <div class="cta">
+    <span class="stack" aria-hidden="true"><span class="av a1" style="width: 44px; height: 44px; font-size: 14px">AK</span><span class="av a2" style="width: 44px; height: 44px; font-size: 14px">RS</span><span class="av a3" style="width: 44px; height: 44px; font-size: 14px">MJ</span><span class="av a4" style="width: 44px; height: 44px; font-size: 14px">ZT</span><span class="av a5" style="width: 44px; height: 44px; font-size: 14px">+</span></span>
+    <h2 id="cta-title" class="h2" style="margin: 0">Start your first circle</h2>
+    <p class="lede" style="margin: 0">Version 5.0.2 · 42 MB · Android 8.0+ · Ages 13+</p>
+    <a class="btn btn-primary" href="Social-Download.dc.html" style="min-height: 56px; padding: 0 28px; font-size: 17px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+      Download APK
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span style="font: 600 21px/1 var(--display); color: var(--text)">{{appName}}</span>
+        <p style="margin-top: 12px; max-width: 46ch">{{appName}} is a fictional app used to demonstrate this landing page template.</p>
+      </div>
+      <nav aria-label="Page sections"><h2>On this page</h2><ul><li><a href="#features">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#versions">Updates</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="#top">Privacy policy</a></li><li><a href="#top">Terms of use</a></li><li><a href="#top">Community guidelines</a></li><li><a href="#top">Safety center</a></li></ul></nav>
+    </div>
+    <p style="margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--hair); font-size: 14px">© 2026 Circlet Inc. (demo). Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"appName":{"editor":"text","default":"Circlet","section":"Brand"},"accent":{"editor":"color","default":"#0F766E","options":["#0F766E","#4338CA","#B4235A","#C2410C"],"section":"Brand"},"accentDark":{"editor":"color","default":"#5EEAD4","options":["#5EEAD4","#A5A0FF","#F9A8D4","#FDBA74"],"section":"Brand"},"theme":{"editor":"enum","options":["auto","light","dark"],"default":"light","section":"Theme"},"$preview":{"width":1280,"height":9800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, sysDark: false, idx: 0, perView: 4, playing: true, hover: false, focus: false, manual: false };
+    // Screenshot slides. kind: chats | thread | album | event | settings
+    this.SHOTS = [
+      { kind: 'chats', title: 'Circles', caption: 'All your circles',
+        rows: [['Weekend crew', 'WC', 'a2', '60%', 3, true], ['Family', 'FA', 'a1', '45%', 0], ['Book club', 'BC', 'a3', '70%', 1], ['Flatmates', 'FM', 'a4', '38%', 0], ['Uni friends', 'UF', 'a5', '55%', 0]] },
+      { kind: 'thread', title: 'Weekend crew', caption: 'Group chat',
+        msgs: [['them', 'Who’s free Saturday?'], ['them', 'Picnic at the lake?'], ['me', 'I’m in! Bringing snacks'], ['them', 'Same, see you at 11'], ['me', 'Perfect']] },
+      { kind: 'event', title: 'Plans', caption: 'Events and polls' },
+      { kind: 'album', title: 'Lake day', sub: '48 photos · 5 people', caption: 'Shared albums' },
+      { kind: 'thread', title: 'Family', caption: 'Voice notes and replies',
+        msgs: [['them', 'Voice note · 0:24'], ['me', 'Haha, yes'], ['them', 'Dinner Sunday at ours'], ['me', 'Can’t wait']] },
+      { kind: 'settings', title: 'Privacy', caption: 'Privacy controls',
+        toggles: [['Find me by number', false], ['Read receipts', true], ['Daily summary', true], ['Encrypted backup', true], ['Show last seen', false]] },
+      { kind: 'chats', title: 'Caught up', caption: 'Calm notifications',
+        rows: [['Weekend crew', 'WC', 'a2', '50%', 0], ['Family', 'FA', 'a1', '40%', 0], ['Book club', 'BC', 'a3', '60%', 0]] }
+    ];
+  }
+  componentDidMount() {
+    try {
+      this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+      this.onMq = () => this.setState({ sysDark: this.mq.matches });
+      this.onMq();
+      this.mq.addEventListener('change', this.onMq);
+    } catch (e) {}
+    this.onResize = () => {
+      const w = window.innerWidth;
+      const pv = w >= 1100 ? 4 : w >= 900 ? 3 : w >= 560 ? 2 : 1;
+      const max = Math.max(0, this.SHOTS.length - pv);
+      this.setState((st) => ({ perView: pv, idx: Math.min(st.idx, max) }));
+    };
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ playing: false }); } catch (e) {}
+    this.timer = setInterval(() => {
+      const st = this.state;
+      if (st.playing && !st.hover && !st.focus) this.step(1, false);
+    }, 4000);
+  }
+  componentWillUnmount() {
+    try { this.mq.removeEventListener('change', this.onMq); } catch (e) {}
+    window.removeEventListener('resize', this.onResize);
+    clearInterval(this.timer);
+  }
+  step(d, manual) {
+    const max = Math.max(0, this.SHOTS.length - this.state.perView);
+    let i = this.state.idx + d;
+    if (i > max) i = 0;
+    if (i < 0) i = max;
+    this.setState({ idx: i, manual: !!manual });
+  }
+  renderVals() {
+    const st = this.state;
+    const theme = st.theme || this.props.theme || 'light';
+    const isDark = theme === 'dark' || (theme === 'auto' && st.sysDark);
+    const pv = st.perView, total = this.SHOTS.length, maxIdx = Math.max(0, total - pv);
+    const shots = this.SHOTS.map((s, i) => ({
+      title: s.title, sub: s.sub || '', caption: s.caption,
+      isChats: s.kind === 'chats', isThread: s.kind === 'thread', isAlbum: s.kind === 'album', isEvent: s.kind === 'event', isSettings: s.kind === 'settings',
+      rows: (s.rows || []).map((r) => ({ name: r[0], ini: r[1], av: 'av ' + r[2], w: r[3], n: r[4] || 0, cls: r[5] ? 'chatrow on' : 'chatrow' })),
+      msgs: (s.msgs || []).map((m) => ({ cls: 'bub ' + m[0], t: m[1] })),
+      toggles: (s.toggles || []).map((t) => ({ l: t[0], cls: t[1] ? 'tog' : 'tog off' })),
+      pos: (i + 1) + ' of ' + total + ': ' + s.caption,
+      hidden: (i >= st.idx && i < st.idx + pv) ? 'false' : 'true'
+    }));
+    const dots = Array.from({ length: maxIdx + 1 }, (_, i) => ({
+      cls: i === st.idx ? 'dot on' : 'dot', current: i === st.idx ? 'true' : 'false',
+      label: 'Show screenshots ' + (i + 1) + ' to ' + Math.min(total, i + pv) + ' of ' + total,
+      go: () => this.setState({ idx: i, manual: true })
+    }));
+    const last = Math.min(total, st.idx + pv);
+    return {
+      appName: this.props.appName ?? 'Circlet',
+      accent: this.props.accent ?? '#0F766E',
+      accentDark: this.props.accentDark ?? '#5EEAD4',
+      theme, isDark, isLight: !isDark,
+      themeLabel: isDark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: () => this.setState({ theme: isDark ? 'light' : 'dark' }),
+      idx: st.idx, shots, dots,
+      autoplaying: st.playing, notAutoplaying: !st.playing,
+      playLabel: st.playing ? 'Pause automatic sliding' : 'Start automatic sliding',
+      togglePlay: () => this.setState({ playing: !st.playing }),
+      prev: () => this.step(-1, true), next: () => this.step(1, true),
+      hoverOn: () => this.setState({ hover: true }), hoverOff: () => this.setState({ hover: false }),
+      focusOn: () => this.setState({ focus: true }),
+      focusOff: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.setState({ focus: false }); },
+      carKey: (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); this.step(1, true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); this.step(-1, true); }
+      },
+      touchStart: (e) => { this.tx = e.touches[0].clientX; this.setState({ hover: true }); },
+      touchEnd: (e) => { const dx = e.changedTouches[0].clientX - (this.tx || 0); if (Math.abs(dx) > 40) this.step(dx < 0 ? 1 : -1, true); this.setState({ hover: false }); },
+      live: st.manual ? 'polite' : 'off',
+      liveMsg: st.idx + 1 === last ? 'Showing screenshot ' + last + ' of ' + total : 'Showing screenshots ' + (st.idx + 1) + ' to ' + last + ' of ' + total
+    };
+  }
+}
+</script>
+</body>
+</html>

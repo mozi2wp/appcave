@@ -1,0 +1,109 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Download.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "page": "utility",
+      "title": "Download page",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "Game-Download.dc.html": {
+      "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "page": "game",
+      "title": "Game download page",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Game-Main.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "game",
+      "title": "Game landing — Cloudhop",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "utility",
+      "title": "Landing page — Kitebox (demo app)",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Sections.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "utility",
+      "title": "Extra sections — mix and match",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Social-Download.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "page": "social",
+      "title": "Social download page",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Social-Main.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "social",
+      "title": "Social landing — Circlet",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-31T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {},
+  "order": [
+    "Game-Main.dc.html",
+    "Game-Download.dc.html",
+    "Social-Main.dc.html",
+    "Social-Download.dc.html",
+    "Main.dc.html",
+    "Sections.dc.html",
+    "Download.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "utility",
+      "name": "Utility · Kitebox"
+    },
+    {
+      "id": "game",
+      "name": "Game · Cloudhop"
+    },
+    {
+      "id": "social",
+      "name": "Social · Circlet"
+    }
+  ],
+  "title": "App Landing Page Template"
+}

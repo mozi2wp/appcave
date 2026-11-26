@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kitebox — App landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+/* ── Design tokens ─────────────────────────────────────────────
+   Light is default; dark via data-theme="dark", or data-theme="auto"
+   + system preference. --ac-light / --ac-dark come from the Tweaks
+   panel so the template can be reskinned per app. */
+.kb{
+  --bg:#F6F6F8; --surface:#FFFFFF; --surface-2:#EEEFF3; --text:#15161B; --muted:#565B68;
+  --border:#8A8F9C; --hair:#E3E4E9; --accent:var(--ac-light); --on-accent:#FFFFFF;
+  --success:#157F3D; --warning:#8F5200; --error:#B42318;
+  --success-bg:#E7F5EC; --warning-bg:#FDF3E1; --error-bg:#FCEBEA;
+  --phone:#15161B; --shadow:0 1px 2px rgba(20,22,27,.06),0 8px 24px rgba(20,22,27,.06);
+  --shadow-2:0 2px 4px rgba(20,22,27,.08),0 24px 48px rgba(20,22,27,.12);
+  --focus:var(--accent);
+  --display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; color-scheme:light;
+}
+.kb[data-theme="dark"]{
+  --bg:#0F1014; --surface:#191A20; --surface-2:#22232B; --text:#F1F2F5; --muted:#A4A9B6;
+  --border:#6E7380; --hair:#2A2C34; --accent:var(--ac-dark); --on-accent:#0F1014;
+  --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+  --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517;
+  --phone:#000000; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  .kb[data-theme="auto"]{
+    --bg:#0F1014; --surface:#191A20; --surface-2:#22232B; --text:#F1F2F5; --muted:#A4A9B6;
+    --border:#6E7380; --hair:#2A2C34; --accent:var(--ac-dark); --on-accent:#0F1014;
+    --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+    --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517;
+    --phone:#000000; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+.kb *{box-sizing:border-box}
+.kb h1,.kb h2,.kb h3{font-family:var(--display); line-height:1.15; margin:0; letter-spacing:-0.01em}
+.kb p{margin:0}
+.kb a{color:var(--accent); text-underline-offset:3px}
+.kb a:hover{text-decoration-thickness:2px}
+.kb :focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
+.wrap{width:100%; max-width:1200px; margin:0 auto; padding:0 16px}
+@media (min-width:768px){.wrap{padding:0 32px}}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.skip{position:absolute; left:16px; top:-60px; z-index:50; background:var(--accent); color:var(--on-accent)!important; padding:12px 16px; border-radius:8px; font-weight:600; text-decoration:none; transition:top .15s}
+.skip:focus{top:12px}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:999px; font:600 16px/1 var(--body); text-decoration:none!important; border:1.5px solid transparent; cursor:pointer; transition:background-color .18s, transform .15s, box-shadow .18s, border-color .18s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--accent); color:var(--on-accent)!important; box-shadow:0 1px 0 rgba(255,255,255,.15) inset, 0 6px 16px color-mix(in srgb, var(--accent) 28%, transparent)}
+.btn-primary:hover{background:color-mix(in srgb, var(--accent) 88%, var(--text))}
+.btn-ghost{background:transparent; color:var(--text)!important; border-color:var(--border)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-sm{min-height:44px; padding:0 18px; font-size:15px}
+.icon-btn{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:1.5px solid var(--hair); background:var(--surface); color:var(--text); cursor:pointer; transition:background-color .18s,border-color .18s}
+.icon-btn:hover{background:var(--surface-2); border-color:var(--border)}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.hdr{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--hair)}
+.nav-links{display:none; gap:4px; list-style:none; margin:0; padding:0}
+.nav-links a{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border-radius:999px; color:var(--muted); text-decoration:none; font-weight:500; font-size:15px; transition:color .15s, background-color .15s}
+.nav-links a:hover{color:var(--text); background:var(--surface-2)}
+.menu{position:relative}
+.menu > summary{list-style:none}
+.menu > summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute; right:0; top:52px; width:min(280px, calc(100vw - 32px)); background:var(--surface); border:1px solid var(--hair); border-radius:16px; box-shadow:var(--shadow-2); padding:8px; display:flex; flex-direction:column}
+.menu-panel a{display:flex; align-items:center; min-height:48px; padding:0 14px; border-radius:10px; color:var(--text); text-decoration:none; font-weight:500}
+.menu-panel a:hover{background:var(--surface-2)}
+.hdr-dl{display:none}
+@media (min-width:960px){ .nav-links{display:flex} .menu{display:none} }
+@media (min-width:560px){ .hdr-dl{display:inline-flex} }
+
+/* ── Sections ───────────────────────────────────────────────── */
+.sec{padding:72px 0; scroll-margin-top:72px}
+@media (min-width:768px){.sec{padding:96px 0}}
+.sec-alt{background:var(--surface); border-top:1px solid var(--hair); border-bottom:1px solid var(--hair)}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; font:600 13px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.eyebrow b{display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:24px; padding:0 8px; border-radius:999px; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); font-weight:700; letter-spacing:0}
+.h2{font-size:31px; margin-top:14px}
+@media (min-width:768px){.h2{font-size:39px}}
+.lede{color:var(--muted); font-size:18px; max-width:62ch; margin-top:14px}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.hero{display:grid; gap:48px; align-items:center; padding:48px 0 64px}
+@media (min-width:960px){ .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); padding:72px 0 88px} }
+.h1{font-size:39px; letter-spacing:-0.02em}
+@media (min-width:768px){ .h1{font-size:49px} }
+@media (min-width:1280px){ .h1{font-size:56px} }
+.facts{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1px; background:var(--hair); border:1px solid var(--hair); border-radius:16px; overflow:hidden; margin:0}
+@media (min-width:640px){ .facts{grid-template-columns:repeat(4, minmax(0,1fr))} }
+.fact{background:var(--surface); padding:14px 16px; margin:0}
+.fact dt{font-size:13px; color:var(--muted); font-weight:500}
+.fact dd{margin:2px 0 0; font:600 17px/1.3 var(--display)}
+.sha{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; background:var(--surface); border:1px solid var(--hair); border-radius:16px; padding:10px 10px 10px 16px}
+.sha code{font:500 13px/1.4 var(--mono); color:var(--muted); overflow-wrap:anywhere; flex:1 1 220px}
+.chip-btn{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border-radius:999px; border:1.5px solid var(--border); background:transparent; color:var(--text); font:600 14px/1 var(--body); cursor:pointer; transition:background-color .15s}
+.chip-btn:hover{background:var(--surface-2)}
+
+/* ── Phone mockups (decorative) ─────────────────────────────── */
+.phone{width:280px; height:576px; border-radius:44px; background:var(--phone); padding:10px; box-shadow:var(--shadow-2); flex:none}
+.screen{width:100%; height:100%; border-radius:34px; background:var(--surface); overflow:hidden; display:flex; flex-direction:column; padding:18px 16px; gap:12px; color:var(--text)}
+.phone-sm{width:220px; height:452px; border-radius:36px; padding:8px}
+.phone-sm .screen{border-radius:28px; padding:14px 12px; gap:10px}
+.row{display:flex; align-items:center; gap:10px; padding:10px; border-radius:14px; background:var(--surface-2)}
+.ic{width:34px; height:34px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; flex:none}
+.bar{height:8px; border-radius:99px; background:var(--hair); overflow:hidden}
+.bar > i{display:block; height:100%; border-radius:99px; background:var(--accent)}
+.ln{height:8px; border-radius:99px; background:var(--hair)}
+.thumbs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px}
+.thumbs i{aspect-ratio:1; border-radius:8px; background:color-mix(in srgb, var(--accent) 18%, var(--surface-2))}
+.thumbs i.sel{outline:2px solid var(--accent); outline-offset:-2px}
+
+/* ── Cards / grids ──────────────────────────────────────────── */
+.grid{display:grid; gap:16px; margin-top:40px}
+@media (min-width:640px){ .grid-3{grid-template-columns:repeat(2, minmax(0,1fr))} .grid-2{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (min-width:1024px){ .grid-3{grid-template-columns:repeat(3, minmax(0,1fr))} }
+.card{background:var(--surface); border:1px solid var(--hair); border-radius:16px; padding:24px; transition:border-color .18s, box-shadow .18s, transform .18s}
+.sec-alt .card{background:var(--bg)}
+.card:hover{border-color:var(--border); box-shadow:var(--shadow)}
+.card h3{font-size:20px; margin-top:16px}
+.card p{color:var(--muted); margin-top:8px}
+.feat-ic{width:48px; height:48px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--accent) 13%, transparent); color:var(--accent)}
+
+/* ── Screenshot carousel ─────────────────────────────────────
+   --n slides visible per breakpoint; JS reads the same breakpoints. */
+.car{margin-top:40px; --gap:24px; --n:1}
+@media (min-width:560px){ .car{--n:2} }
+@media (min-width:900px){ .car{--n:3} }
+@media (min-width:1100px){ .car{--n:4} }
+.car-view{overflow:hidden; padding:8px 0 16px; margin:0 -4px}
+.car-track{display:flex; gap:var(--gap); padding:0 4px; transform:translateX(calc(-1 * var(--i) * ((100% + var(--gap)) / var(--n)))); transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.car-slide{margin:0; flex:0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); min-width:0; display:flex; flex-direction:column; align-items:center; gap:14px}
+.car-slide figcaption{font-weight:600; font-size:15px}
+.car-ctrls{display:flex; gap:8px}
+.car-ctrls .icon-btn[disabled]{opacity:.45; cursor:default}
+.car-ctrls .icon-btn[disabled]:hover{background:var(--surface); border-color:var(--hair)}
+.car-dots{display:flex; justify-content:center; flex-wrap:wrap; gap:4px; margin-top:8px}
+.dot{width:32px; height:32px; border:0; padding:0; background:transparent; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; border-radius:999px}
+.dot span{width:10px; height:10px; border-radius:999px; background:var(--border); transition:width .25s, background-color .25s}
+.dot:hover span{background:var(--muted)}
+.dot.on span{width:28px; background:var(--accent)}
+
+/* Steps */
+.steps{list-style:none; padding:0; margin:40px 0 0; display:grid; gap:16px; counter-reset:s}
+@media (min-width:900px){ .steps{grid-template-columns:repeat(3, minmax(0,1fr))} }
+.step{position:relative; padding-top:72px}
+.step::before{counter-increment:s; content:counter(s); position:absolute; top:24px; left:24px; width:36px; height:36px; border-radius:999px; background:var(--accent); color:var(--on-accent); font:700 16px/36px var(--display); text-align:center}
+.step h3{margin-top:0}
+.path{display:inline-block; font:500 14px/1.5 var(--mono); background:var(--surface-2); padding:2px 8px; border-radius:6px; color:var(--text)}
+
+/* Callouts */
+.note{display:flex; gap:14px; align-items:flex-start; border-radius:16px; padding:18px 20px; margin-top:24px; border:1px solid}
+.note p{color:var(--text)}
+.note-warn{background:var(--warning-bg); border-color:color-mix(in srgb, var(--warning) 40%, transparent)}
+.note-warn svg{color:var(--warning)}
+
+/* Status badges: icon + text, never color alone */
+.badge{display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:0 10px; border-radius:999px; font:600 13px/1 var(--body); white-space:nowrap}
+.b-ok{background:var(--success-bg); color:var(--success)}
+.b-warn{background:var(--warning-bg); color:var(--warning)}
+.b-no{background:var(--error-bg); color:var(--error)}
+.b-cur{background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent)}
+.compat{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.compat h3{margin-top:0; font-size:18px}
+
+/* Table */
+.tbl-box{margin-top:40px; overflow-x:auto; border:1px solid var(--hair); border-radius:16px; background:var(--surface)}
+.tbl{width:100%; border-collapse:collapse; min-width:680px}
+.tbl caption{text-align:left; padding:16px 20px 0; color:var(--muted); font-size:14px}
+.tbl th,.tbl td{text-align:left; padding:16px 20px; border-bottom:1px solid var(--hair); vertical-align:middle}
+.tbl thead th{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600}
+.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background-color .15s}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl tbody th{font:600 16px/1.3 var(--display)}
+.tbl td.m{color:var(--muted)}
+
+/* Permissions */
+.perm{display:flex; gap:14px; align-items:flex-start; padding:18px 0; border-bottom:1px solid var(--hair)}
+.perm:last-child{border-bottom:0}
+.perm h3{margin-top:0; font-size:17px}
+.perm p{color:var(--muted); margin-top:4px}
+.never{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:14px 0 0}
+.never li{display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--hair); background:var(--surface-2); font-weight:500; font-size:15px}
+pre.cmd{margin:14px 0 0; font:500 14px/1.6 var(--mono); background:var(--phone); color:#E6E7EB; padding:14px 16px; border-radius:12px; overflow-x:auto}
+
+/* Accordions (native details) */
+.acc{border:1px solid var(--hair); border-radius:16px; background:var(--surface); overflow:hidden}
+.sec-alt .acc{background:var(--bg)}
+.acc + .acc{margin-top:12px}
+.acc > summary{list-style:none; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px; padding:16px 20px; cursor:pointer; font:600 17px/1.35 var(--display); transition:background-color .15s}
+.acc > summary::-webkit-details-marker{display:none}
+.acc > summary:hover{background:var(--surface-2)}
+.acc > summary:focus-visible{outline-offset:-3px; border-radius:16px}
+.acc .chev{flex:none; transition:transform .2s; color:var(--muted)}
+.acc[open] .chev{transform:rotate(180deg)}
+.acc .acc-body{padding:0 20px 20px; color:var(--muted); max-width:72ch}
+.acc .acc-body p + p{margin-top:10px}
+.acc-list{margin-top:40px; max-width:860px}
+
+/* CTA + footer */
+.cta{border-radius:28px; padding:48px 24px; text-align:center; background:var(--surface); border:1px solid var(--hair); box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; gap:18px}
+@media (min-width:768px){ .cta{padding:72px 48px} }
+.foot{border-top:1px solid var(--hair); padding:48px 0 40px; color:var(--muted); font-size:15px}
+.foot-grid{display:grid; gap:32px}
+@media (min-width:768px){ .foot-grid{grid-template-columns:minmax(0,2fr) repeat(2, minmax(0,1fr))} }
+.foot h2{font:600 14px/1 var(--body); text-transform:uppercase; letter-spacing:.08em; color:var(--text); margin-bottom:12px}
+.foot ul{list-style:none; padding:0; margin:0}
+.foot li a{display:inline-flex; align-items:center; min-height:36px; color:var(--muted); text-decoration:none}
+.foot li a:hover{color:var(--text); text-decoration:underline}
+
+/* ── Split: text + media (alternating) ──────────────────────
+   Text is always first in the DOM (reading order); .split-rev only
+   moves the media visually on wide screens. */
+.split{display:grid; gap:40px; align-items:center}
+@media (min-width:900px){ .split{grid-template-columns:repeat(2, minmax(0,1fr)); gap:72px} .split-rev .split-media{order:-1} }
+.media-ph{position:relative; aspect-ratio:4/3; border-radius:24px; overflow:hidden; border:1px solid var(--hair);
+  background:
+    linear-gradient(var(--hair) 1px, transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0/32px 32px,
+    color-mix(in srgb, var(--accent) 10%, var(--surface));
+  display:flex; align-items:center; justify-content:center}
+.media-ph figcaption{position:absolute; left:16px; bottom:16px; display:inline-flex; align-items:center; gap:8px; min-height:32px; padding:0 12px; border-radius:999px; background:var(--surface); color:var(--muted); font:500 13px/1 var(--body); border:1px solid var(--hair)}
+.checks{list-style:none; padding:0; margin:24px 0 0; display:flex; flex-direction:column; gap:12px}
+.checks li{display:flex; gap:12px; align-items:flex-start}
+.checks svg{flex:none; margin-top:3px; color:var(--success)}
+.split .btn{margin-top:28px}
+
+/* ── Icon + text list (no cards) ────────────────────────────── */
+.ilist{list-style:none; padding:0; margin:40px 0 0; display:grid; gap:32px 40px}
+@media (min-width:640px){ .ilist{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (min-width:1024px){ .ilist{grid-template-columns:repeat(3, minmax(0,1fr))} }
+.ilist li{display:flex; gap:16px; align-items:flex-start}
+.ilist h3{font-size:18px}
+.ilist p{color:var(--muted); margin-top:4px}
+.ilist .feat-ic{flex:none; width:44px; height:44px; border-radius:12px}
+
+/* ── Social / community links ───────────────────────────────── */
+.social{list-style:none; padding:0; margin:40px 0 0; display:grid; gap:12px}
+@media (min-width:640px){ .social{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (min-width:1024px){ .social{grid-template-columns:repeat(3, minmax(0,1fr))} }
+.soc{display:flex; align-items:center; gap:14px; min-height:76px; padding:14px 18px; border-radius:16px; border:1px solid var(--hair); background:var(--surface); color:var(--text)!important; text-decoration:none!important; transition:border-color .18s, box-shadow .18s, background-color .18s}
+.soc:hover{border-color:var(--border); box-shadow:var(--shadow)}
+.soc .feat-ic{flex:none; width:44px; height:44px; border-radius:12px}
+.soc strong{display:block; font:600 16px/1.3 var(--display)}
+.soc span.h{display:block; font-size:14px; color:var(--muted)}
+.soc .go{margin-left:auto; color:var(--muted); flex:none; transition:transform .18s}
+.soc:hover .go{transform:translateX(3px)}
+.soc-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.soc-row a{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:1px solid var(--hair); color:var(--muted); transition:color .15s, border-color .15s, background-color .15s}
+.soc-row a:hover{color:var(--text); border-color:var(--border); background:var(--surface-2)}
+
+/* Reduced motion: no transitions, no smooth scroll, no press nudge */
+@media (prefers-reduced-motion: reduce){
+  .kb *,.kb *::before,.kb *::after{transition:none!important; animation:none!important; scroll-behavior:auto!important}
+  .btn:active{transform:none}
+}
+</style>
+</helmet>
+
+<div class="kb" data-theme="{{theme}}" style="--ac-light: {{accent}}; --ac-dark: {{accentDark}}; min-height: 100vh">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ═════ Header ═════ -->
+<header class="hdr">
+  <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px">
+    <a href="#top" aria-label="{{appName}} home" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text)">
+      <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 9l9 13 9-13z"></path><path d="M3 9h18"></path><path d="M12 2v20"></path></svg>
+      </span>
+      <span style="font: 700 19px/1 var(--display)">{{appName}}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#install">Install guide</a></li>
+        <li><a href="#versions">Versions</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <button type="button" class="icon-btn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        </sc-if>
+      </button>
+      <a class="btn btn-primary btn-sm hdr-dl" href="Download.dc.html">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+        Download
+      </a>
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Open menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </summary>
+        <nav class="menu-panel" aria-label="Mobile">
+          <a href="#features">Features</a>
+          <a href="#install">Install guide</a>
+          <a href="#versions">Versions</a>
+          <a href="#safety">Safety</a>
+          <a href="#faq">FAQ</a>
+          <a href="Download.dc.html" class="btn btn-primary" style="margin-top: 6px; justify-content: center">Download APK</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline: none">
+
+<!-- ═════ Hero ═════ -->
+<section id="top" class="wrap" aria-labelledby="hero-title">
+  <div class="hero">
+    <div id="download" style="display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 90px">
+      <span class="badge b-cur" style="align-self: flex-start">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+        New in 2.4: faster duplicate scan
+      </span>
+      <h1 id="hero-title" class="h1">Free up phone storage in minutes — without losing anything you care about.</h1>
+      <p style="font-size: 19px; color: var(--muted); max-width: 54ch">{{appName}} finds duplicate photos, oversized videos and leftover app files, then shows you exactly what will go. Nothing is deleted until you say so.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <a class="btn btn-primary" href="Download.dc.html" style="min-height: 56px; padding: 0 28px; font-size: 17px">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          Download APK
+        </a>
+        <a class="btn btn-ghost" href="#versions" style="min-height: 56px">Previous versions</a>
+      </div>
+      <dl class="facts" aria-label="File details">
+        <div class="fact"><dt>Version</dt><dd>2.4.1</dd></div>
+        <div class="fact"><dt>File size</dt><dd>18.6 MB</dd></div>
+        <div class="fact"><dt>Requires</dt><dd>Android 8.0+</dd></div>
+        <div class="fact"><dt>Updated</dt><dd>Oct 2026</dd></div>
+      </dl>
+      <div class="sha">
+        <span style="font: 600 13px/1 var(--body); color: var(--text)">SHA-256</span>
+        <code>{{checksum}}</code>
+        <button type="button" class="chip-btn" onClick="{{copySha}}">
+          <sc-if value="{{copied}}" hint-placeholder-val="{{ false }}">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          </sc-if>
+          <sc-if value="{{notCopied}}" hint-placeholder-val="{{ true }}">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+          </sc-if>
+          {{copyLabel}}
+        </button>
+        <span class="sr" aria-live="polite">{{copyStatus}}</span>
+      </div>
+    </div>
+
+    <!-- Decorative hero phone -->
+    <div aria-hidden="true" style="display: flex; justify-content: center; position: relative">
+      <div style="position: absolute; inset: 8% 4% 4% 4%; border-radius: 48px; background: color-mix(in srgb, var(--accent) 12%, transparent)"></div>
+      <div class="phone" style="position: relative">
+        <div class="screen">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <span style="font: 700 18px/1 var(--display)">Storage</span>
+            <span class="ln" style="width: 28px; height: 28px; border-radius: 99px"></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 18px; background: var(--surface-2)">
+            <svg width="88" height="88" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--hair)" stroke-width="4"></circle><circle cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="66 94" transform="rotate(-90 18 18)"></circle></svg>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font: 700 22px/1 var(--display)">41 GB</span>
+              <span style="font-size: 12px; color: var(--muted)">of 64 GB used</span>
+              <span style="font-size: 12px; color: var(--success); font-weight: 600">6.2 GB can be freed</span>
+            </div>
+          </div>
+          <div class="row"><span class="ic" style="background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="2"></rect><path d="M8 21h11a2 2 0 0 0 2-2V8"></path></svg></span><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Duplicate photos</span><div class="bar"><i style="width: 62%"></i></div></div><span style="font-size: 12px; font-weight: 600">2.8 GB</span></div>
+          <div class="row"><span class="ic" style="background: var(--warning-bg); color: var(--warning)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"></rect><path d="m17 10 5-3v10l-5-3"></path></svg></span><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Large videos</span><div class="bar"><i style="width: 44%"></i></div></div><span style="font-size: 12px; font-weight: 600">2.1 GB</span></div>
+          <div class="row"><span class="ic" style="background: var(--success-bg); color: var(--success)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 9h6v6H9z"></path></svg></span><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">App cache</span><div class="bar"><i style="width: 22%"></i></div></div><span style="font-size: 12px; font-weight: 600">1.3 GB</span></div>
+          <div style="margin-top: auto; height: 46px; border-radius: 999px; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px">Review 6.2 GB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 01 Features ═════ -->
+<section id="features" class="sec sec-alt" aria-labelledby="features-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>01</b>Features</span>
+    <h2 id="features-title" class="h2">Everything you need to keep storage tidy</h2>
+    <p class="lede">Six focused tools in one small app. No account, no subscription, no clutter.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="2"></rect><path d="M8 21h11a2 2 0 0 0 2-2V8"></path></svg></span>
+        <h3>Duplicate finder</h3>
+        <p>Spots identical and near-identical photos, then suggests the best copy to keep.</p>
+      </article>
+      <article class="card">
+        <span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15v2M11 11v6M15 7v10M19 4v13"></path></svg></span>
+        <h3>Large file scanner</h3>
+        <p>Lists your biggest files by size so you can reclaim space with a few taps.</p>
+      </article>
+      <article class="card">
+        <span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg></span>
+        <h3>30-day safe bin</h3>
+        <p>Removed files wait in a bin for 30 days, so any mistake is one tap from undone.</p>
+      </article>
+      <article class="card">
+        <span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+        <h3>Folder browser</h3>
+        <p>A clean file manager for internal storage and SD cards, with search and sorting.</p>
+      </article>
+      <article class="card">
+        <span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg></span>
+        <h3>App cache cleaner</h3>
+        <p>Clears temporary files apps leave behind, without touching your logins or data.</p>
+      </article>
+      <article class="card">
+        <span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+        <h3>Private by design</h3>
+        <p>Scans run on your phone. Works fully offline, and nothing is uploaded.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 02 Split: text left, media right ═════ -->
+<section id="how" class="sec" aria-labelledby="how-title">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow"><b>02</b>How it works</span>
+      <h2 id="how-title" class="h2">One scan shows you what's taking up space</h2>
+      <p class="lede">{{appName}} sorts everything it finds into clear groups, so you can review a whole category at once instead of digging through folders.</p>
+      <ul class="checks">
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Groups duplicates, large files and cache separately</span></li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Shows how much space each group will free</span></li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Previews every file before you remove it</span></li>
+      </ul>
+      <a class="btn btn-ghost" href="#features">See all features</a>
+    </div>
+    <figure class="split-media media-ph" style="margin: 0">
+      <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>
+      <figcaption>Image placeholder · 1200 × 900</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════ 03 Split reversed: media left, text right ═════ -->
+<section id="restore" class="sec sec-alt" aria-labelledby="restore-title">
+  <div class="wrap split split-rev">
+    <div>
+      <span class="eyebrow"><b>03</b>Safe bin</span>
+      <h2 id="restore-title" class="h2">Changed your mind? Restore it in one tap</h2>
+      <p class="lede">Nothing you remove is gone straight away. Files wait in the bin for 30 days, and you can put any of them back exactly where they were.</p>
+      <ul class="checks">
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Restores to the original folder</span></li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Empty the bin early whenever you like</span></li>
+      </ul>
+      <a class="btn btn-primary" href="Download.dc.html">Download APK</a>
+    </div>
+    <figure class="split-media media-ph" style="margin: 0">
+      <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>
+      <figcaption>Image placeholder · 1200 × 900</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════ 04 Screenshots carousel ═════
+     Slides come from the `shots` list in the script, so adding a
+     screenshot is one more entry there (swap the mock screen for an <img>
+     on a real site). Auto-advances every 4 s; pauses on hover, focus,
+     touch and the Pause button; never autoplays with reduced motion. -->
+<section id="screens" class="sec" aria-labelledby="screens-title">
+  <div class="wrap">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px">
+      <div>
+        <span class="eyebrow"><b>04</b>Screenshots</span>
+        <h2 id="screens-title" class="h2">See it before you install</h2>
+      </div>
+      <div class="car-ctrls">
+        <button type="button" class="icon-btn" onClick="{{togglePlay}}" aria-label="{{playLabel}}" title="{{playLabel}}">
+          <sc-if value="{{autoplaying}}" hint-placeholder-val="{{ true }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+          </sc-if>
+          <sc-if value="{{notAutoplaying}}" hint-placeholder-val="{{ false }}">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"></path></svg>
+          </sc-if>
+        </button>
+        <button type="button" class="icon-btn" onClick="{{prev}}" aria-label="Previous screenshots" disabled="{{atStart}}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+        </button>
+        <button type="button" class="icon-btn" onClick="{{next}}" aria-label="Next screenshots">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="car" role="region" aria-roledescription="carousel" aria-label="App screenshots" onMouseEnter="{{hoverOn}}" onMouseLeave="{{hoverOff}}" onFocus="{{focusOn}}" onBlur="{{focusOff}}" onKeyDown="{{carKey}}" onTouchStart="{{touchStart}}" onTouchEnd="{{touchEnd}}">
+      <div class="car-view">
+        <div class="car-track" style="--i: {{idx}}">
+          <sc-for list="{{shots}}" as="s" hint-placeholder-count="4">
+            <figure class="car-slide" role="group" aria-roledescription="slide" aria-label="{{s.pos}}" aria-hidden="{{s.hidden}}">
+              <div class="phone phone-sm" aria-hidden="true"><div class="screen">
+                <span style="font: 700 15px/1 var(--display)">{{s.title}}</span>
+                <sc-if value="{{s.sub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: var(--muted)">{{s.sub}}</span></sc-if>
+                <sc-if value="{{s.isOverview}}" hint-placeholder-val="{{ false }}">
+                  <div style="padding: 12px; border-radius: 14px; background: var(--surface-2); display: flex; flex-direction: column; gap: 8px"><span style="font: 700 18px/1 var(--display)">41 GB used</span><div class="bar"><i style="width: 64%"></i></div></div>
+                </sc-if>
+                <sc-if value="{{s.isGrid}}" hint-placeholder-val="{{ false }}">
+                  <div class="thumbs"><i></i><i class="sel"></i><i class="sel"></i><i></i><i class="sel"></i><i></i><i></i><i class="sel"></i><i></i><i class="sel"></i><i></i><i></i></div>
+                </sc-if>
+                <sc-if value="{{s.isRows}}" hint-placeholder-val="{{ true }}">
+                  <sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3">
+                    <div class="row"><span class="ic" style="background: {{s.tint}}"></span><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="ln" style="width: {{r.w}}"></span><sc-if value="{{s.isBars}}" hint-placeholder-val="{{ false }}"><div class="bar"><i style="width: {{r.b}}"></i></div></sc-if><sc-if value="{{s.isLines}}" hint-placeholder-val="{{ true }}"><span class="ln" style="width: {{r.b}}"></span></sc-if></div><sc-if value="{{s.action}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: var(--accent)">{{s.action}}</span></sc-if></div>
+                  </sc-for>
+                </sc-if>
+                <sc-if value="{{s.cta}}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top: auto; height: 38px; border-radius: 999px; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px">{{s.cta}}</div>
+                </sc-if>
+              </div></div>
+              <figcaption>{{s.caption}}</figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </div>
+      <div class="car-dots" role="group" aria-label="Choose screenshot position">
+        <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+          <button type="button" class="{{d.cls}}" onClick="{{d.go}}" aria-label="{{d.label}}" aria-current="{{d.current}}"><span aria-hidden="true"></span></button>
+        </sc-for>
+      </div>
+      <p class="sr" aria-live="{{live}}" aria-atomic="true">{{liveMsg}}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 05 Icon + text list ═════ -->
+<section id="why" class="sec sec-alt" aria-labelledby="why-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>05</b>Why {{appName}}</span>
+    <h2 id="why-title" class="h2">Small app, careful by default</h2>
+    <ul class="ilist">
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span><div><h3>Light download</h3><p>Under 20 MB, so it installs fast even on slow connections.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"></rect><path d="M22 11v2"></path><path d="M6 10v4"></path></svg></span><div><h3>Easy on battery</h3><p>Scans only when you ask. Nothing runs in the background.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></span><div><h3>No pop-up ads</h3><p>No full-screen ads interrupting you while you clean.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M8.5 16a5 5 0 0 1 7 0"></path><path d="M5 12.6a10 10 0 0 1 5.2-2.7"></path><path d="M12 19.5h.01"></path></svg></span><div><h3>Works offline</h3><p>Every tool works without an internet connection.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></span><div><h3>Dark mode</h3><p>Follows your phone's theme, or pick light or dark yourself.</p></div></li>
+      <li><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg></span><div><h3>Regular updates</h3><p>New releases are listed below with a clear change log.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════ 06 Install guide ═════ -->
+<section id="install" class="sec" aria-labelledby="install-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>06</b>Install guide</span>
+    <h2 id="install-title" class="h2">Install in three steps</h2>
+    <p class="lede">{{appName}} is installed directly from this site as an APK file. It takes about a minute.</p>
+    <ol class="steps">
+      <li class="card step">
+        <h3>Download the APK</h3>
+        <p>Tap <strong style="color: var(--text)">Download APK</strong>. When it finishes, check the file is 18.6 MB and, if you like, match the SHA-256 code.</p>
+      </li>
+      <li class="card step">
+        <h3>Allow this one install</h3>
+        <p>Android will ask you to allow installs from your browser. Go to <span class="path">Settings › Apps › Special access › Install unknown apps</span> and switch it on for your browser.</p>
+      </li>
+      <li class="card step">
+        <h3>Open and set up</h3>
+        <p>Open the downloaded file, tap <strong style="color: var(--text)">Install</strong>, then grant storage access so {{appName}} can scan your files.</p>
+      </li>
+    </ol>
+    <div class="note note-warn" role="note">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+      <p><strong>Before you switch on "Install unknown apps":</strong> it lets that browser install any APK, not just this one. Only download APKs from the developer's own site, and switch the setting back off once {{appName}} is installed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 04 Compatibility ═════ -->
+<section id="compat" class="sec sec-alt" aria-labelledby="compat-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>07</b>Compatibility</span>
+    <h2 id="compat-title" class="h2">Where it works</h2>
+    <div class="grid grid-2">
+      <div class="card compat"><div><h3>Android phones</h3><p style="margin-top: 2px">Android 8.0 or newer</p></div><span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Supported</span></div>
+      <div class="card compat"><div><h3>Tablets and Chromebooks</h3><p style="margin-top: 2px">With Android app support</p></div><span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Supported</span></div>
+      <div class="card compat"><div><h3>Android TV</h3><p style="margin-top: 2px">Browsing works; cleaning is limited</p></div><span class="badge b-warn"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>Limited</span></div>
+      <div class="card compat"><div><h3>iPhone, iPad, Windows, Mac</h3><p style="margin-top: 2px">No version for these yet</p></div><span class="badge b-no"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>Not available</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 05 Versions ═════ -->
+<section id="versions" class="sec" aria-labelledby="versions-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>08</b>Versions</span>
+    <h2 id="versions-title" class="h2">Version history</h2>
+    <p class="lede">Use the latest version unless a newer one doesn't work on your phone.</p>
+    <div class="tbl-box" tabindex="0" role="region" aria-labelledby="versions-title">
+      <table class="tbl">
+        <caption>Each release with its date, size and main changes</caption>
+        <thead><tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col">Size</th><th scope="col">What changed</th><th scope="col"><span class="sr">Download</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2.4.1 <span class="badge b-cur" style="margin-left: 8px">Latest</span></th><td class="m">Oct 2026</td><td class="m">18.6 MB</td><td class="m">Faster duplicate scan, bin filters</td><td><a href="Download.dc.html">Download<span class="sr"> version 2.4.1</span></a></td></tr>
+          <tr><th scope="row">2.4.0</th><td class="m">Sep 2026</td><td class="m">18.2 MB</td><td class="m">SD card support, new home screen</td><td><a href="Download.dc.html">Download<span class="sr"> version 2.4.0</span></a></td></tr>
+          <tr><th scope="row">2.3.2</th><td class="m">Aug 2026</td><td class="m">17.5 MB</td><td class="m">Fixes for Android 15 permissions</td><td><a href="Download.dc.html">Download<span class="sr"> version 2.3.2</span></a></td></tr>
+          <tr><th scope="row">2.3.0</th><td class="m">Jun 2026</td><td class="m">17.1 MB</td><td class="m">Added 30-day safe bin</td><td><a href="Download.dc.html">Download<span class="sr"> version 2.3.0</span></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 06 Safety ═════ -->
+<section id="safety" class="sec sec-alt" aria-labelledby="safety-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>09</b>Safety and permissions</span>
+    <h2 id="safety-title" class="h2">What the app can access, and why</h2>
+    <div class="grid grid-2" style="align-items: start">
+      <div class="card">
+        <div class="perm"><span class="feat-ic" aria-hidden="true" style="flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><div><h3>Storage access <span class="badge b-cur" style="margin-left: 6px">Required</span></h3><p>To scan for duplicates and large files, and move the ones you pick to the bin.</p></div></div>
+        <div class="perm"><span class="feat-ic" aria-hidden="true" style="flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></span><div><h3>Notifications <span class="badge" style="margin-left: 6px; background: var(--surface-2); color: var(--muted)">Optional</span></h3><p>For a weekly reminder to review new clutter. Off by default.</p></div></div>
+        <div class="perm"><span class="feat-ic" aria-hidden="true" style="flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6a10 10 0 0 1 14 0"></path><path d="M8.5 16a5 5 0 0 1 7 0"></path><path d="M12 19.5h.01"></path></svg></span><div><h3>Internet <span class="badge" style="margin-left: 6px; background: var(--surface-2); color: var(--muted)">Optional</span></h3><p>Only to check for updates. You can turn this off in settings.</p></div></div>
+        <div style="padding-top: 18px">
+          <h3 style="font-size: 17px">Never requested</h3>
+          <ul class="never">
+            <li>Contacts</li><li>Location</li><li>Camera</li><li>Microphone</li><li>SMS</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <span class="feat-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+        <h3>Check your download is genuine</h3>
+        <p>Every release has a SHA-256 code. If the code of your file matches the one shown at the top of this page, the file hasn't been changed.</p>
+        <p style="margin-top: 14px">On a computer, run:</p>
+        <pre class="cmd"><code>sha256sum kitebox-2.4.1.apk</code></pre>
+        <p style="margin-top: 14px">On Android, a free hash-checker app can do the same. If the codes don't match, delete the file and download it again from this page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 07 Troubleshooting ═════ -->
+<section id="help" class="sec" aria-labelledby="help-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>10</b>Troubleshooting</span>
+    <h2 id="help-title" class="h2">Fix common install problems</h2>
+    <div class="acc-list">
+      <details class="acc"><summary>"App not installed" error<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>An older copy is usually in the way. Uninstall any previous {{appName}} version, make sure you have at least 100 MB free, then open the APK again.</p></div></details>
+      <details class="acc"><summary>"There was a problem parsing the package"<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>The download was probably cut short. Delete the file, download it again, and check it is 18.6 MB. Also confirm your phone runs Android 8.0 or newer.</p></div></details>
+      <details class="acc"><summary>The Install button is greyed out<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>A screen overlay (like a blue-light filter or chat bubble) can block it. Turn those off for a moment and try again.</p></div></details>
+      <details class="acc"><summary>The scan stays at 0%<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Storage access wasn't granted. Go to <span class="path">Settings › Apps › {{appName}} › Permissions</span> and allow access to files.</p></div></details>
+      <details class="acc"><summary>Files on my SD card don't show up<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Open {{appName}}, tap the storage picker at the top, choose your SD card and approve the one-time access prompt.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 08 FAQ ═════ -->
+<section id="faq" class="sec sec-alt" aria-labelledby="faq-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>11</b>FAQ</span>
+    <h2 id="faq-title" class="h2">Frequently asked questions</h2>
+    <div class="acc-list">
+      <details class="acc"><summary>Is {{appName}} free?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Yes. All features are free, with no account or subscription.</p></div></details>
+      <details class="acc"><summary>Will it delete anything automatically?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>No. {{appName}} only suggests files. You choose what goes, and removed files stay in the bin for 30 days.</p></div></details>
+      <details class="acc"><summary>How do I get updates?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>The app tells you when a new version is out and links back to this page. Installing it over the old version keeps your settings.</p></div></details>
+      <details class="acc"><summary>Does it collect my data?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>No. Scans run on your phone and file names never leave it. See the <a href="#safety">permissions list</a> for details.</p></div></details>
+      <details class="acc"><summary>Can I use it on my iPhone or PC?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Not yet. {{appName}} is Android only for now.</p></div></details>
+      <details class="acc"><summary>How do I uninstall it?<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="acc-body"><p>Like any app: press and hold its icon and choose Uninstall. Empty the bin first if you want those files gone for good.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 12 Community / social links ═════
+     Generic purpose icons are used on purpose: swap in each platform's
+     official icon from its brand kit when building a real site. -->
+<section id="community" class="sec" aria-labelledby="community-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>12</b>Community</span>
+    <h2 id="community-title" class="h2">Follow {{appName}}</h2>
+    <p class="lede">Get release news, tips and help from other users.</p>
+    <ul class="social">
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg></span><span><strong>YouTube</strong><span class="h">Video guides</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></span><span><strong>Instagram</strong><span class="h">Tips and tricks</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></span><span><strong>X</strong><span class="h">Release news</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M16 14.2a5 5 0 0 1 5 5.8"></path></svg></span><span><strong>Facebook</strong><span class="h">User group</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"></path><path d="M22 2 11 13"></path></svg></span><span><strong>Telegram</strong><span class="h">Update alerts</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+      <li><a class="soc" href="#community"><span class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 9h8M8 13h5"></path></svg></span><span><strong>Discord</strong><span class="h">Community chat</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════ Final CTA ═════ -->
+<section class="wrap" aria-labelledby="cta-title" style="padding-bottom: 96px">
+  <div class="cta">
+    <h2 id="cta-title" class="h2" style="margin: 0">Ready to get some space back?</h2>
+    <p class="lede" style="margin: 0">Version 2.4.1 · 18.6 MB · Android 8.0+</p>
+    <a class="btn btn-primary" href="Download.dc.html" style="min-height: 56px; padding: 0 28px; font-size: 17px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+      Download APK
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ═════ Footer ═════ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span style="font: 700 19px/1 var(--display); color: var(--text)">{{appName}}</span>
+        <p style="margin-top: 12px; max-width: 46ch">{{appName}} is a fictional app used to demonstrate this landing page template. Replace this text with your app's disclaimer.</p>
+        <div class="soc-row">
+          <a href="#community" aria-label="{{appName}} on YouTube"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg></a>
+          <a href="#community" aria-label="{{appName}} on Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></a>
+          <a href="#community" aria-label="{{appName}} on X"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></a>
+          <a href="#community" aria-label="{{appName}} on Telegram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"></path><path d="M22 2 11 13"></path></svg></a>
+          <a href="#community" aria-label="{{appName}} on Discord"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 9h8M8 13h5"></path></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Page sections">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install guide</a></li>
+          <li><a href="#versions">Versions</a></li>
+          <li><a href="#help">Troubleshooting</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="#top">Privacy policy</a></li>
+          <li><a href="#top">Terms of use</a></li>
+          <li><a href="#top">Contact</a></li>
+          <li><a href="#top">Report a problem</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p style="margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--hair); font-size: 14px">© 2026 {{appName}} (demo). Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"appName":{"editor":"text","default":"Kitebox","section":"Brand"},"accent":{"editor":"color","default":"#4338CA","options":["#4338CA","#0F766E","#B4235A","#C2410C"],"section":"Brand"},"accentDark":{"editor":"color","default":"#A5A0FF","options":["#A5A0FF","#5EEAD4","#F9A8D4","#FDBA74"],"section":"Brand"},"theme":{"editor":"enum","options":["auto","light","dark"],"default":"auto","section":"Theme"},"$preview":{"width":1280,"height":10200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, copied: false, sysDark: false,
+      // carousel
+      idx: 0, perView: 4, playing: true, hover: false, focus: false, manual: false };
+    // Screenshot slides — add or remove entries freely. kind: overview | grid | bars | list
+    this.SHOTS = [
+      { title: 'Home', caption: 'Storage overview', kind: 'overview', rows: 3 },
+      { title: 'Duplicates', sub: '48 groups · 2.8 GB', caption: 'Duplicate photos', kind: 'grid', cta: 'Move 6 to bin' },
+      { title: 'Large files', caption: 'Largest files', kind: 'bars', rows: 4, tint: 'var(--warning-bg)' },
+      { title: 'Bin', sub: 'Kept for 30 days', caption: 'Safe bin', kind: 'list', rows: 3, action: 'Restore' },
+      { title: 'Folders', sub: 'Internal storage', caption: 'Folder browser', kind: 'list', rows: 5 },
+      { title: 'App cache', sub: '1.3 GB across 24 apps', caption: 'Cache cleaner', kind: 'bars', rows: 4, tint: 'var(--success-bg)', cta: 'Clear 1.3 GB' },
+      { title: 'Settings', caption: 'Settings and themes', kind: 'list', rows: 4 }
+    ];
+    this.ROWW = [['78%', '40%'], ['62%', '70%'], ['70%', '45%'], ['55%', '30%'], ['66%', '22%']];
+  }
+  componentDidMount() {
+    // Track the system color scheme so the toggle knows what "auto" currently shows.
+    try {
+      this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+      this.onMq = () => this.setState({ sysDark: this.mq.matches });
+      this.onMq();
+      this.mq.addEventListener('change', this.onMq);
+    } catch (e) {}
+    // Carousel: slides per view follows the same breakpoints as the CSS --n.
+    this.onResize = () => {
+      const w = window.innerWidth;
+      const pv = w >= 1100 ? 4 : w >= 900 ? 3 : w >= 560 ? 2 : 1;
+      const max = Math.max(0, this.SHOTS.length - pv);
+      this.setState((st) => ({ perView: pv, idx: Math.min(st.idx, max) }));
+    };
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+    // No autoplay for people who ask for reduced motion.
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ playing: false }); } catch (e) {}
+    this.timer = setInterval(() => {
+      const st = this.state;
+      if (st.playing && !st.hover && !st.focus) this.step(1, false);
+    }, 4000);
+  }
+  componentWillUnmount() {
+    try { this.mq.removeEventListener('change', this.onMq); } catch (e) {}
+    window.removeEventListener('resize', this.onResize);
+    clearInterval(this.timer);
+    clearTimeout(this.t);
+  }
+  // Move by d positions, wrapping at both ends.
+  step(d, manual) {
+    const max = Math.max(0, this.SHOTS.length - this.state.perView);
+    let i = this.state.idx + d;
+    if (i > max) i = 0;
+    if (i < 0) i = max;
+    this.setState({ idx: i, manual: !!manual });
+  }
+  renderVals() {
+    const sha = 'a3f9 6c1e 0b7d 52e8 9f41 c6a0 7d3b e215 4c98 f0aa 61d7 3e2b 90c4 5f18 b7e6 2d03';
+    const theme = this.state.theme || this.props.theme || 'auto';
+    const isDark = theme === 'dark' || (theme === 'auto' && this.state.sysDark);
+    // ── Carousel values ──
+    const st = this.state;
+    const pv = st.perView;
+    const total = this.SHOTS.length;
+    const maxIdx = Math.max(0, total - pv);
+    const shots = this.SHOTS.map((s, i) => ({
+      title: s.title, sub: s.sub || '', caption: s.caption, cta: s.cta || '', action: s.action || '',
+      tint: s.tint || 'var(--hair)',
+      isOverview: s.kind === 'overview', isGrid: s.kind === 'grid',
+      isRows: s.kind !== 'grid', isBars: s.kind === 'bars', isLines: s.kind !== 'bars',
+      rows: Array.from({ length: s.rows || 0 }, (_, r) => ({ w: this.ROWW[r % 5][0], b: this.ROWW[r % 5][1] })),
+      pos: (i + 1) + ' of ' + total + ': ' + s.caption,
+      hidden: (i >= st.idx && i < st.idx + pv) ? 'false' : 'true'
+    }));
+    const dots = Array.from({ length: maxIdx + 1 }, (_, i) => ({
+      cls: i === st.idx ? 'dot on' : 'dot',
+      current: i === st.idx ? 'true' : 'false',
+      label: 'Show screenshots ' + (i + 1) + ' to ' + Math.min(total, i + pv) + ' of ' + total,
+      go: () => this.setState({ idx: i, manual: true })
+    }));
+    const showing = st.idx + 1 === Math.min(total, st.idx + pv)
+      ? 'Showing screenshot ' + (st.idx + 1) + ' of ' + total
+      : 'Showing screenshots ' + (st.idx + 1) + ' to ' + Math.min(total, st.idx + pv) + ' of ' + total;
+    const carousel = {
+      idx: st.idx, shots, dots,
+      atStart: false,
+      autoplaying: st.playing, notAutoplaying: !st.playing,
+      playLabel: st.playing ? 'Pause automatic sliding' : 'Start automatic sliding',
+      togglePlay: () => this.setState({ playing: !st.playing }),
+      prev: () => this.step(-1, true),
+      next: () => this.step(1, true),
+      hoverOn: () => this.setState({ hover: true }),
+      hoverOff: () => this.setState({ hover: false }),
+      focusOn: () => this.setState({ focus: true }),
+      focusOff: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.setState({ focus: false }); },
+      carKey: (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); this.step(1, true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); this.step(-1, true); }
+      },
+      touchStart: (e) => { this.tx = e.touches[0].clientX; this.setState({ hover: true }); },
+      touchEnd: (e) => {
+        const dx = e.changedTouches[0].clientX - (this.tx || 0);
+        if (Math.abs(dx) > 40) this.step(dx < 0 ? 1 : -1, true);
+        this.setState({ hover: false });
+      },
+      // Announce only manual moves; autoplay stays silent.
+      live: st.manual ? 'polite' : 'off',
+      liveMsg: showing
+    };
+    return {
+      ...carousel,
+      appName: this.props.appName ?? 'Kitebox',
+      accent: this.props.accent ?? '#4338CA',
+      accentDark: this.props.accentDark ?? '#A5A0FF',
+      theme,
+      isDark,
+      isLight: !isDark,
+      themeLabel: isDark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: () => this.setState({ theme: isDark ? 'light' : 'dark' }),
+      checksum: sha,
+      copied: this.state.copied,
+      notCopied: !this.state.copied,
+      copyLabel: this.state.copied ? 'Copied' : 'Copy',
+      copyStatus: this.state.copied ? 'Checksum copied to clipboard' : '',
+      copySha: () => {
+        try { navigator.clipboard && navigator.clipboard.writeText(sha.replace(/ /g, '')); } catch (e) {}
+        this.setState({ copied: true });
+        clearTimeout(this.t);
+        this.t = setTimeout(() => this.setState({ copied: false }), 2000);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

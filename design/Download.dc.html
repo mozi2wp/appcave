@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Download Kitebox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+/* ── Design tokens (same set as Main.dc.html) ───────────────── */
+.kb{
+  --bg:#F6F6F8; --surface:#FFFFFF; --surface-2:#EEEFF3; --text:#15161B; --muted:#565B68;
+  --border:#8A8F9C; --hair:#E3E4E9; --accent:var(--ac-light); --on-accent:#FFFFFF;
+  --success:#157F3D; --warning:#8F5200; --error:#B42318;
+  --success-bg:#E7F5EC; --warning-bg:#FDF3E1; --error-bg:#FCEBEA; --phone:#15161B;
+  --shadow:0 1px 2px rgba(20,22,27,.06),0 8px 24px rgba(20,22,27,.06);
+  --shadow-2:0 2px 4px rgba(20,22,27,.08),0 24px 48px rgba(20,22,27,.12);
+  --display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; color-scheme:light;
+}
+.kb[data-theme="dark"]{
+  --bg:#0F1014; --surface:#191A20; --surface-2:#22232B; --text:#F1F2F5; --muted:#A4A9B6;
+  --border:#6E7380; --hair:#2A2C34; --accent:var(--ac-dark); --on-accent:#0F1014;
+  --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+  --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517; --phone:#000000;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  .kb[data-theme="auto"]{
+    --bg:#0F1014; --surface:#191A20; --surface-2:#22232B; --text:#F1F2F5; --muted:#A4A9B6;
+    --border:#6E7380; --hair:#2A2C34; --accent:var(--ac-dark); --on-accent:#0F1014;
+    --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+    --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517; --phone:#000000;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+/* ── Base ───────────────────────────────────────────────────── */
+.kb *{box-sizing:border-box}
+.kb h1,.kb h2,.kb h3{font-family:var(--display); line-height:1.15; margin:0; letter-spacing:-0.01em}
+.kb p{margin:0}
+.kb a{color:var(--accent); text-underline-offset:3px}
+.kb :focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:6px}
+.wrap{width:100%; max-width:1200px; margin:0 auto; padding:0 16px}
+@media (min-width:768px){.wrap{padding:0 32px}}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.skip{position:absolute; left:16px; top:-60px; z-index:50; background:var(--accent); color:var(--on-accent)!important; padding:12px 16px; border-radius:8px; font-weight:600; text-decoration:none; transition:top .15s}
+.skip:focus{top:12px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:999px; font:600 16px/1 var(--body); text-decoration:none!important; border:1.5px solid transparent; cursor:pointer; transition:background-color .18s, transform .15s, box-shadow .18s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--accent); color:var(--on-accent)!important; box-shadow:0 6px 16px color-mix(in srgb, var(--accent) 28%, transparent)}
+.btn-primary:hover{background:color-mix(in srgb, var(--accent) 88%, var(--text))}
+.btn-ghost{background:transparent; color:var(--text)!important; border-color:var(--border)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-sm{min-height:44px; padding:0 18px; font-size:15px}
+.btn-xl{min-height:64px; padding:0 32px; font-size:18px; width:100%}
+.icon-btn{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:1.5px solid var(--hair); background:var(--surface); color:var(--text); cursor:pointer}
+.icon-btn:hover{background:var(--surface-2); border-color:var(--border)}
+.card{background:var(--surface); border:1px solid var(--hair); border-radius:20px; padding:24px}
+@media (min-width:768px){ .card{padding:32px} }
+.badge{display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:0 10px; border-radius:999px; font:600 13px/1 var(--body); white-space:nowrap}
+.b-cur{background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent)}
+.b-ok{background:var(--success-bg); color:var(--success)}
+.b-neutral{background:var(--surface-2); color:var(--muted)}
+.appicon{width:64px; height:64px; border-radius:18px; background:var(--accent); color:var(--on-accent); display:inline-flex; align-items:center; justify-content:center; flex:none}
+.path{display:inline-block; font:500 14px/1.5 var(--mono); background:var(--surface-2); padding:2px 8px; border-radius:6px; color:var(--text)}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.hdr{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--hair)}
+
+/* ── Breadcrumb ─────────────────────────────────────────────── */
+.crumbs ol{display:flex; flex-wrap:wrap; gap:4px; list-style:none; padding:0; margin:0; font-size:14px; color:var(--muted)}
+.crumbs li{display:inline-flex; align-items:center; gap:4px}
+.crumbs li + li::before{content:"/"; color:var(--border); margin-right:4px}
+.crumbs a{color:var(--muted); display:inline-flex; align-items:center; min-height:32px}
+.crumbs a:hover{color:var(--text)}
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.layout{display:grid; gap:24px; padding:24px 0 64px}
+@media (min-width:1000px){ .layout{grid-template-columns:minmax(0,1fr) 360px; align-items:start; gap:32px} }
+.aside{display:flex; flex-direction:column; gap:24px}
+@media (min-width:1000px){ .aside{position:sticky; top:92px} }
+
+/* ── Version picker (native radios) ─────────────────────────── */
+.picker{border:0; padding:0; margin:28px 0 0; min-width:0}
+.picker legend{font:600 15px/1.4 var(--body); padding:0; margin-bottom:12px}
+.opts{display:flex; flex-direction:column; gap:10px}
+.opt{display:flex; align-items:center; gap:14px; min-height:64px; padding:12px 16px; border-radius:14px; border:1.5px solid var(--hair); background:var(--bg); cursor:pointer; transition:border-color .15s, background-color .15s, box-shadow .15s}
+.opt:hover{border-color:var(--border)}
+.opt.on{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 7%, var(--surface)); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)}
+.opt input{width:20px; height:20px; margin:0; accent-color:var(--accent); flex:none}
+.opt input:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.opt .v{flex:1; min-width:0}
+.opt .v strong{display:block; font:600 16px/1.3 var(--display)}
+.opt .v span{font-size:14px; color:var(--muted)}
+.opt .sz{font-weight:600; font-size:15px; white-space:nowrap}
+
+/* ── Download states ────────────────────────────────────────── */
+.dlbox{margin-top:24px; display:flex; flex-direction:column; gap:12px}
+.meter{height:12px; border-radius:99px; background:var(--surface-2); overflow:hidden}
+.meter i{display:block; height:100%; border-radius:99px; background:var(--accent); transition:width .2s linear}
+.state{display:flex; gap:14px; align-items:flex-start; padding:18px 20px; border-radius:16px; border:1px solid}
+.state svg.lead{flex:none; margin-top:2px}
+.st-ok{background:var(--success-bg); border-color:color-mix(in srgb, var(--success) 40%, transparent)}
+.st-ok svg.lead{color:var(--success)}
+.st-run{background:color-mix(in srgb, var(--accent) 8%, var(--surface)); border-color:color-mix(in srgb, var(--accent) 35%, transparent)}
+.st-run svg.lead{color:var(--accent)}
+.fine{font-size:14px; color:var(--muted); display:flex; flex-wrap:wrap; gap:4px 16px}
+.fine span{display:inline-flex; align-items:center; gap:6px}
+.fine svg{color:var(--success)}
+
+/* ── Next steps ─────────────────────────────────────────────── */
+.steps{list-style:none; padding:0; margin:24px 0 0; display:flex; flex-direction:column; gap:0; counter-reset:s}
+.steps li{position:relative; padding:0 0 24px 56px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{counter-increment:s; content:counter(s); position:absolute; left:0; top:0; width:36px; height:36px; border-radius:999px; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); font:700 16px/36px var(--display); text-align:center}
+.steps li::after{content:""; position:absolute; left:17px; top:42px; bottom:6px; width:2px; background:var(--hair)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:18px; line-height:36px}
+.steps p{color:var(--muted)}
+.note{display:flex; gap:12px; align-items:flex-start; border-radius:14px; padding:14px 16px; margin-top:20px; background:var(--warning-bg); border:1px solid color-mix(in srgb, var(--warning) 40%, transparent); font-size:15px}
+.note svg{color:var(--warning); flex:none; margin-top:2px}
+
+/* ── Checksum verifier ──────────────────────────────────────── */
+.field label{display:block; font-weight:600; font-size:15px; margin-bottom:8px}
+.inrow{display:flex; flex-wrap:wrap; gap:10px}
+.input{flex:1 1 260px; min-width:0; min-height:52px; padding:0 16px; border-radius:14px; border:1.5px solid var(--border); background:var(--bg); color:var(--text); font:500 14px/1 var(--mono); transition:border-color .15s, box-shadow .15s}
+.input:hover{border-color:var(--text)}
+.input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent)}
+.input[aria-invalid="true"]{border-color:var(--error)}
+.res{display:flex; gap:10px; align-items:flex-start; margin-top:12px; padding:12px 14px; border-radius:12px; font-size:15px; font-weight:500}
+.res svg{flex:none; margin-top:2px}
+.res-ok{background:var(--success-bg); color:var(--success)}
+.res-bad{background:var(--error-bg); color:var(--error)}
+.hint{font-size:14px; color:var(--muted); margin-top:8px}
+
+/* ── Sidebar details ────────────────────────────────────────── */
+.dl{margin:0}
+.dl > div{display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--hair)}
+.dl > div:last-child{border-bottom:0}
+.dl dt{color:var(--muted); font-size:15px}
+.dl dd{margin:0; font-weight:600; font-size:15px; text-align:right; overflow-wrap:anywhere}
+.sha{font:500 13px/1.5 var(--mono); color:var(--muted); overflow-wrap:anywhere; background:var(--surface-2); border-radius:12px; padding:12px 14px; margin-top:10px}
+.chip-btn{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border-radius:999px; border:1.5px solid var(--border); background:transparent; color:var(--text); font:600 14px/1 var(--body); cursor:pointer; margin-top:10px}
+.chip-btn:hover{background:var(--surface-2)}
+.links{list-style:none; padding:0; margin:0}
+.links a{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--hair); font-weight:500}
+.links li:last-child a{border-bottom:0}
+.links a:hover{color:var(--accent)}
+.links svg{color:var(--muted)}
+
+.foot{border-top:1px solid var(--hair); padding:32px 0; color:var(--muted); font-size:14px}
+.foot a{color:var(--muted)}
+
+@media (prefers-reduced-motion: reduce){
+  .kb *,.kb *::before,.kb *::after{transition:none!important; animation:none!important}
+  .btn:active{transform:none}
+}
+</style>
+</helmet>
+
+<div class="kb" data-theme="{{theme}}" style="--ac-light: {{accent}}; --ac-dark: {{accentDark}}; min-height: 100vh">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ═════ Header (simplified: back to landing + theme) ═════ -->
+<header class="hdr">
+  <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px">
+    <a href="Main.dc.html" aria-label="{{appName}} home" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text)">
+      <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 9l9 13 9-13z"></path><path d="M3 9h18"></path><path d="M12 2v20"></path></svg>
+      </span>
+      <span style="font: 700 19px/1 var(--display)">{{appName}}</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a class="btn btn-ghost btn-sm" href="Main.dc.html">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+        Back to overview
+      </a>
+      <button type="button" class="icon-btn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        </sc-if>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline: none">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" style="padding-top: 24px">
+      <ol>
+        <li><a href="Main.dc.html">Home</a></li>
+        <li><span aria-current="page">Download</span></li>
+      </ol>
+    </nav>
+
+    <div class="layout">
+      <!-- ═════ Main column ═════ -->
+      <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+
+        <!-- Download card -->
+        <section class="card" aria-labelledby="dl-title" style="box-shadow: var(--shadow)">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px">
+            <span class="appicon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 9l9 13 9-13z"></path><path d="M3 9h18"></path><path d="M12 2v20"></path></svg></span>
+            <div style="flex: 1 1 260px; min-width: 0">
+              <h1 id="dl-title" style="font-size: 31px">Download {{appName}} for Android</h1>
+              <p style="color: var(--muted); margin-top: 6px">Free APK · direct from the developer · no sign-up</p>
+            </div>
+          </div>
+
+          <fieldset class="picker">
+            <legend>Choose a version</legend>
+            <div class="opts">
+              <sc-for list="{{versions}}" as="v" hint-placeholder-count="3">
+                <label class="{{v.cls}}">
+                  <input type="radio" name="ver" value="{{v.id}}" checked="{{v.checked}}" onChange="{{v.pick}}">
+                  <span class="v"><strong>{{v.name}}</strong><span>{{v.note}}</span></span>
+                  <sc-if value="{{v.latest}}" hint-placeholder-val="{{ false }}"><span class="badge b-cur">Recommended</span></sc-if>
+                  <span class="sz">{{v.size}}</span>
+                </label>
+              </sc-for>
+            </div>
+          </fieldset>
+
+          <div class="dlbox">
+            <sc-if value="{{isIdle}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="btn btn-primary btn-xl" onClick="{{start}}">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                Download {{sel.name}} · {{sel.size}}
+              </button>
+            </sc-if>
+            <sc-if value="{{isRunning}}" hint-placeholder-val="{{ false }}">
+              <div class="state st-run">
+                <svg class="lead" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+                  <strong>Downloading {{fileName}}…</strong>
+                  <div class="meter" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width: {{pctCss}}"></i></div>
+                  <span style="font-size: 14px; color: var(--muted)">{{pct}}% of {{sel.size}}</span>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+              <div class="state st-ok">
+                <svg class="lead" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+                <div style="flex: 1; min-width: 0">
+                  <strong style="display: block">Download complete</strong>
+                  <p style="color: var(--muted); font-size: 15px">{{fileName}} is in your Downloads folder. Follow the steps below to install it.</p>
+                  <p style="font-size: 15px; margin-top: 8px">Didn't get the file? <button type="button" onClick="{{start}}" style="background: none; border: 0; padding: 0; min-height: 24px; color: var(--accent); font: 600 15px/1.4 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Download again</button></p>
+                </div>
+              </div>
+            </sc-if>
+            <span class="sr" role="status">{{statusMsg}}</span>
+            <div class="fine">
+              <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>No waiting or countdown</span>
+              <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>No extra apps bundled</span>
+              <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Checksum published below</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Next steps -->
+        <section class="card" aria-labelledby="next-title">
+          <h2 id="next-title" style="font-size: 25px">After downloading</h2>
+          <ol class="steps">
+            <li><h3>Open the file</h3><p>Tap the download notification, or find {{fileName}} in your Files app under Downloads.</p></li>
+            <li><h3>Allow this install</h3><p>If Android asks, allow your browser to install apps: <span class="path">Settings › Apps › Special access › Install unknown apps</span>.</p></li>
+            <li><h3>Install and open</h3><p>Tap Install, then Open. Grant storage access when {{appName}} asks.</p></li>
+          </ol>
+          <div class="note" role="note">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+            <p>Switch "Install unknown apps" back off once you're done, so nothing else can install without asking.</p>
+          </div>
+        </section>
+
+        <!-- Checksum verifier -->
+        <section class="card" aria-labelledby="verify-title">
+          <h2 id="verify-title" style="font-size: 25px">Check your file is genuine</h2>
+          <p style="color: var(--muted); margin-top: 8px; max-width: 64ch">Paste the SHA-256 code your hash-checker app shows for the downloaded file. We'll compare it with the official code for {{sel.name}}.</p>
+          <form class="field" novalidate="" onSubmit="{{verify}}" style="margin-top: 20px">
+            <label for="hash">SHA-256 of your file</label>
+            <div class="inrow">
+              <input class="input" id="hash" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. a3f96c1e0b7d…" value="{{hash}}" onChange="{{onHash}}" aria-invalid="{{hashInvalid}}" aria-describedby="hash-hint hash-res">
+              <button type="submit" class="btn btn-ghost" style="min-height: 52px">Check</button>
+            </div>
+            <p id="hash-hint" class="hint">Spaces and capital letters are ignored.</p>
+            <div id="hash-res" aria-live="polite">
+              <sc-if value="{{resOk}}" hint-placeholder-val="{{ false }}">
+                <p class="res res-ok"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Match. This is the official {{sel.name}} file — safe to install.</span></p>
+              </sc-if>
+              <sc-if value="{{resBad}}" hint-placeholder-val="{{ false }}">
+                <p class="res res-bad"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M15 9l-6 6M9 9l6 6"></path></svg><span>{{resMsg}}</span></p>
+              </sc-if>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ═════ Sidebar ═════ -->
+      <aside class="aside" aria-label="File details and help">
+        <section class="card" aria-labelledby="file-title" style="padding: 24px">
+          <h2 id="file-title" style="font-size: 20px">File details</h2>
+          <dl class="dl" style="margin-top: 8px">
+            <div><dt>Version</dt><dd>{{sel.name}}</dd></div>
+            <div><dt>Size</dt><dd>{{sel.size}}</dd></div>
+            <div><dt>Released</dt><dd>{{sel.date}}</dd></div>
+            <div><dt>Requires</dt><dd>Android 8.0+</dd></div>
+            <div><dt>Tested up to</dt><dd>Android 16</dd></div>
+            <div><dt>Architecture</dt><dd>arm64, armv7</dd></div>
+            <div><dt>Publisher</dt><dd>Kitebox Labs</dd></div>
+          </dl>
+          <p style="font-weight: 600; font-size: 15px; margin-top: 14px">SHA-256</p>
+          <p class="sha">{{sel.sha}}</p>
+          <button type="button" class="chip-btn" onClick="{{copySha}}">
+            <sc-if value="{{copied}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+            <sc-if value="{{notCopied}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></sc-if>
+            {{copyLabel}}
+          </button>
+          <span class="sr" aria-live="polite">{{copyStatus}}</span>
+        </section>
+
+        <section class="card" aria-labelledby="help-title" style="padding: 24px">
+          <h2 id="help-title" style="font-size: 20px">Need help?</h2>
+          <ul class="links" style="margin-top: 8px">
+            <li><a href="Main.dc.html">Install problems<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+            <li><a href="Main.dc.html">Permissions explained<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+            <li><a href="Main.dc.html">Full version history<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+    <p>© 2026 {{appName}} (demo). Android is a trademark of Google LLC.</p>
+    <p><a href="Main.dc.html">Privacy</a> · <a href="Main.dc.html">Terms</a> · <a href="Main.dc.html">Contact</a></p>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"appName":{"editor":"text","default":"Kitebox","section":"Brand"},"accent":{"editor":"color","default":"#4338CA","options":["#4338CA","#0F766E","#B4235A","#C2410C"],"section":"Brand"},"accentDark":{"editor":"color","default":"#A5A0FF","options":["#A5A0FF","#5EEAD4","#F9A8D4","#FDBA74"],"section":"Brand"},"theme":{"editor":"enum","options":["auto","light","dark"],"default":"auto","section":"Theme"},"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.VERSIONS = [
+      { id: '2.4.1', name: 'Version 2.4.1', size: '18.6 MB', date: '24 Oct 2026', note: 'Latest · faster duplicate scan', latest: true,
+        sha: 'a3f96c1e0b7d52e89f41c6a07d3be2154c98f0aa61d73e2b90c45f18b7e62d03' },
+      { id: '2.4.0', name: 'Version 2.4.0', size: '18.2 MB', date: '12 Sep 2026', note: 'SD card support', latest: false,
+        sha: '7b21e09fd4c3a85e6f12b0c9d8e7a6f5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9' },
+      { id: '2.3.2', name: 'Version 2.3.2', size: '17.5 MB', date: '3 Aug 2026', note: 'For phones where 2.4 has issues', latest: false,
+        sha: 'c0ffee12ab34cd56ef7890ab12cd34ef567890ab12cd34ef567890ab12cd34ef' }
+    ];
+    this.state = { theme: null, sysDark: false, ver: 0, phase: 'idle', pct: 0, hash: '', res: '', resMsg: '', copied: false };
+  }
+  componentDidMount() {
+    try {
+      this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+      this.onMq = () => this.setState({ sysDark: this.mq.matches });
+      this.onMq();
+      this.mq.addEventListener('change', this.onMq);
+    } catch (e) {}
+  }
+  componentWillUnmount() {
+    try { this.mq.removeEventListener('change', this.onMq); } catch (e) {}
+    clearInterval(this.iv); clearTimeout(this.t);
+  }
+  // Simulated download: on a real site the button is a link to the APK
+  // and this progress UI is optional.
+  startDownload() {
+    clearInterval(this.iv);
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { this.setState({ phase: 'done', pct: 100 }); return; }
+    this.setState({ phase: 'run', pct: 0 });
+    this.iv = setInterval(() => {
+      const p = Math.min(100, this.state.pct + 8);
+      if (p >= 100) { clearInterval(this.iv); this.setState({ phase: 'done', pct: 100 }); }
+      else this.setState({ pct: p });
+    }, 160);
+  }
+  renderVals() {
+    const s = this.state;
+    const theme = s.theme || this.props.theme || 'auto';
+    const isDark = theme === 'dark' || (theme === 'auto' && s.sysDark);
+    const sel = this.VERSIONS[s.ver];
+    const fileName = 'kitebox-' + sel.id + '.apk';
+    const versions = this.VERSIONS.map((v, i) => ({
+      ...v,
+      checked: i === s.ver,
+      cls: i === s.ver ? 'opt on' : 'opt',
+      pick: () => { clearInterval(this.iv); this.setState({ ver: i, phase: 'idle', pct: 0, res: '', resMsg: '' }); }
+    }));
+    return {
+      appName: this.props.appName ?? 'Kitebox',
+      accent: this.props.accent ?? '#4338CA',
+      accentDark: this.props.accentDark ?? '#A5A0FF',
+      theme, isDark, isLight: !isDark,
+      themeLabel: isDark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: () => this.setState({ theme: isDark ? 'light' : 'dark' }),
+      versions, sel, fileName,
+      isIdle: s.phase === 'idle', isRunning: s.phase === 'run', isDone: s.phase === 'done',
+      pct: s.pct, pctCss: s.pct + '%',
+      statusMsg: s.phase === 'run' ? 'Download started' : (s.phase === 'done' ? 'Download complete' : ''),
+      start: () => this.startDownload(),
+      hash: s.hash,
+      onHash: (e) => this.setState({ hash: e.target.value, res: '' }),
+      hashInvalid: s.res === 'bad' ? 'true' : 'false',
+      resOk: s.res === 'ok', resBad: s.res === 'bad', resMsg: s.resMsg,
+      verify: (e) => {
+        e.preventDefault();
+        const v = (s.hash || '').replace(/\s+/g, '').toLowerCase();
+        if (!v) { this.setState({ res: 'bad', resMsg: 'Paste the SHA-256 code first.' }); return; }
+        if (!/^[0-9a-f]{64}$/.test(v)) { this.setState({ res: 'bad', resMsg: 'That doesn’t look like a SHA-256 code. It should be 64 letters and numbers (0–9, a–f).' }); return; }
+        if (v === sel.sha) this.setState({ res: 'ok', resMsg: '' });
+        else this.setState({ res: 'bad', resMsg: 'No match. Delete the file and download it again from this page.' });
+      },
+      copied: s.copied, notCopied: !s.copied,
+      copyLabel: s.copied ? 'Copied' : 'Copy code',
+      copyStatus: s.copied ? 'Checksum copied to clipboard' : '',
+      copySha: () => {
+        try { navigator.clipboard && navigator.clipboard.writeText(sel.sha); } catch (e) {}
+        this.setState({ copied: true });
+        clearTimeout(this.t);
+        this.t = setTimeout(() => this.setState({ copied: false }), 2000);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

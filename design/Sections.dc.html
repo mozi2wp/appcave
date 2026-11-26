@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kitebox — Extra sections</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+/* ── Design tokens (same set as Main.dc.html) ───────────────── */
+.kb{
+  --bg:#F6F6F8; --surface:#FFFFFF; --surface-2:#EEEFF3; --text:#15161B; --muted:#565B68;
+  --border:#8A8F9C; --hair:#E3E4E9; --accent:var(--ac-light); --on-accent:#FFFFFF;
+  --success:#157F3D; --warning:#8F5200; --error:#B42318;
+  --success-bg:#E7F5EC; --warning-bg:#FDF3E1; --error-bg:#FCEBEA;
+  --phone:#15161B; --star:#B45309;
+  --shadow:0 1px 2px rgba(20,22,27,.06),0 8px 24px rgba(20,22,27,.06);
+  --shadow-2:0 2px 4px rgba(20,22,27,.08),0 24px 48px rgba(20,22,27,.12);
+  --display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; color-scheme:light;
+}
+.kb[data-theme="dark"]{
+  --bg:#0F1014; --surface:#191A20; --surface-2:#22232B; --text:#F1F2F5; --muted:#A4A9B6;
+  --border:#6E7380; --hair:#2A2C34; --accent:var(--ac-dark); --on-accent:#0F1014;
+  --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+  --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517; --phone:#000000; --star:#FBBF24;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  .kb[data-theme="auto"]{
+    --bg:#0F1014; --surface:#191A20; --surface-2:#22232B; --text:#F1F2F5; --muted:#A4A9B6;
+    --border:#6E7380; --hair:#2A2C34; --accent:var(--ac-dark); --on-accent:#0F1014;
+    --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+    --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517; --phone:#000000; --star:#FBBF24;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+/* ── Base (shared with Main) ────────────────────────────────── */
+.kb *{box-sizing:border-box}
+.kb h1,.kb h2,.kb h3{font-family:var(--display); line-height:1.15; margin:0; letter-spacing:-0.01em}
+.kb p{margin:0}
+.kb a{color:var(--accent); text-underline-offset:3px}
+.kb :focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:6px}
+.wrap{width:100%; max-width:1200px; margin:0 auto; padding:0 16px}
+@media (min-width:768px){.wrap{padding:0 32px}}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:999px; font:600 16px/1 var(--body); text-decoration:none!important; border:1.5px solid transparent; cursor:pointer; transition:background-color .18s, transform .15s, box-shadow .18s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--accent); color:var(--on-accent)!important; box-shadow:0 6px 16px color-mix(in srgb, var(--accent) 28%, transparent)}
+.btn-primary:hover{background:color-mix(in srgb, var(--accent) 88%, var(--text))}
+.btn-ghost{background:transparent; color:var(--text)!important; border-color:var(--border)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-lg{min-height:56px; padding:0 28px; font-size:17px}
+.icon-btn{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:0; background:transparent; color:inherit; cursor:pointer; flex:none}
+.icon-btn:hover{background:color-mix(in srgb, currentColor 10%, transparent)}
+.sec{padding:72px 0}
+@media (min-width:768px){.sec{padding:96px 0}}
+.sec-alt{background:var(--surface); border-top:1px solid var(--hair); border-bottom:1px solid var(--hair)}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; font:600 13px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.eyebrow b{display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:24px; padding:0 8px; border-radius:999px; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); font-weight:700; letter-spacing:0}
+.h2{font-size:31px; margin-top:14px}
+@media (min-width:768px){.h2{font-size:39px}}
+.lede{color:var(--muted); font-size:18px; max-width:62ch; margin-top:14px}
+.card{background:var(--surface); border:1px solid var(--hair); border-radius:16px; padding:24px; transition:border-color .18s, box-shadow .18s}
+.sec-alt .card{background:var(--bg)}
+.card:hover{border-color:var(--border); box-shadow:var(--shadow)}
+.feat-ic{width:44px; height:44px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--accent) 13%, transparent); color:var(--accent); flex:none}
+.badge{display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:0 10px; border-radius:999px; font:600 13px/1 var(--body); white-space:nowrap}
+.b-ok{background:var(--success-bg); color:var(--success)}
+.b-warn{background:var(--warning-bg); color:var(--warning)}
+.b-no{background:var(--error-bg); color:var(--error)}
+.b-cur{background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent)}
+.b-neutral{background:var(--surface-2); color:var(--muted)}
+.sample{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); margin-top:10px}
+.appicon{width:56px; height:56px; border-radius:16px; background:var(--accent); color:var(--on-accent); display:inline-flex; align-items:center; justify-content:center; flex:none}
+.grid{display:grid; gap:16px; margin-top:40px}
+@media (min-width:640px){ .g2{grid-template-columns:repeat(2, minmax(0,1fr))} .g3{grid-template-columns:repeat(2, minmax(0,1fr))} .g4{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (min-width:1024px){ .g3{grid-template-columns:repeat(3, minmax(0,1fr))} .g4{grid-template-columns:repeat(4, minmax(0,1fr))} }
+
+/* ── A. Big-headline hero ───────────────────────────────────── */
+.bighero{text-align:center; padding:88px 0 80px; display:flex; flex-direction:column; align-items:center; gap:24px; position:relative}
+.bighero::before{content:""; position:absolute; inset:0; background:radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); pointer-events:none}
+.bighero > *{position:relative}
+.bh1{font-size:44px; letter-spacing:-0.03em; max-width:16ch}
+@media (min-width:768px){ .bh1{font-size:64px} }
+@media (min-width:1280px){ .bh1{font-size:76px} }
+.chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; list-style:none; padding:0; margin:8px 0 0}
+.chips li{display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--hair); background:var(--surface); font-size:14px; font-weight:500; color:var(--muted)}
+.chips li strong{color:var(--text); font-weight:600}
+
+/* ── B. Slim download banner ────────────────────────────────── */
+.strip{display:flex; flex-wrap:wrap; align-items:center; gap:16px 20px; padding:16px 16px 16px 16px; border-radius:20px; background:var(--surface); border:1px solid var(--hair); box-shadow:var(--shadow)}
+.strip .appicon{width:48px; height:48px; border-radius:14px}
+.strip-txt{flex:1 1 220px; min-width:0}
+.strip-txt strong{display:block; font:700 17px/1.3 var(--display)}
+.strip-txt span{font-size:14px; color:var(--muted)}
+
+/* ── C. App info table ──────────────────────────────────────── */
+.info{margin-top:40px; border-radius:24px; overflow:hidden; border:1px solid var(--hair); background:var(--surface); box-shadow:var(--shadow)}
+.info-head{display:flex; flex-wrap:wrap; align-items:center; gap:16px 20px; padding:24px; border-bottom:1px solid var(--hair); background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface))}
+.info-head .t{flex:1 1 240px; min-width:0}
+.info-head h3{font-size:22px}
+.info-head p{color:var(--muted); font-size:15px; margin-top:2px}
+.info-grid{display:grid; grid-template-columns:1fr; margin:0}
+@media (min-width:640px){ .info-grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (min-width:1024px){ .info-grid{grid-template-columns:repeat(3, minmax(0,1fr))} }
+.info-item{display:flex; gap:14px; align-items:center; padding:18px 24px; border-bottom:1px solid var(--hair); margin:0; transition:background-color .15s}
+.info-item:hover{background:var(--surface-2)}
+@media (min-width:640px){ .info-item{border-right:1px solid var(--hair)} }
+.info-item .feat-ic{width:40px; height:40px; border-radius:11px}
+.info-item dt{font-size:13px; color:var(--muted); font-weight:500}
+.info-item dd{margin:1px 0 0; font:600 16px/1.35 var(--display); overflow-wrap:anywhere}
+.info-item dd code{font:500 14px/1.4 var(--mono)}
+.info-foot{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; padding:16px 24px; font-size:14px; color:var(--muted); background:var(--surface)}
+
+/* ── D. Stats row ───────────────────────────────────────────── */
+.stats{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1px; background:var(--hair); border:1px solid var(--hair); border-radius:24px; overflow:hidden; margin:40px 0 0; list-style:none; padding:0}
+@media (min-width:900px){ .stats{grid-template-columns:repeat(4, minmax(0,1fr))} }
+.stats li{background:var(--surface); padding:28px 24px; display:flex; flex-direction:column; gap:6px}
+.stats .n{font:700 40px/1 var(--display); letter-spacing:-0.02em}
+@media (min-width:768px){ .stats .n{font-size:48px} }
+.stats .n span{color:var(--accent)}
+.stats .l{color:var(--muted); font-size:15px}
+
+/* ── E. Logo strip ──────────────────────────────────────────── */
+.logos{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; list-style:none; padding:0; margin:28px 0 0}
+@media (min-width:640px){ .logos{grid-template-columns:repeat(3, minmax(0,1fr))} }
+@media (min-width:1024px){ .logos{grid-template-columns:repeat(6, minmax(0,1fr))} }
+.logos li{display:flex; align-items:center; justify-content:center; gap:8px; height:72px; border-radius:14px; border:1px dashed var(--border); color:var(--muted); font:700 15px/1 var(--display); letter-spacing:.02em}
+
+/* ── F. Tabs ────────────────────────────────────────────────── */
+.tablist{display:inline-flex; flex-wrap:wrap; gap:4px; padding:4px; border-radius:999px; background:var(--surface-2); margin-top:32px}
+.tab{min-height:44px; padding:0 20px; border-radius:999px; border:0; background:transparent; color:var(--muted); font:600 15px/1 var(--body); cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background-color .18s, color .18s, box-shadow .18s}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:var(--surface); color:var(--text); box-shadow:var(--shadow)}
+.tabpanel{margin-top:28px; display:grid; gap:32px; align-items:center}
+@media (min-width:900px){ .tabpanel{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px} }
+.tabpanel:focus-visible{border-radius:16px}
+.checks{list-style:none; padding:0; margin:20px 0 0; display:flex; flex-direction:column; gap:12px}
+.checks li{display:flex; gap:12px; align-items:flex-start}
+.checks svg{flex:none; margin-top:3px; color:var(--success)}
+.media-ph{position:relative; aspect-ratio:4/3; border-radius:24px; overflow:hidden; border:1px solid var(--hair); margin:0;
+  background:linear-gradient(var(--hair) 1px, transparent 1px) 0 0/32px 32px, linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0/32px 32px, color-mix(in srgb, var(--accent) 10%, var(--surface));
+  display:flex; align-items:center; justify-content:center}
+.media-ph figcaption, .ph-label{position:absolute; left:16px; bottom:16px; display:inline-flex; align-items:center; gap:8px; min-height:32px; padding:0 12px; border-radius:999px; background:var(--surface); color:var(--muted); font:500 13px/1 var(--body); border:1px solid var(--hair)}
+
+/* ── G. Video ───────────────────────────────────────────────── */
+.video{margin-top:40px; position:relative; aspect-ratio:16/9; border-radius:24px; overflow:hidden; border:1px solid var(--hair); background:var(--phone)}
+.poster{position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; cursor:pointer; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  background:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(135deg, color-mix(in srgb, var(--ac-light) 70%, #000), #0F1014)}
+.poster:focus-visible{outline-offset:-6px; border-radius:24px}
+.play{width:88px; height:88px; border-radius:999px; background:#fff; color:#15161B; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 32px rgba(0,0,0,.35); transition:transform .2s}
+.poster:hover .play{transform:scale(1.06)}
+.poster .vt{font:600 18px/1.3 var(--display); text-align:center; padding:0 16px}
+.poster .vd{font-size:14px; opacity:.85}
+.player{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:#E6E7EB; text-align:center; padding:24px}
+.player .close{position:absolute; top:12px; right:12px; color:#fff}
+.transcript{margin-top:16px; border:1px solid var(--hair); border-radius:16px; background:var(--surface)}
+.transcript > summary{list-style:none; cursor:pointer; min-height:52px; display:flex; align-items:center; gap:10px; padding:0 18px; font-weight:600}
+.transcript > summary::-webkit-details-marker{display:none}
+.transcript[open] .chev{transform:rotate(180deg)}
+.transcript .chev{transition:transform .2s; margin-left:auto; color:var(--muted)}
+.transcript div{padding:0 18px 18px; color:var(--muted); max-width:72ch}
+
+/* ── H. Reviews ─────────────────────────────────────────────── */
+.rev-wrap{display:grid; gap:16px; margin-top:40px}
+@media (min-width:1024px){ .rev-wrap{grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:24px} }
+.rev-sum{display:flex; flex-direction:column; gap:14px}
+.rev-sum .big{font:700 56px/1 var(--display); letter-spacing:-0.02em}
+.dist{list-style:none; padding:0; margin:6px 0 0; display:flex; flex-direction:column; gap:8px}
+.dist li{display:grid; grid-template-columns:28px 1fr 40px; align-items:center; gap:10px; font-size:14px; color:var(--muted)}
+.dist .bar{height:8px; border-radius:99px; background:var(--hair); overflow:hidden}
+.dist .bar i{display:block; height:100%; background:var(--star); border-radius:99px}
+.stars{display:inline-flex; gap:2px; color:var(--star)}
+.rev-list{display:grid; gap:16px}
+@media (min-width:640px){ .rev-list{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.rev{display:flex; flex-direction:column; gap:12px; margin:0}
+.rev blockquote{margin:0; color:var(--text)}
+.rev figcaption{display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:4px}
+.avatar{width:40px; height:40px; border-radius:999px; background:var(--surface-2); color:var(--text); display:inline-flex; align-items:center; justify-content:center; font:700 15px/1 var(--display); flex:none}
+.rev figcaption span{font-size:14px; color:var(--muted)}
+
+/* ── I. Changelog timeline ──────────────────────────────────── */
+.tl{list-style:none; padding:0; margin:40px 0 0; max-width:820px; position:relative}
+.tl::before{content:""; position:absolute; left:11px; top:8px; bottom:8px; width:2px; background:var(--hair)}
+.tl > li{position:relative; padding:0 0 36px 48px}
+.tl > li:last-child{padding-bottom:0}
+.tl .dot{position:absolute; left:4px; top:6px; width:16px; height:16px; border-radius:999px; background:var(--surface); border:3px solid var(--border)}
+.tl .dot.cur{border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent)}
+.tl-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px}
+.tl-head h3{font-size:20px}
+.tl-head time{font-size:14px; color:var(--muted)}
+.tl ul{list-style:none; padding:0; margin:12px 0 0; display:flex; flex-direction:column; gap:8px}
+.tl ul li{display:flex; gap:10px; align-items:flex-start; color:var(--muted)}
+.tl ul .badge{min-width:84px; justify-content:center}
+
+/* ── J. Newsletter ──────────────────────────────────────────── */
+.news{display:grid; gap:24px; align-items:center; padding:32px 24px; border-radius:28px; background:var(--surface); border:1px solid var(--hair); box-shadow:var(--shadow)}
+@media (min-width:900px){ .news{grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:48px; gap:48px} }
+.field label{display:block; font-weight:600; font-size:15px; margin-bottom:8px}
+.field .hint{font-size:14px; color:var(--muted); margin-top:8px}
+.inrow{display:flex; flex-wrap:wrap; gap:10px}
+.input{flex:1 1 220px; min-width:0; min-height:52px; padding:0 18px; border-radius:999px; border:1.5px solid var(--border); background:var(--bg); color:var(--text); font:400 16px/1 var(--body); transition:border-color .15s, box-shadow .15s}
+.input:hover{border-color:var(--text)}
+.input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent)}
+.input[aria-invalid="true"]{border-color:var(--error)}
+.err{display:flex; align-items:center; gap:8px; color:var(--error); font-size:14px; font-weight:500; margin-top:8px}
+.ok{display:flex; gap:14px; align-items:flex-start; padding:20px; border-radius:16px; background:var(--success-bg); color:var(--text)}
+.ok svg{color:var(--success); flex:none}
+.linkbtn{background:none; border:0; padding:0; min-height:24px; color:var(--accent); font:600 15px/1.4 var(--body); text-decoration:underline; text-underline-offset:3px; cursor:pointer; margin-top:6px}
+
+/* ── K. Alerts ──────────────────────────────────────────────── */
+.alerts{display:flex; flex-direction:column; gap:12px; margin-top:32px; max-width:860px}
+.alert{display:flex; gap:14px; align-items:flex-start; padding:16px 12px 16px 18px; border-radius:16px; border:1px solid}
+.alert svg.lead{flex:none; margin-top:2px}
+.alert .body{flex:1; min-width:0}
+.alert strong{display:block; font-weight:600}
+.alert p{color:var(--text); font-size:15px; margin-top:2px}
+.alert .acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.alert .btn{min-height:40px; padding:0 16px; font-size:14px}
+.a-info{background:color-mix(in srgb, var(--accent) 9%, var(--surface)); border-color:color-mix(in srgb, var(--accent) 35%, transparent)}
+.a-info svg.lead{color:var(--accent)}
+.a-warn{background:var(--warning-bg); border-color:color-mix(in srgb, var(--warning) 40%, transparent)}
+.a-warn svg.lead{color:var(--warning)}
+.a-ok{background:var(--success-bg); border-color:color-mix(in srgb, var(--success) 40%, transparent)}
+.a-ok svg.lead{color:var(--success)}
+.a-err{background:var(--error-bg); border-color:color-mix(in srgb, var(--error) 40%, transparent)}
+.a-err svg.lead{color:var(--error)}
+
+@media (prefers-reduced-motion: reduce){
+  .kb *,.kb *::before,.kb *::after{transition:none!important; animation:none!important}
+  .btn:active{transform:none}
+}
+</style>
+</helmet>
+
+<div class="kb" data-theme="{{theme}}" style="--ac-light: {{accent}}; --ac-dark: {{accentDark}}; min-height: 100vh">
+<main>
+
+<!-- ═════ A. Big-headline hero (no mockup) ═════ -->
+<section class="wrap" aria-labelledby="bh-title">
+  <div class="bighero">
+    <span class="badge b-cur">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+      Version 2.4.1 is out
+    </span>
+    <h1 id="bh-title" class="bh1">A tidy phone, one tap away.</h1>
+    <p class="lede" style="margin: 0; font-size: 19px; max-width: 54ch">{{appName}} finds the files you don't need and lets you clear them safely. Free, offline and under 20 MB.</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+      <a class="btn btn-primary btn-lg" href="#download">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+        Download APK
+      </a>
+      <a class="btn btn-ghost btn-lg" href="#video">Watch the 2-minute tour</a>
+    </div>
+    <ul class="chips" aria-label="File details">
+      <li>Version <strong>2.4.1</strong></li>
+      <li>Size <strong>18.6 MB</strong></li>
+      <li>Requires <strong>Android 8.0+</strong></li>
+      <li>Updated <strong>Oct 2026</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════ B. Slim download banner (drop between any sections) ═════ -->
+<section id="download" class="wrap" aria-label="Download {{appName}}" style="padding-bottom: 72px">
+  <div class="strip">
+    <span class="appicon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 9l9 13 9-13z"></path><path d="M3 9h18"></path><path d="M12 2v20"></path></svg></span>
+    <div class="strip-txt">
+      <strong>Get {{appName}} for Android</strong>
+      <span>v2.4.1 · 18.6 MB · Free</span>
+    </div>
+    <a class="btn btn-ghost" href="#info">App details</a>
+    <a class="btn btn-primary" href="#download">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+      Download
+    </a>
+  </div>
+</section>
+
+<!-- ═════ C. App information table ═════ -->
+<section id="info" class="sec sec-alt" aria-labelledby="info-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>i</b>App information</span>
+    <h2 id="info-title" class="h2">Everything about this release</h2>
+    <div class="info">
+      <div class="info-head">
+        <span class="appicon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 9l9 13 9-13z"></path><path d="M3 9h18"></path><path d="M12 2v20"></path></svg></span>
+        <div class="t">
+          <h3>{{appName}} — Storage Cleaner</h3>
+          <p>Tools · by Kitebox Labs (fictional)</p>
+        </div>
+        <span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Latest version</span>
+        <a class="btn btn-primary" href="#download">Download 18.6 MB</a>
+      </div>
+      <dl class="info-grid">
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg></span><div><dt>Version</dt><dd>2.4.1 (build 241)</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"></path><path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path></svg></span><div><dt>File size</dt><dd>18.6 MB</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span><div><dt>Downloads</dt><dd>1M+</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></span><div><dt>Requires</dt><dd>Android 8.0 (Oreo) or newer</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div><dt>Tested up to</dt><dd>Android 16</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg></span><div><dt>Publisher</dt><dd>Kitebox Labs</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><div><dt>Last updated</dt><dd><time datetime="2026-10-24">24 Oct 2026</time></dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></span><div><dt>Category</dt><dd>Tools · Storage</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0M12 5.5v1.5M12 17v1.5"></path></svg></span><div><dt>Price</dt><dd>Free · no in-app purchases</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><div><dt>Languages</dt><dd>English, Urdu, Hindi, Arabic +8</dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"></path></svg></span><div><dt>Package name</dt><dd><code>com.kitebox.cleaner</code></dd></div></div>
+        <div class="info-item"><span class="feat-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg></span><div><dt>Architecture</dt><dd>arm64-v8a, armeabi-v7a</dd></div></div>
+      </dl>
+      <div class="info-foot">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v5h1"></path></svg>
+        Sample figures for a fictional app. Replace with your release data.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ D. Stats row ═════ -->
+<section class="sec" aria-labelledby="stats-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>#</b>By the numbers</span>
+    <h2 id="stats-title" class="h2">Trusted on phones everywhere</h2>
+    <ul class="stats">
+      <li><span class="n">1M<span>+</span></span><span class="l">Downloads</span></li>
+      <li><span class="n">4.6<span>★</span></span><span class="l">Average rating</span></li>
+      <li><span class="n">6.2<span> GB</span></span><span class="l">Typical space freed</span></li>
+      <li><span class="n">12</span><span class="l">Languages</span></li>
+    </ul>
+    <p class="sample">Sample figures for a fictional app.</p>
+  </div>
+</section>
+
+<!-- ═════ E. Logo strip ═════ -->
+<section class="sec sec-alt" aria-labelledby="logos-title" style="padding: 56px 0">
+  <div class="wrap" style="text-align: center">
+    <h2 id="logos-title" style="font: 600 14px/1.4 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted)">Featured in</h2>
+    <ul class="logos">
+      <li><span class="sr">Partner logo </span>LOGO 01</li>
+      <li><span class="sr">Partner logo </span>LOGO 02</li>
+      <li><span class="sr">Partner logo </span>LOGO 03</li>
+      <li><span class="sr">Partner logo </span>LOGO 04</li>
+      <li><span class="sr">Partner logo </span>LOGO 05</li>
+      <li><span class="sr">Partner logo </span>LOGO 06</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════ F. Category tabs ═════ -->
+<section class="sec" aria-labelledby="tabs-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>⇆</b>Explore</span>
+    <h2 id="tabs-title" class="h2">Three tools, one app</h2>
+    <div class="tablist" role="tablist" aria-label="App modes">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button type="button" class="tab" role="tab" id="{{t.tabId}}" aria-selected="{{t.ariaSel}}" aria-controls="tabpanel" tabIndex="{{t.tabIndex}}" onClick="{{t.pick}}" onKeyDown="{{t.key}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <div class="tabpanel" id="tabpanel" role="tabpanel" aria-labelledby="{{panel.tabId}}" tabIndex="0">
+      <div>
+        <h3 style="font-size: 26px">{{panel.title}}</h3>
+        <p class="lede">{{panel.text}}</p>
+        <ul class="checks">
+          <sc-for list="{{panel.points}}" as="p" hint-placeholder-count="3">
+            <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>{{p}}</span></li>
+          </sc-for>
+        </ul>
+      </div>
+      <figure class="media-ph">
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>
+        <figcaption>{{panel.label}} · image 1200 × 900</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ G. Video ═════ -->
+<section id="video" class="sec sec-alt" aria-labelledby="video-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>▶</b>Video tour</span>
+    <h2 id="video-title" class="h2">See {{appName}} in two minutes</h2>
+    <div class="video">
+      <sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}">
+        <button type="button" class="poster" onClick="{{play}}" aria-label="Play video: Free up 6 GB in two minutes, 1 minute 42 seconds">
+          <span class="play" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"></path></svg></span>
+          <span class="vt" aria-hidden="true">Free up 6 GB in two minutes</span>
+          <span class="vd" aria-hidden="true">1:42 · Captions available</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}">
+        <div class="player" role="region" aria-label="Video player">
+          <button type="button" class="icon-btn close" onClick="{{stop}}" aria-label="Close video"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg>
+          <p style="font: 600 18px/1.3 var(--display)">Video embed goes here</p>
+          <p style="font-size: 14px; opacity: .8">Load the player only after this click, so the page stays fast.</p>
+        </div>
+      </sc-if>
+    </div>
+    <details class="transcript">
+      <summary>Read the transcript<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+      <div><p>Open {{appName}} and tap Scan. In a few seconds you'll see your storage split into duplicates, large files and app cache. Tap a group to review it, untick anything you want to keep, then tap Move to bin. Files stay in the bin for 30 days in case you change your mind.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- ═════ H. Reviews ═════ -->
+<section class="sec" aria-labelledby="rev-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>★</b>Reviews</span>
+    <h2 id="rev-title" class="h2">What people say</h2>
+    <div class="rev-wrap">
+      <div class="card rev-sum">
+        <span class="big">4.6</span>
+        <span class="stars" role="img" aria-label="Average 4.6 out of 5 stars"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg></span>
+        <span style="color: var(--muted); font-size: 15px">Based on 2,480 ratings</span>
+        <ul class="dist" aria-label="Rating breakdown">
+          <li><span>5★</span><span class="bar"><i style="width: 74%"></i></span><span>74%</span></li>
+          <li><span>4★</span><span class="bar"><i style="width: 16%"></i></span><span>16%</span></li>
+          <li><span>3★</span><span class="bar"><i style="width: 5%"></i></span><span>5%</span></li>
+          <li><span>2★</span><span class="bar"><i style="width: 2%"></i></span><span>2%</span></li>
+          <li><span>1★</span><span class="bar"><i style="width: 3%"></i></span><span>3%</span></li>
+        </ul>
+      </div>
+      <div class="rev-list">
+        <figure class="card rev">
+          <span class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg></span>
+          <blockquote><p>[Sample review] Short quote about the main benefit goes here, in the reviewer's own words.</p></blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">AB</span><div><strong style="display: block; font-size: 15px">[Reviewer name]</strong><span>[Source] · [Date]</span></div></figcaption>
+        </figure>
+        <figure class="card rev">
+          <span class="stars" role="img" aria-label="4 out of 5 stars"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z"></path></svg></span>
+          <blockquote><p>[Sample review] A longer quote can wrap onto several lines. Keep it real: only publish reviews people actually wrote, with their permission.</p></blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">CD</span><div><strong style="display: block; font-size: 15px">[Reviewer name]</strong><span>[Source] · [Date]</span></div></figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="sample">Sample layout. Replace with real, verifiable reviews.</p>
+  </div>
+</section>
+
+<!-- ═════ I. Changelog timeline ═════ -->
+<section class="sec sec-alt" aria-labelledby="log-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>↻</b>Changelog</span>
+    <h2 id="log-title" class="h2">What's new</h2>
+    <ol class="tl">
+      <li>
+        <span class="dot cur" aria-hidden="true"></span>
+        <div class="tl-head"><h3>Version 2.4.1</h3><span class="badge b-cur">Latest</span><time datetime="2026-10-24">24 Oct 2026</time></div>
+        <ul>
+          <li><span class="badge b-cur">New</span><span>Filters in the bin: sort by date removed or size</span></li>
+          <li><span class="badge b-ok">Improved</span><span>Duplicate scan is about twice as fast on large galleries</span></li>
+          <li><span class="badge b-warn">Fixed</span><span>Crash when an SD card was removed mid-scan</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <div class="tl-head"><h3>Version 2.4.0</h3><time datetime="2026-09-12">12 Sep 2026</time></div>
+        <ul>
+          <li><span class="badge b-cur">New</span><span>SD card support</span></li>
+          <li><span class="badge b-ok">Improved</span><span>Redesigned home screen</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <div class="tl-head"><h3>Version 2.3.2</h3><time datetime="2026-08-03">3 Aug 2026</time></div>
+        <ul>
+          <li><span class="badge b-warn">Fixed</span><span>Permission prompt on Android 15</span></li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════ J. Newsletter ═════ -->
+<section class="sec" aria-labelledby="news-title">
+  <div class="wrap">
+    <div class="news">
+      <div>
+        <span class="eyebrow"><b>@</b>Updates</span>
+        <h2 id="news-title" class="h2">Get notified about new versions</h2>
+        <p class="lede">One short email per release. Unsubscribe any time.</p>
+      </div>
+      <div>
+        <sc-if value="{{notSubscribed}}" hint-placeholder-val="{{ true }}">
+          <form class="field" novalidate="" onSubmit="{{submit}}">
+            <label for="email">Email address</label>
+            <div class="inrow">
+              <input class="input" id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" value="{{email}}" onChange="{{onEmail}}" aria-invalid="{{invalid}}" aria-describedby="email-hint email-err">
+              <button type="submit" class="btn btn-primary" style="min-height: 52px">Subscribe</button>
+            </div>
+            <div id="email-err" aria-live="polite">
+              <sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
+                <p class="err"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>{{error}}</p>
+              </sc-if>
+            </div>
+            <p id="email-hint" class="hint">We only use it for release emails.</p>
+          </form>
+        </sc-if>
+        <sc-if value="{{subscribed}}" hint-placeholder-val="{{ false }}">
+          <div class="ok" role="status">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+            <div><strong style="display: block">You're subscribed</strong><p style="color: var(--muted); font-size: 15px">We'll email {{email}} when the next version is out.</p><button type="button" class="linkbtn" onClick="{{reset}}">Use a different email</button></div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ K. Alerts / notices ═════ -->
+<section class="sec sec-alt" aria-labelledby="alerts-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>!</b>Notices</span>
+    <h2 id="alerts-title" class="h2">Alerts and banners</h2>
+    <div class="alerts">
+      <sc-if value="{{showUpdate}}" hint-placeholder-val="{{ true }}">
+        <div class="alert a-info" role="region" aria-label="Update available">
+          <svg class="lead" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg>
+          <div class="body"><strong>Update available: version 2.4.1</strong><p>Faster scans and bin filters. Installing keeps your settings.</p>
+            <div class="acts"><a class="btn btn-primary" href="#download">Update now</a><a class="btn btn-ghost" href="#info">What's new</a></div></div>
+          <button type="button" class="icon-btn" onClick="{{dismiss}}" aria-label="Dismiss update notice"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+        </div>
+      </sc-if>
+      <div class="alert a-warn" role="note">
+        <svg class="lead" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+        <div class="body"><strong>You're viewing an older version (2.3.0)</strong><p>It may miss fixes for newer Android versions. <a href="#download">Get the latest version</a>.</p></div>
+      </div>
+      <div class="alert a-ok" role="note">
+        <svg class="lead" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+        <div class="body"><strong>File verified</strong><p>The checksum matches the official release.</p></div>
+      </div>
+      <div class="alert a-err" role="note">
+        <svg class="lead" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M15 9l-6 6M9 9l6 6"></path></svg>
+        <div class="body"><strong>Download didn't finish</strong><p>Check your connection and try again. The file should be 18.6 MB.</p>
+          <div class="acts"><a class="btn btn-ghost" href="#download">Try again</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"appName":{"editor":"text","default":"Kitebox","section":"Brand"},"accent":{"editor":"color","default":"#4338CA","options":["#4338CA","#0F766E","#B4235A","#C2410C"],"section":"Brand"},"accentDark":{"editor":"color","default":"#A5A0FF","options":["#A5A0FF","#5EEAD4","#F9A8D4","#FDBA74"],"section":"Brand"},"theme":{"editor":"enum","options":["auto","light","dark"],"default":"auto","section":"Theme"},"$preview":{"width":1280,"height":8400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 0, playing: false, email: '', error: '', subscribed: false, updateHidden: false };
+    this.TABS = [
+      { label: 'Clean', title: 'Clear clutter safely', text: 'Find duplicates, big files and leftover cache, and review everything before it goes.', points: ['Grouped by type and size', 'Preview before removing', '30-day safe bin'] },
+      { label: 'Organise', title: 'Find any file fast', text: 'A clean file manager for internal storage and SD cards.', points: ['Search across all folders', 'Sort by size, date or type', 'Move and rename in bulk'] },
+      { label: 'Protect', title: 'Private by design', text: 'Every scan runs on your phone. Nothing is uploaded.', points: ['Works fully offline', 'No account needed', 'Minimal permissions'] }
+    ];
+  }
+  componentWillUnmount() {}
+  goTab(i) {
+    const n = this.TABS.length;
+    const next = (i + n) % n;
+    this.setState({ tab: next }, () => {
+      try { const el = document.getElementById('tab-' + next); if (el) el.focus(); } catch (e) {}
+    });
+  }
+  renderVals() {
+    const s = this.state;
+    const tabs = this.TABS.map((t, i) => ({
+      label: t.label,
+      tabId: 'tab-' + i,
+      ariaSel: i === s.tab ? 'true' : 'false',
+      tabIndex: i === s.tab ? 0 : -1,
+      pick: () => this.setState({ tab: i }),
+      // Arrow keys / Home / End move between tabs (WAI-ARIA tabs pattern)
+      key: (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); this.goTab(i + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); this.goTab(i - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); this.goTab(0); }
+        else if (e.key === 'End') { e.preventDefault(); this.goTab(this.TABS.length - 1); }
+      }
+    }));
+    const cur = this.TABS[s.tab];
+    return {
+      appName: this.props.appName ?? 'Kitebox',
+      accent: this.props.accent ?? '#4338CA',
+      accentDark: this.props.accentDark ?? '#A5A0FF',
+      theme: this.props.theme ?? 'auto',
+      tabs,
+      panel: { title: cur.title, text: cur.text, points: cur.points, label: cur.label, tabId: 'tab-' + s.tab },
+      playing: s.playing,
+      notPlaying: !s.playing,
+      play: () => this.setState({ playing: true }),
+      stop: () => this.setState({ playing: false }),
+      email: s.email,
+      error: s.error,
+      hasError: !!s.error,
+      invalid: s.error ? 'true' : 'false',
+      subscribed: s.subscribed,
+      notSubscribed: !s.subscribed,
+      onEmail: (e) => this.setState({ email: e.target.value, error: s.error ? '' : s.error }),
+      submit: (e) => {
+        e.preventDefault();
+        const v = (s.email || '').trim();
+        if (!v) { this.setState({ error: 'Enter your email address.' }); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { this.setState({ error: 'Enter an email like name@example.com.' }); return; }
+        this.setState({ subscribed: true, error: '' });
+      },
+      reset: () => this.setState({ subscribed: false, email: '' }),
+      showUpdate: !s.updateHidden,
+      dismiss: () => this.setState({ updateHidden: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

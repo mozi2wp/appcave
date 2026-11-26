@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Download Circlet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/861f3f7b20fc36f4c24e00d1d3fa890a">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+/* ── SOCIAL SKIN tokens (same as Social-Main) ── */
+.kb.skin-social{
+  --bg:#F7F6F2; --surface:#FFFFFF; --surface-2:#EFEDE6; --text:#1A1C1B; --muted:#585E5B;
+  --border:#8A8F8B; --hair:#E4E1D8; --accent:var(--ac-light); --on-accent:#FFFFFF; --accent-2:#E8B04B;
+  --success:#157F3D; --warning:#8F5200; --error:#B42318;
+  --success-bg:#E7F5EC; --warning-bg:#FDF3E1; --error-bg:#FCEBEA; --phone:#1A1C1B;
+  --shadow:0 1px 2px rgba(26,28,27,.05),0 10px 30px rgba(15,118,110,.08);
+  --shadow-2:0 2px 4px rgba(26,28,27,.06),0 28px 60px rgba(15,118,110,.14);
+  --display:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --focus:var(--accent); --r-card:20px; --r-card-lg:28px; --r-btn:999px; --r-icon:999px; --r-media:32px; --h-weight:600; --btn-weight:600;
+  background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; color-scheme:light;
+}
+.kb.skin-social[data-theme="dark"]{
+  --bg:#0E1312; --surface:#161C1B; --surface-2:#1F2726; --text:#EEF3F1; --muted:#A3B0AC;
+  --border:#6B7774; --hair:#27302E; --accent:var(--ac-dark); --on-accent:#062B27; --accent-2:#F2C66D;
+  --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+  --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517; --phone:#000000;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  .kb.skin-social[data-theme="auto"]{
+    --bg:#0E1312; --surface:#161C1B; --surface-2:#1F2726; --text:#EEF3F1; --muted:#A3B0AC;
+    --border:#6B7774; --hair:#27302E; --accent:var(--ac-dark); --on-accent:#062B27; --accent-2:#F2C66D;
+    --success:#4ADE80; --warning:#FBBF24; --error:#F87171;
+    --success-bg:#12291B; --warning-bg:#2B2210; --error-bg:#2E1517; --phone:#000000;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+.av{width:36px; height:36px; border-radius:999px; flex:none; display:inline-flex; align-items:center; justify-content:center; font:600 12px/1 var(--display); color:#1A1C1B; border:3px solid var(--surface); margin-left:-10px}
+.av:first-child{margin-left:0}
+.av.a1{background:#F6C9A8} .av.a2{background:#B9E3D6} .av.a3{background:#D6CCF5} .av.a4{background:#F4E1A1}
+.invite{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; padding:14px 16px; border-radius:var(--r-card); background:color-mix(in srgb, var(--accent-2) 16%, var(--surface)); border:1px solid color-mix(in srgb, var(--accent-2) 45%, transparent); font-size:15px}
+</style>
+</helmet>
+
+<div class="kb skin-social" data-theme="{{theme}}" style="--ac-light: {{accent}}; --ac-dark: {{accentDark}}; min-height: 100vh">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px">
+    <a href="Social-Main.dc.html" aria-label="{{appName}} home" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text)">
+      <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></span>
+      <span style="font: 600 21px/1 var(--display)">{{appName}}</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a class="btn btn-ghost btn-sm" href="Social-Main.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>Back to overview</a>
+      <button type="button" class="icon-btn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline: none">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" style="padding-top: 24px"><ol><li><a href="Social-Main.dc.html">Home</a></li><li><span aria-current="page">Download</span></li></ol></nav>
+
+    <div class="layout">
+      <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+        <section class="dcard" aria-labelledby="dl-title" style="box-shadow: var(--shadow)">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px">
+            <span class="appicon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></span>
+            <div style="flex: 1 1 260px; min-width: 0">
+              <h1 id="dl-title" style="font-size: 32px">Download {{appName}} for Android</h1>
+              <p style="color: var(--muted); margin-top: 4px">Free · no ads in chats · ages 13 and up</p>
+            </div>
+          </div>
+
+          <div class="invite" style="margin-top: 24px">
+            <span aria-hidden="true" style="display: inline-flex"><span class="av a1">AK</span><span class="av a2">RS</span><span class="av a3">MJ</span></span>
+            <p style="flex: 1 1 220px">Got an invite link? Install first, then open the link again and you'll join the circle automatically.</p>
+          </div>
+
+          <fieldset class="picker">
+            <legend>Choose a version</legend>
+            <div class="opts">
+              <sc-for list="{{versions}}" as="v" hint-placeholder-count="3">
+                <label class="{{v.cls}}">
+                  <input type="radio" name="ver" value="{{v.id}}" checked="{{v.checked}}" onChange="{{v.pick}}">
+                  <span class="v"><strong>{{v.name}}</strong><span>{{v.note}}</span></span>
+                  <sc-if value="{{v.latest}}" hint-placeholder-val="{{ false }}"><span class="badge b-cur">Recommended</span></sc-if>
+                  <span class="sz">{{v.size}}</span>
+                </label>
+              </sc-for>
+            </div>
+          </fieldset>
+
+          <div class="dlbox">
+            <sc-if value="{{isIdle}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="btn btn-primary btn-xl" onClick="{{start}}">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                Download {{sel.name}} · {{sel.size}}
+              </button>
+            </sc-if>
+            <sc-if value="{{isRunning}}" hint-placeholder-val="{{ false }}">
+              <div class="state st-run">
+                <svg class="lead" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+                  <strong>Downloading {{fileName}}…</strong>
+                  <div class="meter" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width: {{pctCss}}"></i></div>
+                  <span style="font-size: 14px; color: var(--muted)">{{pct}}% of {{sel.size}}</span>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+              <div class="state st-ok">
+                <svg class="lead" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+                <div style="flex: 1; min-width: 0">
+                  <strong style="display: block">Download complete</strong>
+                  <p style="color: var(--muted); font-size: 15px">{{fileName}} is in your Downloads folder. Follow the steps below to install.</p>
+                  <p style="font-size: 15px; margin-top: 8px">Didn't get the file? <button type="button" onClick="{{start}}" style="background: none; border: 0; padding: 0; min-height: 24px; color: var(--accent); font: 600 15px/1.4 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Download again</button></p>
+                </div>
+              </div>
+            </sc-if>
+            <span class="sr" role="status">{{statusMsg}}</span>
+            <div class="fine">
+              <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>No countdown</span>
+              <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Official, signed build</span>
+              <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Checksum below</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="dcard" aria-labelledby="next-title">
+          <h2 id="next-title" style="font-size: 25px">After downloading</h2>
+          <ol class="nsteps">
+            <li><h3>Open the file</h3><p>Tap the download notification, or open {{fileName}} from your Downloads folder.</p></li>
+            <li><h3>Allow this install</h3><p>If asked, allow your browser in <span class="path">Settings › Apps › Special access › Install unknown apps</span>.</p></li>
+            <li><h3>Verify your number</h3><p>Open {{appName}}, enter your phone number and type the 6-digit code we send you.</p></li>
+          </ol>
+          <div class="dnote" role="note">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+            <p>Never share your 6-digit code with anyone — not even someone claiming to be from {{appName}}.</p>
+          </div>
+        </section>
+
+        <section class="dcard" aria-labelledby="verify-title">
+          <h2 id="verify-title" style="font-size: 25px">Check your file is genuine</h2>
+          <p style="color: var(--muted); margin-top: 8px; max-width: 64ch">Paste the SHA-256 code from a hash-checker app. We'll compare it with the official code for {{sel.name}}.</p>
+          <form class="field" novalidate="" onSubmit="{{verify}}" style="margin-top: 20px">
+            <label for="hash">SHA-256 of your file</label>
+            <div class="inrow">
+              <input class="input" id="hash" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. e7c41d…" value="{{hash}}" onChange="{{onHash}}" aria-invalid="{{hashInvalid}}" aria-describedby="hash-hint hash-res">
+              <button type="submit" class="btn btn-ghost" style="min-height: 52px">Check</button>
+            </div>
+            <p id="hash-hint" class="hint">Spaces and capital letters are ignored.</p>
+            <div id="hash-res" aria-live="polite">
+              <sc-if value="{{resOk}}" hint-placeholder-val="{{ false }}"><p class="res res-ok"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Match. This is the official {{sel.name}} file.</span></p></sc-if>
+              <sc-if value="{{resBad}}" hint-placeholder-val="{{ false }}"><p class="res res-bad"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M15 9l-6 6M9 9l6 6"></path></svg><span>{{resMsg}}</span></p></sc-if>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <aside class="aside" aria-label="File details and help">
+        <section class="dcard" aria-labelledby="file-title" style="padding: 24px">
+          <h2 id="file-title" style="font-size: 20px">File details</h2>
+          <dl class="dl" style="margin-top: 8px">
+            <div><dt>Version</dt><dd>{{sel.name}}</dd></div>
+            <div><dt>Size</dt><dd>{{sel.size}}</dd></div>
+            <div><dt>Released</dt><dd>{{sel.date}}</dd></div>
+            <div><dt>Requires</dt><dd>Android 8.0+</dd></div>
+            <div><dt>Tested up to</dt><dd>Android 16</dd></div>
+            <div><dt>Ages</dt><dd>13 and up</dd></div>
+            <div><dt>Publisher</dt><dd>Circlet Inc.</dd></div>
+          </dl>
+          <p style="font-weight: 600; font-size: 15px; margin-top: 14px">SHA-256</p>
+          <p class="dsha">{{sel.sha}}</p>
+          <button type="button" class="chip-btn" onClick="{{copySha}}" style="margin-top: 10px">
+            <sc-if value="{{copied}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+            <sc-if value="{{notCopied}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></sc-if>
+            {{copyLabel}}
+          </button>
+          <span class="sr" aria-live="polite">{{copyStatus}}</span>
+        </section>
+        <section class="dcard" aria-labelledby="help-title" style="padding: 24px">
+          <h2 id="help-title" style="font-size: 20px">Need help?</h2>
+          <ul class="links" style="margin-top: 8px">
+            <li><a href="Social-Main.dc.html">Verification code not arriving<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+            <li><a href="Social-Main.dc.html">Privacy and permissions<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+            <li><a href="Social-Main.dc.html">Move chats to a new phone<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+    <p>© 2026 Circlet Inc. (demo). Android is a trademark of Google LLC.</p>
+    <p><a href="Social-Main.dc.html">Privacy</a> · <a href="Social-Main.dc.html">Terms</a> · <a href="Social-Main.dc.html">Safety center</a></p>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"appName":{"editor":"text","default":"Circlet","section":"Brand"},"accent":{"editor":"color","default":"#0F766E","options":["#0F766E","#4338CA","#B4235A","#C2410C"],"section":"Brand"},"accentDark":{"editor":"color","default":"#5EEAD4","options":["#5EEAD4","#A5A0FF","#F9A8D4","#FDBA74"],"section":"Brand"},"theme":{"editor":"enum","options":["auto","light","dark"],"default":"light","section":"Theme"},"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.VERSIONS = [
+      { id: '5.0.2', name: 'Version 5.0.2', size: '42 MB', date: '21 Oct 2026', note: 'Latest · shared photo albums', latest: true,
+        sha: 'e7c41d0a9b8f2e3c6d5a4b1f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d' },
+      { id: '4.9.0', name: 'Version 4.9.0', size: '40 MB', date: '16 Sep 2026', note: 'Events with RSVP', latest: false,
+        sha: '3a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6071829' },
+      { id: '4.8.3', name: 'Version 4.8.3', size: '39 MB', date: '7 Aug 2026', note: 'For Android 8 phones with issues', latest: false,
+        sha: 'b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecf' }
+    ];
+    this.state = { theme: null, sysDark: false, ver: 0, phase: 'idle', pct: 0, hash: '', res: '', resMsg: '', copied: false };
+  }
+  componentDidMount() {
+    try {
+      this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+      this.onMq = () => this.setState({ sysDark: this.mq.matches });
+      this.onMq();
+      this.mq.addEventListener('change', this.onMq);
+    } catch (e) {}
+  }
+  componentWillUnmount() {
+    try { this.mq.removeEventListener('change', this.onMq); } catch (e) {}
+    clearInterval(this.iv); clearTimeout(this.t);
+  }
+  startDownload() {
+    clearInterval(this.iv);
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { this.setState({ phase: 'done', pct: 100 }); return; }
+    this.setState({ phase: 'run', pct: 0 });
+    this.iv = setInterval(() => {
+      const p = Math.min(100, this.state.pct + 10);
+      if (p >= 100) { clearInterval(this.iv); this.setState({ phase: 'done', pct: 100 }); }
+      else this.setState({ pct: p });
+    }, 160);
+  }
+  renderVals() {
+    const s = this.state;
+    const theme = s.theme || this.props.theme || 'light';
+    const isDark = theme === 'dark' || (theme === 'auto' && s.sysDark);
+    const sel = this.VERSIONS[s.ver];
+    const fileName = 'circlet-' + sel.id + '.apk';
+    return {
+      appName: this.props.appName ?? 'Circlet',
+      accent: this.props.accent ?? '#0F766E',
+      accentDark: this.props.accentDark ?? '#5EEAD4',
+      theme, isDark, isLight: !isDark,
+      themeLabel: isDark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: () => this.setState({ theme: isDark ? 'light' : 'dark' }),
+      versions: this.VERSIONS.map((v, i) => ({ ...v, checked: i === s.ver, cls: i === s.ver ? 'opt on' : 'opt',
+        pick: () => { clearInterval(this.iv); this.setState({ ver: i, phase: 'idle', pct: 0, res: '', resMsg: '' }); } })),
+      sel, fileName,
+      isIdle: s.phase === 'idle', isRunning: s.phase === 'run', isDone: s.phase === 'done',
+      pct: s.pct, pctCss: s.pct + '%',
+      statusMsg: s.phase === 'run' ? 'Download started' : (s.phase === 'done' ? 'Download complete' : ''),
+      start: () => this.startDownload(),
+      hash: s.hash, onHash: (e) => this.setState({ hash: e.target.value, res: '' }),
+      hashInvalid: s.res === 'bad' ? 'true' : 'false',
+      resOk: s.res === 'ok', resBad: s.res === 'bad', resMsg: s.resMsg,
+      verify: (e) => {
+        e.preventDefault();
+        const v = (s.hash || '').replace(/\s+/g, '').toLowerCase();
+        if (!v) { this.setState({ res: 'bad', resMsg: 'Paste the SHA-256 code first.' }); return; }
+        if (!/^[0-9a-f]{64}$/.test(v)) { this.setState({ res: 'bad', resMsg: 'That doesn’t look like a SHA-256 code. It should be 64 letters and numbers (0–9, a–f).' }); return; }
+        if (v === sel.sha) this.setState({ res: 'ok', resMsg: '' });
+        else this.setState({ res: 'bad', resMsg: 'No match. Delete the file and download it again from this page.' });
+      },
+      copied: s.copied, notCopied: !s.copied,
+      copyLabel: s.copied ? 'Copied' : 'Copy code',
+      copyStatus: s.copied ? 'Checksum copied to clipboard' : '',
+      copySha: () => {
+        try { navigator.clipboard && navigator.clipboard.writeText(sel.sha); } catch (e) {}
+        this.setState({ copied: true }); clearTimeout(this.t);
+        this.t = setTimeout(() => this.setState({ copied: false }), 2000);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
