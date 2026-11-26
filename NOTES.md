@@ -1,9 +1,9 @@
 # Progress notes
 
 ## Current state
-- Phase: 0 (setup) — tools installed; Playwright browser launch to be re-checked with Edge
-- Last completed task: Phase 0 — tools installed, git initialised (first commit d7807d9, 2026-11-27)
-- Next task: user re-runs npm test; when it passes, Phase 1 (Tokens)
+- Phase: 0 (setup) — DONE 2026-11-27
+- Last completed task: Phase 0 — smoke test passed with Edge (commit 1b06d8c)
+- Next task: Phase 1 (Tokens) — theme.json for the Utility look, dark.css, toggle and no-flash scripts, self-hosted fonts, base element styles
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -16,7 +16,7 @@
 - Shell: Windows CMD only (no PowerShell). The runbook's PowerShell commands do not apply.
 
 ## Findings (checked 2026-11-27)
-- Current WordPress: 7.1.5 (released 2026-11-18). 7.2 is in beta, planned for 2026-12-10.
+- Current WordPress: 7.1.5 (released 2026-11-18). Local XAMPP site confirmed on 7.1.5 (2026-11-27). 7.2 is in beta, planned for 2026-12-10.
 - theme.json: version 3 is still the latest schema (introduced in 6.6).
 - Style variation partials (styles/colors, styles/typography) and block section styles: WP 6.6+.
 - Block Bindings API: WP 6.5+, editor UI and `block_bindings_supported_attributes_{$block_type}` filter improved in 6.9.
@@ -30,7 +30,7 @@
 ## Setup results (2026-11-27)
 - Installed (from lock files): PHP_CodeSniffer 3.13.6, WordPress Coding Standards 3.4.1, PHPCompatibilityWP 2.1.8, @playwright/test 1.65.1, @axe-core/playwright 4.14.1 (axe-core 4.14.1).
 - vendor\bin\phpcs.bat present.
-- First `npm test` failed: `browserType.launch: spawn EPERM` on Playwright's bundled chrome-headless-shell.exe in %LOCALAPPDATA%\ms-playwright. Windows refused to start the downloaded browser (likely antivirus or Smart App Control). Fix applied: playwright.config.js now uses the installed Microsoft Edge (channel "msedge"); set PW_CHANNEL= (empty) to go back to the bundled browser.
+- First `npm test` failed: `browserType.launch: spawn EPERM` on Playwright's bundled chrome-headless-shell.exe in %LOCALAPPDATA%\ms-playwright. Windows refused to start the downloaded browser (likely antivirus or Smart App Control). Fixed: playwright.config.js now uses the installed Microsoft Edge (channel "msedge"); set PW_CHANNEL= (empty) to go back to the bundled browser.
 
 ## Design findings
 - design/ holds 7 artboards + canvas.json (copied from design.zip unchanged).
@@ -41,8 +41,6 @@
   - Social: Outfit 500/600/700, DM Sans 400/500/600
 
 ## Open issues
-- User to re-run `npm test` (now using Edge) and confirm it passes.
-- WordPress version on the XAMPP site not yet confirmed as 7.1.x (output of the php version command not seen).
 - User to confirm the plugin name and slug.
 - Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ by hand before Phase 8.
-- Not verified yet: that `npm test` passes and `composer lint` runs.
+- `npm test` passes with Edge (2026-11-27). Not verified yet: `composer lint` (nothing to lint until Phase 1 adds PHP).
