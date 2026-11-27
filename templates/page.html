@@ -1,8 +1,13 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"appcave-header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"appcave-main appcave-main--padded","layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"main","className":"appcave-main appcave-main--padded","layout":{"type":"default"}} -->
 <main id="main" class="wp-block-group appcave-main appcave-main--padded">
-	<!-- wp:post-title {"level":1,"className":"appcave-page-title"} /-->
+	<!-- wp:group {"className":"appcave-page-head","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group appcave-page-head">
+		<!-- wp:post-title {"level":1,"className":"appcave-page-title"} /-->
+	</div>
+	<!-- /wp:group -->
+
 	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
 </main>
 <!-- /wp:group -->
