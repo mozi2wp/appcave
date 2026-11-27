@@ -10,6 +10,8 @@
  * patterns, carousel and copy scripts.
  * Phase 4 (extra sections): block styles for tabs, timeline, rating bars,
  * app icon and video poster; core Tabs server state and no-JavaScript fallback.
+ * Phase 5 (download page): block styles for panels, vertical steps, link
+ * lists, details tables and the full-width download button; breadcrumb styles.
  *
  * @package AppCave
  */
@@ -230,9 +232,12 @@ function appcave_register_block_styles() {
 			'large'       => __( 'Large', 'appcave' ),
 			'ghost-large' => __( 'Ghost large', 'appcave' ),
 			'chip'        => __( 'Chip', 'appcave' ),
+			'xl'          => __( 'Extra large (full width)', 'appcave' ),
 		),
 		'core/group'     => array(
 			'alt-section'   => __( 'Alt section', 'appcave' ),
+			'panel'         => __( 'Panel', 'appcave' ),
+			'step-list'     => __( 'Numbered steps (vertical)', 'appcave' ),
 			'timeline'      => __( 'Timeline', 'appcave' ),
 			'steps'         => __( 'Numbered steps', 'appcave' ),
 			'link-card'     => __( 'Link card', 'appcave' ),
@@ -255,6 +260,7 @@ function appcave_register_block_styles() {
 			'chips'       => __( 'Chips', 'appcave' ),
 			'changes'     => __( 'Changes (New, Improved, Fixed)', 'appcave' ),
 			'rating-bars' => __( 'Rating bars', 'appcave' ),
+			'links'       => __( 'Links with arrows', 'appcave' ),
 		),
 		'core/image'     => array(
 			'phone-frame'  => __( 'Phone frame', 'appcave' ),
@@ -271,6 +277,7 @@ function appcave_register_block_styles() {
 		),
 		'core/table'     => array(
 			'app-table' => __( 'App table', 'appcave' ),
+			'details'   => __( 'Details list', 'appcave' ),
 		),
 		'core/tabs'      => array(
 			'pills' => __( 'Pill tabs', 'appcave' ),
@@ -295,7 +302,7 @@ add_action( 'init', 'appcave_register_block_styles' );
  * Per-block styles, loaded only when the block is on the page (and in the editor).
  */
 function appcave_enqueue_block_styles() {
-	$blocks = array( 'button', 'columns', 'details', 'gallery', 'group', 'image', 'list', 'paragraph', 'quote', 'table', 'tabs' );
+	$blocks = array( 'breadcrumbs', 'button', 'columns', 'details', 'gallery', 'group', 'image', 'list', 'paragraph', 'quote', 'table', 'tabs' );
 	foreach ( $blocks as $block ) {
 		wp_enqueue_block_style(
 			'core/' . $block,

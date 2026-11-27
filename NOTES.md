@@ -1,8 +1,8 @@
 # Progress notes
 
 ## Current state
-- Phase: 4 (Extra sections) — built and checked in the browser 2026-11-27; waiting for the user's `composer lint`, `npm test` and git commit (this session had no shell on the PC).
-- Next task: if lint and tests pass, commit Phase 4, then Phase 5 (Download page, design/Download.dc.html).
+- Phase: 5 (Download page) — built and checked in the browser 2026-11-27; waiting for the user's `composer lint`, `npm test` and git commit (this session had no shell on the PC). Phase 4 was committed and its tests passed.
+- Next task: if lint and tests pass, commit Phase 5, then Phase 6 (Presets: styles/game.json, styles/social.json, colour and typography variations).
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -77,7 +77,7 @@
 - Breadcrumb and the download layout are left for Phase 5; page-download.html is only the simple frame around post content for now.
 - Not done: no screenshot comparison against the artboards yet, no manual keyboard pass, no editor check that every block in the patterns is valid (open each part in the Site Editor and look for "unexpected content" warnings).
 
-- Temporary: frame.spec.js skips axe "page-has-heading-one" on the empty download page, because its h1 comes from the Phase 5 download card. Phase 5 must remove skipHeadingOne from that call. (Front page: removed in Phase 3.)
+- (Done in Phase 5) frame.spec.js no longer skips axe "page-has-heading-one" on the download page.
 
 - Verification fixes (2026-11-27): menu button uses core's three-line "menu" icon as in the design; header buttons never wrap; below 480px "Back to overview" shows as a 44px arrow button (text kept as accessible name), which keeps the simple header from overflowing at 320px; the light/dark toggle is no longer hidden inside the editor; .distignore now excludes *.zip.
 - Theme Check (2026-11-27) REQUIRED items, all for Phase 8: readme.txt missing, screenshot.png missing, phpcs.xml.dist and design.zip present in the dev folder (both excluded by .distignore, so the release zip is clean). WP_DEBUG was off during the check.
@@ -159,6 +159,34 @@
 
 ### Notes for Phase 8
 - The Phase 1–3 icon and image SVGs each carry an embedded c2pa metadata block (about 8 KB per icon). Inline icons copy that into the page HTML. Strip the <metadata> element from those files before release. The Phase 4 icons are plain.
+
+## Phase 5 notes (2026-11-27)
+- Source: design/Download.dc.html, read in full. Theme version 0.5.0.
+- Template page-download.html: simple header, core Breadcrumbs block (WP 7.0+) in its own constrained group (.appcave-crumbs), then post content, simple footer. Core Breadcrumbs prints the design's markup (nav > ol > li, "Home" link, aria-current="page" on the current page); its aria-label is "Breadcrumbs".
+- Patterns (category "App Landing"): download-card (holds the page's h1), after-download, checksum, file-details, help-card. Full page: download-utility, "Download page: Utility (Kitebox)" (category "App Landing: full pages"), for use with the "Download page" template.
+- Local site: the page "download" (ID 308, template "Download page") now holds <!-- wp:pattern {"slug":"appcave/download-utility"} /--> as its content (set 2026-11-27), so it follows the pattern files. tests/download.spec.js uses it; override with set DOWNLOAD_PAGE=/my-page/.
+- Layout: Group grid .appcave-dl-layout, one column, then content + 360px sidebar from 1000px (gap 32px); the sidebar (Group tagName aside, aria-label "File details and help") is sticky at 92px below the admin bar. Each card is a <section> Group named by its heading through the existing aria-labelledby filter.
+- Block styles added: Group "Panel" (20px radius, 24/32px padding, no hover; modifiers appcave-panel--raised and appcave-panel--compact), Group "Numbered steps (vertical)" (step-list); Button "Extra large (full width)" (xl); List "Links with arrows" (links); Table "Details list" (details). New file assets/css/blocks/breadcrumbs.css (loaded only with the Breadcrumbs block).
+- Copy buttons reuse copy.js unchanged (scope = the .appcave-checksum group). Verified with a real click in the browser: label "Copied", live region announces "Checksum copied to clipboard", label returns after 2 s.
+- Checked in the built-in browser (2026-11-27): 1280 light, 1024, 768 and 320 dark: no horizontal scroll, one h1, five named sections, sidebar 360px and sticky at 1024+, stacked below 1000px, no link or button under 40px tall. All six new patterns parse as valid blocks in the editor.
+- frame.spec.js: the temporary skipHeadingOne on the download page is removed (the h1 now comes from the download card).
+
+### Deviations from the plan or design (and why)
+- No version picker and no simulated progress bar (PLAN: static download card; the plugin adds the picker in Phase 7). The card shows the latest version in a box drawn like the design's selected option, one full-width download link, and a link "See the version history" (home /#versions) for older versions.
+- The download button links to a placeholder file address (home_url('/kitebox-2.4.1.apk')), which 404s until the site owner sets the real APK link in the editor.
+- The checksum verifier form needs a script and is the plugin's job (PLAN). The static card explains how to compare with a hash-checker app and shows the official code with a copy button. The sidebar keeps its own SHA-256 and copy button, as in the design, so the code appears twice on the page.
+- File details are a Table block (th scope="row" + td) instead of a <dl>: no core block outputs a definition list, and a table with row headers reads correctly in screen readers.
+- Breadcrumb links are 44px tall (design 32px) to keep the touch-target bar; the top padding above and below was reduced by 6px so the spacing still matches.
+- The warning note is the "Alert: warning" Group style with the class appcave-note for the design's smaller padding and radius. It has no role="note" (the Group block cannot set a role).
+- The download button label is 17px with 20px side padding below 480px so it fits in two lines at 320px (design: 18px / 32px, which wraps to three).
+
+### How to run the Phase 5 checks
+1. The page "download" must use the "Download page" template and hold the download-utility pattern (already done on the local site).
+2. composer lint, then npm test (tests/download.spec.js is new; frame.spec.js now runs the full axe check on the download page).
+3. Compare tests/screenshots/download-*.png with design/Download.dc.html.
+
+### Size note for Phase 8
+- group.css is now about 35 KB unminified. It loads on every page with a Group block, so the download styles ride along on the landing page. Phase 8 should minify, and could split the download-only rules into their own file loaded with the Download page template.
 
 ## Open issues
 - User to confirm the plugin name and slug.

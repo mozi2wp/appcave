@@ -72,3 +72,33 @@ html:not(.appcave-js) body:not(.editor-styles-wrapper) .appcave-copy {
 .wp-block-buttons:has(> .appcave-copy) {
 	margin: 0;
 }
+
+/* Extra large, full width (design .btn-xl): the download card button. */
+.wp-block-buttons > .wp-block-button.is-style-xl {
+	width: 100%;
+}
+
+.wp-block-button.is-style-xl > .wp-block-button__link {
+	width: 100%;
+	min-height: 64px;
+	padding-inline: 32px;
+	font-size: 18px;
+}
+
+.wp-block-button.is-style-xl.appcave-icon-download > .wp-block-button__link::before {
+	width: 22px;
+	height: 22px;
+}
+
+.wp-block-button.is-style-xl > .wp-block-button__link {
+	line-height: 1.25;
+	text-wrap: balance;
+}
+
+/* Small phones: less side padding, so the label fits in two lines. */
+@media (width < 480px) {
+	.wp-block-button.is-style-xl > .wp-block-button__link {
+		padding-inline: 20px;
+		font-size: 17px;
+	}
+}

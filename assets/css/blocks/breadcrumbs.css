@@ -1,0 +1,43 @@
+/**
+ * AppCave Breadcrumbs block (core, WordPress 7.0+), as design/Download.dc.html .crumbs.
+ * Core prints the "/" separator after each item; it takes the border colour here.
+ */
+
+.appcave-crumbs {
+	padding-top: 18px; /* design 24px, less the 6px a 44px row adds above the text */
+}
+
+.wp-block-breadcrumbs {
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+}
+
+.wp-block-breadcrumbs ol {
+	gap: 4px;
+}
+
+.wp-block-breadcrumbs li {
+	gap: 4px;
+}
+
+.wp-block-breadcrumbs li:not(:last-child)::after {
+	margin: 0;
+	color: var(--wp--preset--color--border);
+	opacity: 1;
+}
+
+.wp-block-breadcrumbs a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px; /* design 32px; 44px keeps the theme's touch-target bar */
+	color: var(--wp--preset--color--muted);
+}
+
+.wp-block-breadcrumbs a:hover {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* The content follows straight on (the layout below has its own top padding). */
+.appcave-main > .appcave-crumbs + .wp-block-post-content {
+	margin-block-start: 0;
+}

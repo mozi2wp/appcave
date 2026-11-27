@@ -77,3 +77,42 @@
 .wp-block-table.is-style-app-table tbody td a {
 	color: var(--wp--preset--color--accent);
 }
+
+/* ── "Details" style (design .dl): label left, value right, hairline rows ── */
+.wp-block-table.is-style-details {
+	margin: 8px 0 0;
+	overflow: visible;
+}
+
+.wp-block-table.is-style-details table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 15px;
+}
+
+.wp-block-table.is-style-details th,
+.wp-block-table.is-style-details td {
+	padding: 12px 0;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--hairline);
+	vertical-align: top;
+}
+
+.wp-block-table.is-style-details tr:last-child th,
+.wp-block-table.is-style-details tr:last-child td {
+	border-bottom: 0;
+}
+
+.wp-block-table.is-style-details th {
+	padding-inline-end: 16px;
+	color: var(--wp--preset--color--muted);
+	font-weight: 400;
+	text-align: start;
+	white-space: nowrap;
+}
+
+.wp-block-table.is-style-details td {
+	font-weight: 600;
+	text-align: end;
+	overflow-wrap: anywhere;
+}

@@ -25,9 +25,9 @@ async function open( page, url, mode, width ) {
 	return res;
 }
 
-// Pass skipHeadingOne for pages whose h1 lives in content that a later phase adds
-// (empty download page: Phase 5 download card). The front page gets its h1 from
-// the Phase 3 hero, so it is checked in full.
+// skipHeadingOne is kept for pages whose h1 lives in content a later phase adds.
+// No page needs it now: the front page gets its h1 from the Phase 3 hero and
+// the download page from the Phase 5 download card.
 async function expectNoAxeViolations( page, { skipHeadingOne = false } = {} ) {
 	let builder = new AxeBuilder( { page } );
 	if ( skipHeadingOne ) {
@@ -162,7 +162,7 @@ test.describe( 'download page frame', () => {
 				expect( overflow, `no horizontal scroll at ${ width }px` ).toBeLessThanOrEqual( 0 );
 				await page.screenshot( { path: path.join( SHOTS, `frame-download-${ mode }-${ width }.png` ), fullPage: true } );
 			}
-			await expectNoAxeViolations( page, { skipHeadingOne: true } );
+			await expectNoAxeViolations( page );
 		} );
 	}
 } );
