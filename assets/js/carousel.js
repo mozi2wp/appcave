@@ -73,15 +73,15 @@
 		var dotCount = -1;
 		var scrollTimer = 0;
 
-		// Slides: grouped and labelled "1 of 7: caption".
+		// Slides: labelled "1 of 7: caption".
 		slides.forEach( function ( slide, i ) {
 			var caption = slide.querySelector( 'figcaption' );
 			var label = fmt( text( 'slide', '%1$s of %2$s' ), i + 1, total );
 			if ( caption && caption.textContent.trim() ) {
 				label += ': ' + caption.textContent.trim();
 			}
-			slide.setAttribute( 'role', 'group' );
-			slide.setAttribute( 'aria-roledescription', text( 'slideRole', 'slide' ) );
+			// Each slide is a <figure>; axe does not allow role="group" on it, so it
+			// keeps its figure role and gets the position in its accessible name.
 			slide.setAttribute( 'aria-label', label );
 		} );
 
@@ -304,7 +304,12 @@
 			reduceMotion.addListener( stopForReducedMotion );
 		}
 
-		window.addEventListener( 'resize', onResize );
+		// Follow the track's own width (window resize, zoom, sidebar, emulation).
+		if ( window.ResizeObserver ) {
+			new window.ResizeObserver( onResize ).observe( track );
+		} else {
+			window.addEventListener( 'resize', onResize );
+		}
 
 		window.setInterval( function () {
 			if ( state.playing && ! state.hover && ! state.focus && ! document.hidden ) {

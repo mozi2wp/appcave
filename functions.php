@@ -134,7 +134,6 @@ function appcave_enqueue_assets() {
 				'showingOne'  => __( 'Showing screenshot %1$s of %2$s', 'appcave' ),
 				/* translators: 1: slide number, 2: total slides. */
 				'slide'       => __( '%1$s of %2$s', 'appcave' ),
-				'slideRole'   => _x( 'slide', 'carousel item, read by screen readers', 'appcave' ),
 			)
 		) . ';',
 		'before'

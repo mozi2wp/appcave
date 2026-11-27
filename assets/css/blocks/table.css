@@ -4,6 +4,8 @@
  */
 
 .wp-block-table.is-style-app-table {
+	/* Positioned, so hidden link text (absolute) stays inside the scroll box. */
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	margin: 0;

@@ -7,6 +7,7 @@
  */
 
 .appcave-carousel {
+	position: relative;
 	--appcave-car-gap: 24px;
 	--appcave-car-n: 1;
 }
@@ -34,6 +35,7 @@
 
 .wp-block-gallery.has-nested-images.is-style-carousel {
 	--appcave-car-gap: 24px;
+	position: relative;
 	display: flex;
 	flex-wrap: nowrap;
 	gap: var(--appcave-car-gap);

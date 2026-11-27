@@ -2,7 +2,8 @@
 
 ## Current state
 - Phase: 3 (Core sections) — code written 2026-11-27, waiting for the user's checks and commit. Static checks done in the session: php -l on every file, block comments and HTML balanced in the rendered landing pattern, a rough static preview (theme CSS, no WordPress) at 390/1280px in light and dark. Not yet run: composer lint, npm test, Theme Check, block validation in the editor, comparison against the artboard on the real site.
-- Next task: user runs the Phase 3 checks (see "Phase 3 notes"); then Phase 4 (Extra sections).
+- First npm test run (2026-11-27): 16/21 passed, block validation clean for all 14 section patterns (checked in the editor). Fixed: page scrolled sideways at 320px (hidden "version x" link text escaped the table's scroll box), alt-section backgrounds did not reach the screen edges (templates), axe aria-allowed-role on carousel slides. Waiting for the re-run.
+- Next task: user re-runs npm test and composer lint; then Phase 4 (Extra sections).
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -106,6 +107,13 @@
 - Hero file facts are four small Groups, not a <dl> (no core block outputs a definition list).
 - Paragraph "Chip" from the plan became List "Chips", because the design's chips are list items.
 - Placeholder screenshots are greyscale wireframes, not the design's accent-coloured drawn screens (an <img> cannot take the theme's colours). The accent glow behind the hero phone is kept.
+
+### Fixes after the first test run
+- Templates front-page, page, page-no-title and page-download: <main> now uses the default layout and post-content is the constrained, padded container. Before, post-content sat inside a padded constrained <main>, and WordPress turns off the full-width breakout for blocks nested two padded levels deep, so "Align: full" sections stopped 16/32px short of the edges. page.html wraps the title in its own constrained group. single.html is unchanged (posts do not use full-width sections).
+- Table "App table" and the carousel track are position: relative, so absolutely positioned screen-reader text inside them is clipped by their scroll box.
+- Hero text column: 24px gap set in columns.css; theme.json's zero paragraph margin removed the gap under the h1.
+- carousel.js uses a ResizeObserver on the track to recount slides per view and dots.
+- Carousel slides keep their <figure> role (axe rejects role="group" on figure) and are labelled "1 of 7: caption". The unused "slide" string was removed.
 
 ### How to run the Phase 3 checks
 1. Settings > Reading: front page = a static page. Open that page in the editor, remove its content, open the inserter > Patterns > "App Landing: full pages" > "Landing page: Utility (Kitebox)", save.

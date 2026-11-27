@@ -19,6 +19,12 @@
 	}
 }
 
+/* Hero text column: 24px between items (design .hero gap). Set here because
+   theme.json's zero paragraph margin would otherwise remove it under the h1. */
+.wp-block-columns.appcave-hero > .wp-block-column > * + * {
+	margin-block-start: 24px;
+}
+
 /* Split (design .split): text always first in the HTML. */
 .wp-block-columns.appcave-split.appcave-split {
 	display: grid;
