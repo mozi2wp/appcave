@@ -1,0 +1,74 @@
+/**
+ * AppCave Button block styles: large, ghost large, chip (copy button).
+ * Base, ghost and small styles live in base.css (Phase 1/2).
+ * Source: design/Main.dc.html (.btn, .chip-btn).
+ */
+
+/* Large primary: hero and final call to action. */
+.wp-block-button.is-style-large > .wp-block-button__link {
+	min-height: 56px;
+	padding-inline: 28px;
+	font-size: 17px;
+}
+
+.wp-block-button.is-style-large.appcave-icon-download > .wp-block-button__link::before {
+	width: 20px;
+	height: 20px;
+}
+
+/* Ghost large: transparent with a border, 56px tall. */
+.wp-block-button.is-style-ghost-large > .wp-block-button__link {
+	min-height: 56px;
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	border-color: var(--wp--preset--color--border);
+	box-shadow: none;
+}
+
+.wp-block-button.is-style-ghost-large > .wp-block-button__link:hover {
+	background: var(--wp--preset--color--surface-2);
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Chip: small outlined button (design .chip-btn), used for "Copy". */
+.wp-block-button.is-style-chip > .wp-block-button__link {
+	gap: 6px;
+	min-height: 40px;
+	padding: 0 14px;
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	border-color: var(--wp--preset--color--border);
+	box-shadow: none;
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+.wp-block-button.is-style-chip > .wp-block-button__link:hover {
+	background: var(--wp--preset--color--surface-2);
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Copy button: copy icon, check icon once copied. Needs JavaScript. */
+.appcave-copy > .wp-block-button__link::before {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h10'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.appcave-copy.is-copied > .wp-block-button__link::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+html:not(.appcave-js) body:not(.editor-styles-wrapper) .appcave-copy {
+	display: none;
+}
+
+/* The Buttons wrapper of a copy button in a flex row adds no space of its own. */
+.wp-block-buttons:has(> .appcave-copy) {
+	margin: 0;
+}

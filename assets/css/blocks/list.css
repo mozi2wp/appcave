@@ -1,0 +1,55 @@
+/**
+ * AppCave List block styles: check marks and chips.
+ * Source: design/Main.dc.html (.checks, .never).
+ */
+
+ul.wp-block-list.is-style-checks,
+ul.wp-block-list.is-style-chips {
+	list-style: none;
+	padding: 0;
+}
+
+/* Check marks */
+ul.wp-block-list.is-style-checks {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+ul.wp-block-list.is-style-checks > li {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	margin: 0;
+}
+
+ul.wp-block-list.is-style-checks > li::before {
+	content: "";
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-top: 3px;
+	background-color: var(--wp--preset--color--success);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Chips */
+ul.wp-block-list.is-style-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+ul.wp-block-list.is-style-chips > li {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: 999px;
+	background: var(--wp--preset--color--surface-2);
+	font-size: 15px;
+	font-weight: 500;
+}

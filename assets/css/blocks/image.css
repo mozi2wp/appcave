@@ -1,0 +1,110 @@
+/**
+ * AppCave Image block styles: phone frame, rounded media, feature icon.
+ * Source: design/Main.dc.html (.phone, .media-ph, .feat-ic).
+ */
+
+/* ── Phone frame ────────────────────────────────────────────────
+   The frame is a border on the image, so any screenshot fits. */
+.wp-block-image.is-style-phone-frame {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	margin: 0;
+}
+
+/* Soft accent glow behind the phone (design hero). */
+.wp-block-image.is-style-phone-frame::before {
+	content: "";
+	position: absolute;
+	inset: 8% 4% 4% 4%;
+	border-radius: 48px;
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 12%, transparent);
+}
+
+.wp-block-image.is-style-phone-frame img {
+	position: relative;
+	width: 280px;
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 280 / 576;
+	object-fit: cover;
+	border: 10px solid var(--wp--custom--phone);
+	border-radius: 44px;
+	background: var(--wp--preset--color--surface);
+	box-shadow: var(--wp--preset--shadow--raised);
+}
+
+/* ── Rounded media (design .media-ph) ─────────────────────────── */
+.wp-block-image.is-style-media {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--media);
+	background:
+		linear-gradient(var(--wp--preset--color--hairline) 1px, transparent 1px) 0 0 / 32px 32px,
+		linear-gradient(90deg, var(--wp--preset--color--hairline) 1px, transparent 1px) 0 0 / 32px 32px,
+		color-mix(in srgb, var(--wp--preset--color--accent) 10%, var(--wp--preset--color--surface));
+}
+
+.wp-block-image.is-style-media img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.wp-block-image.is-style-media figcaption {
+	position: absolute;
+	inset-inline-start: 16px;
+	bottom: 16px;
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: 999px;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--muted);
+	font: 500 13px/1 var(--wp--preset--font-family--body);
+}
+
+/* ── Feature icon tile (design .feat-ic) ──────────────────────────
+   Theme icons are inlined as SVG (functions.php) and take the accent colour. */
+.wp-block-image.is-style-feature-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 13%, transparent);
+	color: var(--wp--preset--color--accent);
+}
+
+.wp-block-image.is-style-feature-icon svg,
+.wp-block-image.is-style-feature-icon img {
+	display: block;
+	width: 24px;
+	height: 24px;
+}
+
+/* Smaller tile in icon lists and link cards (design 44px / 22px icon). */
+.appcave-icon-item .wp-block-image.is-style-feature-icon,
+.is-style-link-card .wp-block-image.is-style-feature-icon {
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+}
+
+.appcave-icon-item .wp-block-image.is-style-feature-icon svg,
+.appcave-icon-item .wp-block-image.is-style-feature-icon img,
+.is-style-link-card .wp-block-image.is-style-feature-icon svg,
+.is-style-link-card .wp-block-image.is-style-feature-icon img {
+	width: 22px;
+	height: 22px;
+}

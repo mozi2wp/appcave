@@ -1,0 +1,77 @@
+/**
+ * AppCave Table block, "App table" style (design .tbl-box / .tbl).
+ * Wide tables scroll inside their own box.
+ */
+
+.wp-block-table.is-style-app-table {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	overflow-x: auto;
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--card);
+	background: var(--wp--preset--color--surface);
+}
+
+.wp-block-table.is-style-app-table table {
+	width: 100%;
+	min-width: 680px;
+	border-collapse: collapse;
+}
+
+/* Caption above the table, as the design's <caption>. */
+.wp-block-table.is-style-app-table figcaption {
+	order: -1;
+	margin: 0;
+	padding: 16px 20px 0;
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+	text-align: start;
+}
+
+.wp-block-table.is-style-app-table th,
+.wp-block-table.is-style-app-table td {
+	padding: 16px 20px;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--hairline);
+	text-align: start;
+	vertical-align: middle;
+}
+
+.wp-block-table.is-style-app-table thead {
+	border-bottom: 0;
+}
+
+.wp-block-table.is-style-app-table thead th {
+	color: var(--wp--preset--color--muted);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.wp-block-table.is-style-app-table tbody tr:last-child th,
+.wp-block-table.is-style-app-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.wp-block-table.is-style-app-table tbody tr {
+	transition: background-color 0.15s;
+}
+
+.wp-block-table.is-style-app-table tbody tr:hover {
+	background: var(--wp--preset--color--surface-2);
+}
+
+.wp-block-table.is-style-app-table tbody th {
+	font: 600 16px/1.3 var(--wp--preset--font-family--display);
+	white-space: nowrap;
+}
+
+.wp-block-table.is-style-app-table tbody td {
+	color: var(--wp--preset--color--muted);
+}
+
+.wp-block-table.is-style-app-table tbody td a {
+	color: var(--wp--preset--color--accent);
+}

@@ -1,0 +1,124 @@
+/**
+ * AppCave Paragraph block styles: eyebrow, lede, badges, inline code.
+ * Source: design/Main.dc.html (.eyebrow, .lede, .badge, .path).
+ */
+
+/* Eyebrow: "01 Features". The number is the bold part of the text. */
+p.is-style-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: fit-content;
+	color: var(--wp--preset--color--muted);
+	font: 600 13px/1 var(--wp--preset--font-family--body);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+p.is-style-eyebrow strong,
+p.is-style-eyebrow b {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 30px;
+	height: 24px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 14%, transparent);
+	color: var(--wp--preset--color--accent);
+	font-weight: 700;
+	letter-spacing: 0;
+}
+
+/* Lede */
+p.is-style-lede {
+	max-width: 62ch;
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--large);
+}
+
+p.is-style-lede.appcave-hero__lede {
+	max-width: 54ch;
+	font-size: 19px;
+}
+
+/* Badges: icon plus text for status, never colour alone. */
+p[class*="is-style-badge"],
+.appcave-badge {
+	--appcave-badge-bg: color-mix(in srgb, var(--wp--preset--color--accent) 14%, transparent);
+	--appcave-badge-text: var(--wp--preset--color--accent);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 28px;
+	padding: 0 10px;
+	border-radius: 999px;
+	background: var(--appcave-badge-bg);
+	color: var(--appcave-badge-text);
+	font: 600 13px/1 var(--wp--preset--font-family--body);
+	letter-spacing: 0;
+	white-space: nowrap;
+}
+
+p[class*="is-style-badge"] {
+	display: flex;
+	width: fit-content;
+}
+
+.appcave-badge {
+	margin-inline-start: 8px;
+	vertical-align: middle;
+}
+
+p.is-style-badge-neutral {
+	--appcave-badge-bg: var(--wp--preset--color--surface-2);
+	--appcave-badge-text: var(--wp--preset--color--muted);
+}
+
+p.is-style-badge-success {
+	--appcave-badge-bg: var(--wp--preset--color--success-bg);
+	--appcave-badge-text: var(--wp--preset--color--success);
+	--appcave-badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+p.is-style-badge-warning {
+	--appcave-badge-bg: var(--wp--preset--color--warning-bg);
+	--appcave-badge-text: var(--wp--preset--color--warning);
+	--appcave-badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8v5M12 16h.01'/%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E");
+}
+
+p.is-style-badge-error {
+	--appcave-badge-bg: var(--wp--preset--color--error-bg);
+	--appcave-badge-text: var(--wp--preset--color--error);
+	--appcave-badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+}
+
+/* Accent badge with a check mark: add the class appcave-badge-check. */
+p.is-style-badge.appcave-badge-check {
+	--appcave-badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+p.is-style-badge-success::before,
+p.is-style-badge-warning::before,
+p.is-style-badge-error::before,
+p.is-style-badge.appcave-badge-check::before {
+	content: "";
+	flex: none;
+	width: 14px;
+	height: 14px;
+	background-color: currentColor;
+	-webkit-mask: var(--appcave-badge-icon) center / contain no-repeat;
+	mask: var(--appcave-badge-icon) center / contain no-repeat;
+}
+
+/* Inline code in text, e.g. a settings path (design .path). */
+p code,
+li code,
+summary code {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: var(--wp--preset--color--surface-2);
+	color: var(--wp--preset--color--contrast);
+	font: 500 14px/1.5 var(--wp--preset--font-family--mono);
+}

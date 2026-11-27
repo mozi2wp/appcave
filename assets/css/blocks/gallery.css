@@ -1,0 +1,165 @@
+/**
+ * AppCave Gallery block, "Carousel" style (design .car).
+ *
+ * Without JavaScript: a horizontally scrolling row that snaps to each
+ * screenshot. carousel.js adds play/pause, previous/next, dots and a live
+ * status line. Slides visible: 1, 2 from 560px, 3 from 900px, 4 from 1100px.
+ */
+
+.appcave-carousel {
+	--appcave-car-gap: 24px;
+	--appcave-car-n: 1;
+}
+
+@media (min-width: 560px) {
+	.appcave-carousel,
+	.wp-block-gallery.is-style-carousel {
+		--appcave-car-n: 2;
+	}
+}
+
+@media (min-width: 900px) {
+	.appcave-carousel,
+	.wp-block-gallery.is-style-carousel {
+		--appcave-car-n: 3;
+	}
+}
+
+@media (min-width: 1100px) {
+	.appcave-carousel,
+	.wp-block-gallery.is-style-carousel {
+		--appcave-car-n: 4;
+	}
+}
+
+.wp-block-gallery.has-nested-images.is-style-carousel {
+	--appcave-car-gap: 24px;
+	display: flex;
+	flex-wrap: nowrap;
+	gap: var(--appcave-car-gap);
+	margin: 0 -4px;
+	padding: 8px 4px 16px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 4px;
+}
+
+/* Hide the scrollbar once the script adds its own controls. */
+.appcave-js .wp-block-gallery.is-style-carousel.is-enhanced {
+	scrollbar-width: none;
+}
+
+.appcave-js .wp-block-gallery.is-style-carousel.is-enhanced::-webkit-scrollbar {
+	display: none;
+}
+
+.wp-block-gallery.has-nested-images.is-style-carousel figure.wp-block-image {
+	display: flex;
+	flex: 0 0 calc((100% - (var(--appcave-car-n, 1) - 1) * var(--appcave-car-gap)) / var(--appcave-car-n, 1)) !important;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	width: auto !important;
+	min-width: 0;
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+.wp-block-gallery.has-nested-images.is-style-carousel figure.wp-block-image::before {
+	content: none !important;
+}
+
+/* Each screenshot sits in a small phone frame (design .phone-sm). */
+.wp-block-gallery.has-nested-images.is-style-carousel figure.wp-block-image img {
+	width: 220px !important;
+	max-width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 220 / 452;
+	object-fit: cover;
+	border: 8px solid var(--wp--custom--phone);
+	border-radius: 36px;
+	background: var(--wp--preset--color--surface);
+	box-shadow: var(--wp--preset--shadow--raised);
+}
+
+.wp-block-gallery.has-nested-images.is-style-carousel figure.wp-block-image figcaption {
+	position: static !important;
+	max-height: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: visible !important;
+	background: none !important;
+	color: var(--wp--preset--color--contrast) !important;
+	font-size: 15px !important;
+	font-weight: 600;
+	text-align: center;
+	text-shadow: none !important;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+/* Controls (added by carousel.js) */
+.appcave-carousel__ctrls {
+	display: flex;
+	gap: 8px;
+}
+
+.appcave-carousel__ctrls .appcave-icon-btn svg {
+	width: 20px;
+	height: 20px;
+}
+
+.appcave-carousel__ctrls .appcave-carousel__play svg {
+	width: 18px;
+	height: 18px;
+}
+
+[dir="rtl"] .appcave-carousel__prev svg,
+[dir="rtl"] .appcave-carousel__next svg {
+	transform: scaleX(-1);
+}
+
+.appcave-carousel__dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px;
+	margin-top: 8px;
+}
+
+.appcave-carousel__dot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	cursor: pointer;
+}
+
+.appcave-carousel__dot span {
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--border);
+	transition: width 0.25s, background-color 0.25s;
+}
+
+.appcave-carousel__dot:hover span {
+	background: var(--wp--preset--color--muted);
+}
+
+.appcave-carousel__dot[aria-current="true"] span {
+	width: 28px;
+	background: var(--wp--preset--color--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-gallery.is-style-carousel {
+		scroll-behavior: auto;
+	}
+}

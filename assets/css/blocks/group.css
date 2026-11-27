@@ -1,0 +1,460 @@
+/**
+ * AppCave Group block: section shell, alt sections, grids, cards and the
+ * small components built from Groups. Source: design/Main.dc.html.
+ */
+
+/* ── Section shell (design .sec) ────────────────────────────── */
+.wp-block-group.appcave-section {
+	padding-block: var(--wp--preset--spacing--70);
+}
+
+/* Sections sit edge to edge; no block gap between them. */
+.appcave-main .wp-block-post-content > .appcave-section,
+.appcave-main .appcave-section + .appcave-section,
+.editor-styles-wrapper .appcave-section {
+	margin-block: 0;
+}
+
+.wp-block-group.is-style-alt-section {
+	background: var(--wp--preset--color--surface);
+	border-block: 1px solid var(--wp--preset--color--hairline);
+}
+
+/* Hero (design .hero): 48/64px, 72/88px from 960px. */
+.wp-block-group.appcave-section.appcave-section--hero {
+	padding-block: var(--wp--preset--spacing--60) 64px;
+}
+
+@media (min-width: 960px) {
+	.wp-block-group.appcave-section.appcave-section--hero {
+		padding-block: 72px 88px;
+	}
+}
+
+/* Final call to action: no top padding, 96px below (design). */
+.wp-block-group.appcave-section.appcave-section--cta {
+	padding-block: 0 96px;
+}
+
+/* Wide lists inside a section keep to the left edge of the content, as in the design. */
+.appcave-section .wp-block-group.appcave-acc-list {
+	max-width: 860px;
+	margin-inline-start: 0 !important;
+	margin-inline-end: auto !important;
+}
+
+/* ── Grids (design .grid-2, .grid-3, .ilist, .social) ───────── */
+.wp-block-group.appcave-grid.appcave-grid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+	.wp-block-group.appcave-grid.appcave-grid--2,
+	.wp-block-group.appcave-grid.appcave-grid--3 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.wp-block-group.appcave-grid.appcave-grid--3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.wp-block-group.appcave-grid--top {
+	align-items: start;
+}
+
+/* Cards on an alt section use the page background (design .sec-alt .card). */
+.is-style-alt-section .wp-block-group.is-style-card {
+	background: var(--wp--preset--color--base);
+}
+
+.wp-block-group.is-style-card p strong {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Flex-row cards: children sit on one line, no stacked spacing. */
+.wp-block-group.is-style-card.is-layout-flex > * {
+	margin-block: 0;
+}
+
+/* ── Icon + text items (design .ilist li) ───────────────────── */
+.wp-block-group.appcave-icon-item > .wp-block-group > * {
+	margin-block: 0;
+}
+
+.wp-block-group.appcave-icon-item > .wp-block-group > * + * {
+	margin-block-start: 4px;
+}
+
+.wp-block-group.appcave-icon-item p {
+	color: var(--wp--preset--color--muted);
+}
+
+/* ── Numbered steps (design .steps / .step) ─────────────────── */
+.wp-block-group.is-style-steps {
+	counter-reset: appcave-step;
+}
+
+.wp-block-group.is-style-steps.is-style-steps {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+	.wp-block-group.is-style-steps.is-style-steps {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.wp-block-group.is-style-steps > .wp-block-group {
+	position: relative;
+	padding-top: 72px;
+	counter-increment: appcave-step;
+}
+
+.wp-block-group.is-style-steps > .wp-block-group::before {
+	content: counter(appcave-step);
+	position: absolute;
+	top: 24px;
+	inset-inline-start: 24px;
+	width: 36px;
+	height: 36px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+	font: 700 16px/36px var(--wp--preset--font-family--display);
+	text-align: center;
+}
+
+.wp-block-group.is-style-steps > .wp-block-group > .wp-block-heading:first-child {
+	margin-block-start: 0;
+}
+
+/* ── Alerts (design .note): icon plus text, never colour alone ─ */
+.wp-block-group[class*="is-style-alert-"] {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	padding: 18px 20px;
+	border: 1px solid;
+	border-radius: var(--wp--custom--radius--card);
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-group[class*="is-style-alert-"]::before {
+	content: "";
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-top: 2px;
+	background-color: var(--appcave-alert);
+	-webkit-mask: var(--appcave-alert-icon) center / contain no-repeat;
+	mask: var(--appcave-alert-icon) center / contain no-repeat;
+}
+
+.wp-block-group[class*="is-style-alert-"] > * {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-block: 0;
+}
+
+.wp-block-group.is-style-alert-info {
+	--appcave-alert: var(--wp--preset--color--accent);
+	--appcave-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E");
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 8%, var(--wp--preset--color--surface));
+	border-color: color-mix(in srgb, var(--wp--preset--color--accent) 40%, transparent);
+}
+
+.wp-block-group.is-style-alert-success {
+	--appcave-alert: var(--wp--preset--color--success);
+	--appcave-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E");
+	background: var(--wp--preset--color--success-bg);
+	border-color: color-mix(in srgb, var(--wp--preset--color--success) 40%, transparent);
+}
+
+.wp-block-group.is-style-alert-warning {
+	--appcave-alert: var(--wp--preset--color--warning);
+	--appcave-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E");
+	background: var(--wp--preset--color--warning-bg);
+	border-color: color-mix(in srgb, var(--wp--preset--color--warning) 40%, transparent);
+}
+
+.wp-block-group.is-style-alert-error {
+	--appcave-alert: var(--wp--preset--color--error);
+	--appcave-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8v5M12 16h.01'/%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E");
+	background: var(--wp--preset--color--error-bg);
+	border-color: color-mix(in srgb, var(--wp--preset--color--error) 40%, transparent);
+}
+
+/* ── Hero file facts (design .facts) ────────────────────────── */
+.wp-block-group.appcave-facts.appcave-facts {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1px;
+	overflow: hidden;
+	background: var(--wp--preset--color--hairline);
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--card);
+}
+
+@media (min-width: 640px) {
+	.wp-block-group.appcave-facts.appcave-facts {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.wp-block-group.appcave-fact {
+	padding: 14px 16px;
+	background: var(--wp--preset--color--surface);
+}
+
+.wp-block-group.appcave-fact > * {
+	margin-block: 0;
+}
+
+.appcave-fact__label {
+	color: var(--wp--preset--color--muted);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.wp-block-group.appcave-fact > .appcave-fact__value {
+	margin-block-start: 2px;
+	font: 600 17px/1.3 var(--wp--preset--font-family--display);
+}
+
+/* ── Checksum row (design .sha) ─────────────────────────────── */
+.wp-block-group.appcave-sha {
+	gap: 8px 12px;
+	padding: 10px 10px 10px 16px;
+	padding-inline: 16px 10px;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--card);
+}
+
+.wp-block-group.appcave-sha > * {
+	margin-block: 0;
+}
+
+.appcave-sha__label {
+	color: var(--wp--preset--color--contrast);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.wp-block-group.appcave-sha > .appcave-sha__code {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+
+.appcave-sha__code code {
+	padding: 0;
+	background: none;
+	color: var(--wp--preset--color--muted);
+	font: 500 13px/1.4 var(--wp--preset--font-family--mono);
+	overflow-wrap: anywhere;
+}
+
+/* ── Compatibility cards (design .compat) ───────────────────── */
+.wp-block-group.appcave-compat > .wp-block-group > * {
+	margin-block: 0;
+}
+
+.wp-block-group.appcave-compat > .wp-block-group > * + * {
+	margin-block-start: 2px;
+}
+
+.wp-block-group.appcave-compat p {
+	color: var(--wp--preset--color--muted);
+}
+
+.wp-block-group.appcave-compat p[class*="is-style-badge"] {
+	color: var(--appcave-badge-text);
+}
+
+/* ── Permissions (design .perm, .never) ─────────────────────── */
+.wp-block-group.appcave-perms > * + * {
+	margin-block-start: 0;
+}
+
+.wp-block-group.appcave-perm {
+	padding-block: 18px;
+	border-bottom: 1px solid var(--wp--preset--color--hairline);
+}
+
+.wp-block-group.appcave-perm:first-child {
+	padding-top: 0;
+}
+
+.wp-block-group.appcave-perm > .wp-block-group > * {
+	margin-block: 0;
+}
+
+.wp-block-group.appcave-perm > .wp-block-group > * + * {
+	margin-block-start: 4px;
+}
+
+.wp-block-group.appcave-perm p:not([class*="is-style-badge"]) {
+	color: var(--wp--preset--color--muted);
+}
+
+.wp-block-group.appcave-perm .wp-block-heading,
+.wp-block-group.appcave-never .wp-block-heading {
+	margin: 0;
+	font-size: 17px;
+}
+
+.wp-block-group.appcave-heading-row > * {
+	margin-block: 0;
+}
+
+.wp-block-group.appcave-never {
+	padding-top: 18px;
+}
+
+.wp-block-group.appcave-never > * + * {
+	margin-block-start: 14px;
+}
+
+/* Verify card: 14px between its text blocks (design). */
+.wp-block-group.appcave-verify > p + p,
+.wp-block-group.appcave-verify > p + .wp-block-code,
+.wp-block-group.appcave-verify > .wp-block-code + p {
+	margin-block-start: 14px;
+}
+
+.wp-block-group.appcave-verify .wp-block-code {
+	margin-block-end: 0;
+	overflow-x: auto;
+}
+
+/* ── Link cards (design .soc) ───────────────────────────────── */
+.wp-block-group.is-style-link-card {
+	position: relative;
+	min-height: 76px;
+	padding: 14px 18px;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--card);
+	color: var(--wp--preset--color--contrast);
+	transition: border-color 0.18s, box-shadow 0.18s, background-color 0.18s;
+}
+
+.wp-block-group.is-style-link-card:hover {
+	border-color: var(--wp--preset--color--border);
+	box-shadow: var(--wp--preset--shadow--card);
+}
+
+.is-style-alt-section .wp-block-group.is-style-link-card {
+	background: var(--wp--preset--color--base);
+}
+
+.wp-block-group.is-style-link-card > * {
+	margin-block: 0;
+}
+
+.wp-block-group.is-style-link-card > .wp-block-group {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wp-block-group.is-style-link-card > .wp-block-group > * {
+	margin-block: 0;
+}
+
+.wp-block-group.is-style-link-card strong {
+	display: block;
+	font: 600 16px/1.3 var(--wp--preset--font-family--display);
+}
+
+.wp-block-group.is-style-link-card a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card is the link's click area. */
+.wp-block-group.is-style-link-card a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.wp-block-group.is-style-link-card a:focus-visible {
+	outline: none;
+}
+
+.wp-block-group.is-style-link-card:has(a:focus-visible) {
+	outline: 3px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+}
+
+.wp-block-group.is-style-link-card .appcave-link-card__hint {
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+}
+
+/* Arrow (design .go) */
+.wp-block-group.is-style-link-card::after {
+	content: "";
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin-inline-start: auto;
+	background-color: var(--wp--preset--color--muted);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform 0.18s;
+}
+
+.wp-block-group.is-style-link-card:hover::after {
+	transform: translateX(3px);
+}
+
+[dir="rtl"] .wp-block-group.is-style-link-card::after {
+	transform: scaleX(-1);
+}
+
+[dir="rtl"] .wp-block-group.is-style-link-card:hover::after {
+	transform: scaleX(-1) translateX(3px);
+}
+
+/* ── Final call to action (design .cta) ─────────────────────── */
+.wp-block-group.appcave-cta {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 18px;
+	padding: 48px 24px;
+	text-align: center;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--cta);
+	box-shadow: var(--wp--preset--shadow--card);
+}
+
+.wp-block-group.appcave-cta > * {
+	margin-block: 0;
+}
+
+@media (min-width: 768px) {
+	.wp-block-group.appcave-cta {
+		padding: 72px 48px;
+	}
+}
+
+/* ── Carousel section header row ────────────────────────────── */
+.wp-block-group.appcave-carousel-head {
+	gap: 16px 24px;
+}
+
+.wp-block-group.appcave-carousel-head > * {
+	margin-block: 0;
+}
+
+/* The note under the install steps sits closer (design .note margin-top 24px). */
+.wp-block-group.is-style-steps + .wp-block-group[class*="is-style-alert-"] {
+	margin-block-start: 24px;
+}

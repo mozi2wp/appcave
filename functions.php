@@ -5,7 +5,9 @@
  * Phase 1 (tokens): base styles, dark mode, colour-mode toggle and the
  * no-flash head script.
  * Phase 2 (frame): header and footer parts, templates, skip link, navigation
- * labels and overlay styling. Section patterns come in later phases.
+ * labels and overlay styling.
+ * Phase 3 (core sections): component block styles, per-block CSS, section
+ * patterns, carousel and copy scripts.
  *
  * @package AppCave
  */
@@ -103,6 +105,63 @@ function appcave_enqueue_assets() {
 			'strategy'  => 'defer',
 		)
 	);
+	wp_register_script(
+		'appcave-carousel',
+		$uri . '/assets/js/carousel.js',
+		array(),
+		appcave_version(),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	wp_add_inline_script(
+		'appcave-carousel',
+		'window.appcaveCarousel = ' . wp_json_encode(
+			array(
+				'pause'       => __( 'Pause automatic sliding', 'appcave' ),
+				'play'        => __( 'Start automatic sliding', 'appcave' ),
+				'prev'        => __( 'Previous screenshots', 'appcave' ),
+				'next'        => __( 'Next screenshots', 'appcave' ),
+				'dots'        => __( 'Choose screenshot position', 'appcave' ),
+				/* translators: 1: first visible slide, 2: last visible slide, 3: total slides. */
+				'dot'         => __( 'Show screenshots %1$s to %2$s of %3$s', 'appcave' ),
+				/* translators: 1: slide number, 2: total slides. */
+				'dotOne'      => __( 'Show screenshot %1$s of %2$s', 'appcave' ),
+				/* translators: 1: first visible slide, 2: last visible slide, 3: total slides. */
+				'showingMany' => __( 'Showing screenshots %1$s to %2$s of %3$s', 'appcave' ),
+				/* translators: 1: slide number, 2: total slides. */
+				'showingOne'  => __( 'Showing screenshot %1$s of %2$s', 'appcave' ),
+				/* translators: 1: slide number, 2: total slides. */
+				'slide'       => __( '%1$s of %2$s', 'appcave' ),
+				'slideRole'   => _x( 'slide', 'carousel item, read by screen readers', 'appcave' ),
+			)
+		) . ';',
+		'before'
+	);
+
+	wp_register_script(
+		'appcave-copy',
+		$uri . '/assets/js/copy.js',
+		array(),
+		appcave_version(),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	wp_add_inline_script(
+		'appcave-copy',
+		'window.appcaveCopy = ' . wp_json_encode(
+			array(
+				'copied' => __( 'Copied', 'appcave' ),
+				'status' => __( 'Checksum copied to clipboard', 'appcave' ),
+				'failed' => __( 'Could not copy. Select the code and copy it by hand.', 'appcave' ),
+			)
+		) . ';',
+		'before'
+	);
+
 	wp_add_inline_script(
 		'appcave-theme-toggle',
 		'window.appcaveToggle = ' . wp_json_encode(
@@ -162,8 +221,106 @@ function appcave_register_block_styles() {
 			'label' => __( 'With app mark', 'appcave' ),
 		)
 	);
+
+	// Phase 3 components. A block can only carry one style, so combinations
+	// (ghost + large) are their own style, as with "Ghost small".
+	$styles = array(
+		'core/button'    => array(
+			'large'       => __( 'Large', 'appcave' ),
+			'ghost-large' => __( 'Ghost large', 'appcave' ),
+			'chip'        => __( 'Chip', 'appcave' ),
+		),
+		'core/group'     => array(
+			'alt-section'   => __( 'Alt section', 'appcave' ),
+			'steps'         => __( 'Numbered steps', 'appcave' ),
+			'link-card'     => __( 'Link card', 'appcave' ),
+			'alert-info'    => __( 'Alert: info', 'appcave' ),
+			'alert-success' => __( 'Alert: success', 'appcave' ),
+			'alert-warning' => __( 'Alert: warning', 'appcave' ),
+			'alert-error'   => __( 'Alert: error', 'appcave' ),
+		),
+		'core/paragraph' => array(
+			'eyebrow'       => __( 'Eyebrow', 'appcave' ),
+			'lede'          => __( 'Lede', 'appcave' ),
+			'badge'         => __( 'Badge', 'appcave' ),
+			'badge-neutral' => __( 'Badge: neutral', 'appcave' ),
+			'badge-success' => __( 'Badge: success', 'appcave' ),
+			'badge-warning' => __( 'Badge: warning', 'appcave' ),
+			'badge-error'   => __( 'Badge: error', 'appcave' ),
+		),
+		'core/list'      => array(
+			'checks' => __( 'Check marks', 'appcave' ),
+			'chips'  => __( 'Chips', 'appcave' ),
+		),
+		'core/image'     => array(
+			'phone-frame'  => __( 'Phone frame', 'appcave' ),
+			'media'        => __( 'Rounded media', 'appcave' ),
+			'feature-icon' => __( 'Feature icon', 'appcave' ),
+		),
+		'core/gallery'   => array(
+			'carousel' => __( 'Carousel', 'appcave' ),
+		),
+		'core/details'   => array(
+			'accordion' => __( 'Accordion', 'appcave' ),
+		),
+		'core/table'     => array(
+			'app-table' => __( 'App table', 'appcave' ),
+		),
+	);
+
+	foreach ( $styles as $block_name => $block_styles ) {
+		foreach ( $block_styles as $style_name => $style_label ) {
+			register_block_style(
+				$block_name,
+				array(
+					'name'  => $style_name,
+					'label' => $style_label,
+				)
+			);
+		}
+	}
 }
 add_action( 'init', 'appcave_register_block_styles' );
+
+/**
+ * Per-block styles, loaded only when the block is on the page (and in the editor).
+ */
+function appcave_enqueue_block_styles() {
+	$blocks = array( 'button', 'columns', 'details', 'gallery', 'group', 'image', 'list', 'paragraph', 'table' );
+	foreach ( $blocks as $block ) {
+		wp_enqueue_block_style(
+			'core/' . $block,
+			array(
+				'handle' => 'appcave-block-' . $block,
+				'src'    => get_theme_file_uri( 'assets/css/blocks/' . $block . '.css' ),
+				'path'   => get_theme_file_path( 'assets/css/blocks/' . $block . '.css' ),
+				'ver'    => appcave_version(),
+			)
+		);
+	}
+}
+add_action( 'init', 'appcave_enqueue_block_styles' );
+
+/**
+ * Pattern categories.
+ */
+function appcave_register_pattern_categories() {
+	register_block_pattern_category(
+		'appcave',
+		array(
+			'label'       => __( 'App Landing', 'appcave' ),
+			'description' => __( 'Sections for an app landing page.', 'appcave' ),
+		)
+	);
+	register_block_pattern_category(
+		'appcave-pages',
+		array(
+			'label'       => __( 'App Landing: full pages', 'appcave' ),
+			'description' => __( 'Complete landing and download pages.', 'appcave' ),
+		)
+	);
+}
+add_action( 'init', 'appcave_register_pattern_categories' );
 
 /**
  * Turn a Button block with the "Light/dark toggle" style into an icon button.
@@ -241,3 +398,175 @@ function appcave_navigation_label( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block_core/navigation', 'appcave_navigation_label', 10, 2 );
+
+
+/**
+ * Has a parsed block got this class name?
+ *
+ * @param array  $block      Parsed block.
+ * @param string $class_name Class to look for.
+ * @return bool
+ */
+function appcave_block_has_class( $block, $class_name ) {
+	$classes = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+	return false !== strpos( ' ' . $classes . ' ', ' ' . $class_name . ' ' );
+}
+
+/**
+ * Label each <section> Group with its first h1 or h2 (aria-labelledby), as in the design.
+ *
+ * The heading needs an HTML anchor (Advanced > HTML anchor); the patterns set one.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_section_label( $block_content, $block ) {
+	if ( empty( $block['attrs']['tagName'] ) || 'section' !== $block['attrs']['tagName'] ) {
+		return $block_content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	if ( ! $tags->next_tag( 'section' ) ) {
+		return $block_content;
+	}
+	if ( null !== $tags->get_attribute( 'aria-labelledby' ) || null !== $tags->get_attribute( 'aria-label' ) ) {
+		return $block_content;
+	}
+	$tags->set_bookmark( 'appcave-section' );
+
+	$heading_id = '';
+	while ( $tags->next_tag() ) {
+		$tag = $tags->get_tag();
+		if ( 'H1' === $tag || 'H2' === $tag ) {
+			$id = $tags->get_attribute( 'id' );
+			if ( is_string( $id ) && '' !== $id ) {
+				$heading_id = $id;
+			}
+			break;
+		}
+	}
+
+	if ( '' === $heading_id ) {
+		return $block_content;
+	}
+
+	$tags->seek( 'appcave-section' );
+	$tags->set_attribute( 'aria-labelledby', $heading_id );
+	$tags->release_bookmark( 'appcave-section' );
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/group', 'appcave_section_label', 10, 2 );
+
+/**
+ * Inline SVG markup of a theme icon (assets/icons/{name}.svg), or '' if missing.
+ *
+ * @param string $name Icon file name without extension.
+ * @return string
+ */
+function appcave_icon_svg( $name ) {
+	static $cache = array();
+	if ( isset( $cache[ $name ] ) ) {
+		return $cache[ $name ];
+	}
+
+	$cache[ $name ] = '';
+	if ( ! preg_match( '/^[a-z0-9-]+$/', $name ) ) {
+		return '';
+	}
+	$file = get_theme_file_path( 'assets/icons/' . $name . '.svg' );
+	if ( ! is_readable( $file ) ) {
+		return '';
+	}
+
+	$svg = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
+	$svg = preg_replace( '/^<svg\b/', '<svg aria-hidden="true" focusable="false"', trim( $svg ) );
+
+	$cache[ $name ] = (string) $svg;
+	return $cache[ $name ];
+}
+
+/**
+ * Feature icons: swap a theme icon <img> for inline SVG so it takes the accent colour.
+ *
+ * Only images from this theme's assets/icons/ folder are swapped; any other
+ * image chosen in the editor is shown as it is, inside the same tile.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_inline_feature_icon( $block_content, $block ) {
+	if ( ! appcave_block_has_class( $block, 'is-style-feature-icon' ) ) {
+		return $block_content;
+	}
+
+	$pattern = '#/' . preg_quote( get_template(), '#' ) . '/assets/icons/([a-z0-9-]+)\.svg(?:\?[^"\']*)?$#';
+
+	return (string) preg_replace_callback(
+		'/<img\b[^>]*>/i',
+		static function ( $matches ) use ( $pattern ) {
+			$tags = new WP_HTML_Tag_Processor( $matches[0] );
+			if ( ! $tags->next_tag( 'img' ) ) {
+				return $matches[0];
+			}
+			$src = (string) $tags->get_attribute( 'src' );
+			if ( ! preg_match( $pattern, $src, $icon ) ) {
+				return $matches[0];
+			}
+			$svg = appcave_icon_svg( $icon[1] );
+			return '' !== $svg ? $svg : $matches[0];
+		},
+		$block_content,
+		1
+	);
+}
+add_filter( 'render_block_core/image', 'appcave_inline_feature_icon', 10, 2 );
+
+/**
+ * Carousel (Gallery block, "Carousel" style): label it as a carousel region,
+ * make the scroll box keyboard-focusable, and load the script.
+ *
+ * Without JavaScript the gallery stays a horizontally scrolling, snapping row.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_render_carousel( $block_content, $block ) {
+	if ( ! appcave_block_has_class( $block, 'is-style-carousel' ) ) {
+		return $block_content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	if ( $tags->next_tag( 'figure' ) ) {
+		$tags->set_attribute( 'tabindex', '0' );
+		$tags->add_class( 'appcave-carousel__track' );
+		$block_content = $tags->get_updated_html();
+	}
+
+	wp_enqueue_script( 'appcave-carousel' );
+
+	return sprintf(
+		'<div class="appcave-carousel" role="region" aria-roledescription="%1$s" aria-label="%2$s">%3$s</div>',
+		esc_attr__( 'carousel', 'appcave' ),
+		esc_attr__( 'App screenshots', 'appcave' ),
+		$block_content
+	);
+}
+add_filter( 'render_block_core/gallery', 'appcave_render_carousel', 10, 2 );
+
+/**
+ * Copy buttons (Button block with the extra class "appcave-copy"): load the script.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_render_copy_button( $block_content, $block ) {
+	if ( appcave_block_has_class( $block, 'appcave-copy' ) ) {
+		wp_enqueue_script( 'appcave-copy' );
+	}
+	return $block_content;
+}
+add_filter( 'render_block_core/button', 'appcave_render_copy_button', 10, 2 );
