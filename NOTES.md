@@ -1,8 +1,8 @@
 # Progress notes
 
 ## Current state
-- Phase: 2 (Frame) — complete 2026-11-27, waiting for the user's commit. composer lint clean, npm test 14/14, Theme Check: no errors from Phase 2 code, all 9 patterns valid in the block editor, browser review at 320/390/1024px light and dark, keyboard menu pass (open, Tab, Escape returns focus).
-- Next task: Phase 3 (Core sections).
+- Phase: 3 (Core sections) — code written 2026-11-27, waiting for the user's checks and commit. Static checks done in the session: php -l on every file, block comments and HTML balanced in the rendered landing pattern, a rough static preview (theme CSS, no WordPress) at 390/1280px in light and dark. Not yet run: composer lint, npm test, Theme Check, block validation in the editor, comparison against the artboard on the real site.
+- Next task: user runs the Phase 3 checks (see "Phase 3 notes"); then Phase 4 (Extra sections).
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -77,7 +77,7 @@
 - Breadcrumb and the download layout are left for Phase 5; page-download.html is only the simple frame around post content for now.
 - Not done: no screenshot comparison against the artboards yet, no manual keyboard pass, no editor check that every block in the patterns is valid (open each part in the Site Editor and look for "unexpected content" warnings).
 
-- Temporary: frame.spec.js skips axe "page-has-heading-one" on the empty front page and download page, because their h1 comes from the Phase 3 hero and the Phase 5 download card. Phases 3 and 5 must remove skipHeadingOne from those calls.
+- Temporary: frame.spec.js skips axe "page-has-heading-one" on the empty download page, because its h1 comes from the Phase 5 download card. Phase 5 must remove skipHeadingOne from that call. (Front page: removed in Phase 3.)
 
 - Verification fixes (2026-11-27): menu button uses core's three-line "menu" icon as in the design; header buttons never wrap; below 480px "Back to overview" shows as a 44px arrow button (text kept as accessible name), which keeps the simple header from overflowing at 320px; the light/dark toggle is no longer hidden inside the editor; .distignore now excludes *.zip.
 - Theme Check (2026-11-27) REQUIRED items, all for Phase 8: readme.txt missing, screenshot.png missing, phpcs.xml.dist and design.zip present in the dev folder (both excluded by .distignore, so the release zip is clean). WP_DEBUG was off during the check.
@@ -85,6 +85,36 @@
 ### Pattern cache (important for every later phase)
 - WordPress caches the list of files in patterns/ per theme version. New pattern files are ignored until the Version in style.css changes, unless wp-config.php has define( 'WP_DEVELOPMENT_MODE', 'theme' ); (set on the local site 2026-11-27). Keep that line on the dev site; never ship it.
 - frame.spec.js fails with "header pattern loaded" when this happens.
+
+## Phase 3 notes (2026-11-27)
+- Source: design/Main.dc.html, read in full. Theme version 0.3.0.
+- Patterns (category "App Landing", slug appcave/…): hero-mockup, features, split, split-reversed, screenshots, icon-list, install-steps, compatibility, versions, safety, troubleshooting, faq, community, cta. Full page: landing-utility (category "App Landing: full pages"), built from wp:pattern references, offered as starter content for new pages.
+- Section shell: Group, tagName section, align full, class appcave-section (+ style "Alt section" for the alternating background). Section ids match the design (top, features, how, restore, screens, why, install, compat, versions, safety, help, faq, community) so header and footer links work. Each section heading has an HTML anchor; a render_block filter puts aria-labelledby on the <section> from its first h1/h2.
+- Block styles added: Button Large, Ghost large, Chip; Group Alt section, Numbered steps, Link card, Alert info/success/warning/error; Paragraph Eyebrow, Lede, Badge, Badge neutral/success/warning/error; List Check marks, Chips; Image Phone frame, Rounded media, Feature icon; Gallery Carousel; Details Accordion; Table App table. All four alert styles are registered now (install guide needs the warning one); Phase 4 only has to add the alerts pattern.
+- Per-block CSS: assets/css/blocks/{button,columns,details,gallery,group,image,list,paragraph,table}.css via wp_enqueue_block_style, so each loads only with its block (and in the editor).
+- Feature icons: assets/icons/*.svg (paths copied from the design). An Image block with the "Feature icon" style whose src is one of these files is swapped for inline SVG by a render_block filter, so it takes the accent colour. Any other image chosen in the editor shows as a normal image in the same tile.
+- Phone mockups and screenshots: Image block "Phone frame" (hero) and Gallery "Carousel" (screens) with placeholder SVGs in assets/images/. The placeholders are neutral wireframes drawn with semi-transparent grey, so they read correctly in light and dark mode and with any accent. Site owners replace them with real screenshots.
+- Carousel: no-JS fallback is a scroll-snapping row; the PHP filter wraps it in a region (aria-roledescription "carousel") and makes the track focusable. carousel.js adds play/pause, previous/next (in the section header row, as designed), dots, a polite status line for manual moves only, arrow keys, wrap at both ends, 4 s auto-advance that pauses on hover, focus and touch, and never starts with reduced motion.
+- Copy button: Button block with tagName "button", style "Chip" and extra class appcave-copy. copy.js copies the <code> in the same .appcave-sha group without spaces, shows "Copied" for 2 s and announces "Checksum copied to clipboard". Hidden without JavaScript. Phase 5 can reuse it for the checksum display.
+- Scripts load only when their block is on the page (render_block filters enqueue them).
+
+### Deviations from the plan or design (and why)
+- Split sections use Columns, not Media & Text: Media & Text puts the image first in the HTML when it is on the left, and the design keeps text first for reading order. Columns are turned into a CSS grid so they stack at 900px (split) and 960px (hero) as designed.
+- Accordions use core Details blocks with an "Accordion" style, not the core Accordion block: Details is a 1:1 match for the design's native <details>, needs no JavaScript, and its saved markup is certain. Phase 7 schema can read the same blocks.
+- Install steps are a Group grid with style "Numbered steps" (cards numbered by a CSS counter), not a List block: list items cannot hold an h3, and the design has an h3 per step. Screen readers hear the steps as h3 headings in order.
+- Version history uses a core Table block ("App table" style) because the Main artboard shows a table. The caption is a figcaption moved above the table with CSS. The "Latest" badge and the hidden " version 2.4.1" link text are spans inside table cells.
+- Hero file facts are four small Groups, not a <dl> (no core block outputs a definition list).
+- Paragraph "Chip" from the plan became List "Chips", because the design's chips are list items.
+- Placeholder screenshots are greyscale wireframes, not the design's accent-coloured drawn screens (an <img> cannot take the theme's colours). The accent glow behind the hero phone is kept.
+
+### How to run the Phase 3 checks
+1. Settings > Reading: front page = a static page. Open that page in the editor, remove its content, open the inserter > Patterns > "App Landing: full pages" > "Landing page: Utility (Kitebox)", save.
+2. In the editor, check that no block shows "This block contains unexpected or invalid content" (especially Table, Gallery, Details and the Copy button).
+3. composer lint, then npm test (tests/landing.spec.js is new; frame.spec.js now checks the front page h1).
+4. Compare tests/screenshots/landing-*.png with design/Main.dc.html at 320, 390, 768, 1024, 1280 and 1920px, light and dark.
+
+### Size note for Phase 8
+- Front-page theme CSS is now about 61 KB unminified (base, dark, frame and the block files), over the 40 KB budget in PLAN.md; carousel.js is about 10 KB, over the 8 KB JS budget with the toggle and copy scripts. Phase 8 should minify (or ship .min files) and re-measure.
 
 ## Open issues
 - User to confirm the plugin name and slug.

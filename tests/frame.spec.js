@@ -25,8 +25,9 @@ async function open( page, url, mode, width ) {
 	return res;
 }
 
-// Pass skipHeadingOne for pages whose h1 lives in content that later phases add
-// (empty front page: Phase 3 hero; empty download page: Phase 5 download card).
+// Pass skipHeadingOne for pages whose h1 lives in content that a later phase adds
+// (empty download page: Phase 5 download card). The front page gets its h1 from
+// the Phase 3 hero, so it is checked in full.
 async function expectNoAxeViolations( page, { skipHeadingOne = false } = {} ) {
 	let builder = new AxeBuilder( { page } );
 	if ( skipHeadingOne ) {
@@ -86,9 +87,9 @@ test.describe( 'landing frame (front page)', () => {
 			}
 
 			await page.setViewportSize( { width: 390, height: 900 } );
-			await expectNoAxeViolations( page, { skipHeadingOne: true } );
+			await expectNoAxeViolations( page );
 			await page.setViewportSize( { width: 1280, height: 900 } );
-			await expectNoAxeViolations( page, { skipHeadingOne: true } );
+			await expectNoAxeViolations( page );
 		} );
 	}
 
@@ -127,7 +128,7 @@ test.describe( 'landing frame (front page)', () => {
 		expect( box.x + box.width ).toBeLessThanOrEqual( 390 );
 		expect( box.width ).toBeLessThanOrEqual( 280 );
 		await page.screenshot( { path: path.join( SHOTS, 'frame-menu-open-390.png' ) } );
-		await expectNoAxeViolations( page, { skipHeadingOne: true } );
+		await expectNoAxeViolations( page );
 
 		// Focus moves into the panel; Tab reaches the links.
 		let onLink = false;
