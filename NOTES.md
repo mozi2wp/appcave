@@ -2,11 +2,11 @@
 
 ## Current state
 - Phase: 6 (Presets) — built and checked in the browser 2026-11-27. User ran npm run contrast and npm test: all passed. composer lint found 7 errors and 1 warning in inc/sections.php (docblock format, a parameter named $never, an inline if); fixed 2026-11-27, rendered markup unchanged. Waiting for the user's second composer lint and the git commit.
-- Next task: if lint is clean, commit Phase 6, then Phase 7 (Plugin). Phase 7 needs the plugin name and slug decided first.
+- Next task: if lint is clean, commit Phase 6, then Phase 7 (Plugin "AppCave Kit", slug appcave-kit).
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
-- Plugin name / slug: NOT DECIDED (proposed: "AppCave Companion" / appcave-companion — waiting for user confirmation)
+- Plugin name / slug / text domain: AppCave Kit / appcave-kit / appcave-kit (decided 2026-11-27). Folder: D:\XAMPP\htdocs\dev\wp-content\plugins\appcave-kit
 - Parent theme: none — standalone block theme, no GeneratePress (confirmed 2026-11-27, matches PLAN.md).
 - Requires at least: WordPress 7.1 (decided 2026-11-27) → use core Tabs and core Accordion blocks.
 - Theme folder: D:\XAMPP\htdocs\dev\wp-content\themes\appcave (renamed from gp-child, 2026-11-27).
@@ -235,7 +235,6 @@
 - CSS size grows by about 6 KB (group.css Phase 6 block); the Phase 3/5 size notes still apply.
 
 ## Open issues
-- User to confirm the plugin name and slug (needed before Phase 7).
 - Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.
 - Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ by hand before Phase 8.
 - `npm test` passes with Edge (2026-11-27, Phase 0 smoke test).
