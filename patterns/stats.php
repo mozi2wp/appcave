@@ -34,11 +34,19 @@ $appcave_stats = array(
 
 	<!-- wp:group {"className":"appcave-stats","layout":{"type":"grid","columnCount":4}} -->
 	<div class="wp-block-group appcave-stats">
-		<?php foreach ( $appcave_stats as $appcave_stat ) : ?>
+		<?php
+		foreach ( $appcave_stats as $appcave_stat ) :
+			// Escaped here, not with wp_kses() on output: kses would strip the rgba()
+			// style that the editor's text-colour format saves, and break the block.
+			$appcave_value = esc_html( $appcave_stat[0] );
+			if ( '' !== $appcave_stat[1] ) {
+				$appcave_value .= '<mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">' . esc_html( $appcave_stat[1] ) . '</mark>';
+			}
+			?>
 		<!-- wp:group {"className":"appcave-stat","layout":{"type":"default"}} -->
 		<div class="wp-block-group appcave-stat">
 			<!-- wp:paragraph {"className":"appcave-stat__value"} -->
-			<p class="appcave-stat__value"><?php echo esc_html( $appcave_stat[0] ); ?><?php if ( '' !== $appcave_stat[1] ) : ?><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php echo esc_html( $appcave_stat[1] ); ?></mark><?php endif; ?></p>
+			<p class="appcave-stat__value"><?php echo $appcave_value; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built above from esc_html() parts. ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"appcave-stat__label"} -->
