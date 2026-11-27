@@ -1,9 +1,8 @@
 # Progress notes
 
 ## Current state
-- Phase: 3 (Core sections) — code written 2026-11-27, waiting for the user's checks and commit. Static checks done in the session: php -l on every file, block comments and HTML balanced in the rendered landing pattern, a rough static preview (theme CSS, no WordPress) at 390/1280px in light and dark. Not yet run: composer lint, npm test, Theme Check, block validation in the editor, comparison against the artboard on the real site.
-- First npm test run (2026-11-27): 16/21 passed, block validation clean for all 14 section patterns (checked in the editor). Fixed: page scrolled sideways at 320px (hidden "version x" link text escaped the table's scroll box), alt-section backgrounds did not reach the screen edges (templates), axe aria-allowed-role on carousel slides. Waiting for the re-run.
-- Next task: user re-runs npm test and composer lint; then Phase 4 (Extra sections).
+- Phase: 3 (Core sections) — npm test 24/24 passed 2026-11-27 after the fixes below (landing page in light and dark, 320–1920px, axe clean, carousel, copy button, no-JS fallback). Block validation clean for all 14 section patterns. Browser check on the real site: no horizontal scroll, sections full width, hero spacing as designed. Still to report: composer lint result.
+- Next task: Phase 4 (Extra sections, design/Sections.dc.html) once lint is clean.
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
