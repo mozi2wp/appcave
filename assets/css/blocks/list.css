@@ -53,3 +53,129 @@ ul.wp-block-list.is-style-chips > li {
 	font-size: 15px;
 	font-weight: 500;
 }
+
+/* ── Phase 4 (design/Sections.dc.html) ──────────────────────── */
+
+/* File-detail chips under the big-headline hero (design .chips). */
+ul.wp-block-list.is-style-chips.appcave-chips--facts {
+	justify-content: center;
+}
+
+ul.wp-block-list.is-style-chips.appcave-chips--facts > li {
+	gap: 6px;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+}
+
+ul.wp-block-list.is-style-chips.appcave-chips--facts strong {
+	color: var(--wp--preset--color--contrast);
+	font-weight: 600;
+}
+
+/* Changes: "New / Improved / Fixed" label badge, then the text (design .tl ul).
+   Put the class appcave-change-new, -improved or -fixed on each list item. */
+ul.wp-block-list.is-style-changes {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 0;
+	list-style: none;
+}
+
+ul.wp-block-list.is-style-changes > li {
+	--appcave-badge-bg: color-mix(in srgb, var(--wp--preset--color--accent) 14%, transparent);
+	--appcave-badge-text: var(--wp--preset--color--accent);
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin: 0;
+	color: var(--wp--preset--color--muted);
+}
+
+ul.wp-block-list.is-style-changes > li.appcave-change-improved {
+	--appcave-badge-bg: var(--wp--preset--color--success-bg);
+	--appcave-badge-text: var(--wp--preset--color--success);
+}
+
+ul.wp-block-list.is-style-changes > li.appcave-change-fixed {
+	--appcave-badge-bg: var(--wp--preset--color--warning-bg);
+	--appcave-badge-text: var(--wp--preset--color--warning);
+}
+
+ul.wp-block-list.is-style-changes > li > strong:first-child {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	min-width: 84px;
+	min-height: 28px;
+	padding: 0 10px;
+	border-radius: 999px;
+	background: var(--appcave-badge-bg);
+	color: var(--appcave-badge-text);
+	font: 600 13px/1 var(--wp--preset--font-family--body);
+	white-space: nowrap;
+}
+
+/* Rating bars (design .dist): "<strong>5★</strong> 74%" per item; the bar
+   length comes from the class appcave-bar-0 … appcave-bar-100 (steps of 5). */
+ul.wp-block-list.is-style-rating-bars {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+ul.wp-block-list.is-style-rating-bars > li {
+	--appcave-bar: 0%;
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr) 48px;
+	gap: 10px;
+	align-items: center;
+	margin: 0;
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+}
+
+ul.wp-block-list.is-style-rating-bars > li > strong {
+	grid-column: 1;
+	grid-row: 1;
+	font-weight: 400;
+}
+
+ul.wp-block-list.is-style-rating-bars > li::before {
+	content: "";
+	grid-column: 2;
+	grid-row: 1;
+	height: 8px;
+	border-radius: 99px;
+	background: linear-gradient(90deg, var(--wp--custom--star) var(--appcave-bar), var(--wp--preset--color--hairline) 0);
+}
+
+[dir="rtl"] ul.wp-block-list.is-style-rating-bars > li::before {
+	transform: scaleX(-1);
+}
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-0 { --appcave-bar: 0%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-5 { --appcave-bar: 5%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-10 { --appcave-bar: 10%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-15 { --appcave-bar: 15%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-20 { --appcave-bar: 20%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-25 { --appcave-bar: 25%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-30 { --appcave-bar: 30%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-35 { --appcave-bar: 35%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-40 { --appcave-bar: 40%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-45 { --appcave-bar: 45%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-50 { --appcave-bar: 50%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-55 { --appcave-bar: 55%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-60 { --appcave-bar: 60%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-65 { --appcave-bar: 65%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-70 { --appcave-bar: 70%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-75 { --appcave-bar: 75%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-80 { --appcave-bar: 80%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-85 { --appcave-bar: 85%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-90 { --appcave-bar: 90%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-95 { --appcave-bar: 95%; }
+ul.wp-block-list.is-style-rating-bars > li.appcave-bar-100 { --appcave-bar: 100%; }

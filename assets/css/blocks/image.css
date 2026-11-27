@@ -108,3 +108,107 @@
 	width: 22px;
 	height: 22px;
 }
+
+/* ── App icon (design .appicon) ───────────────────────────────
+   The theme's app mark is inlined as SVG (functions.php) in the on-accent
+   colour; any other image fills the tile. */
+.wp-block-image.is-style-app-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 16px;
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+}
+
+.wp-block-image.is-style-app-icon svg {
+	display: block;
+	width: 26px;
+	height: 26px;
+}
+
+.wp-block-image.is-style-app-icon img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.appcave-strip .wp-block-image.is-style-app-icon {
+	width: 48px;
+	height: 48px;
+	border-radius: 14px;
+}
+
+.appcave-strip .wp-block-image.is-style-app-icon svg {
+	width: 24px;
+	height: 24px;
+}
+
+/* Smaller tiles in the app information grid (design 40px / 20px icon). */
+.appcave-info__item .wp-block-image.is-style-feature-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 11px;
+}
+
+.appcave-info__item .wp-block-image.is-style-feature-icon svg,
+.appcave-info__item .wp-block-image.is-style-feature-icon img {
+	width: 20px;
+	height: 20px;
+}
+
+/* ── Video poster (design .video / .poster) ───────────────────
+   A placeholder image with the title over it. Replace it with a Video or
+   Embed block; it is not a player and does nothing when clicked. */
+.wp-block-image.is-style-video-poster {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--media);
+	background: var(--wp--custom--phone);
+}
+
+.wp-block-image.is-style-video-poster img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.wp-block-image.is-style-video-poster figcaption {
+	position: absolute;
+	inset-inline: 16px;
+	top: 60%;
+	margin: 0;
+	color: #FFFFFF;
+	font-size: 13px;
+	line-height: 1.4;
+	text-align: center;
+	opacity: 0.9;
+}
+
+.wp-block-image.is-style-video-poster figcaption strong {
+	display: block;
+	margin-bottom: 4px;
+	font: 600 15px/1.3 var(--wp--preset--font-family--display);
+}
+
+@media (min-width: 640px) {
+	.wp-block-image.is-style-video-poster figcaption {
+		top: 62%;
+		font-size: 14px;
+	}
+
+	.wp-block-image.is-style-video-poster figcaption strong {
+		margin-bottom: 8px;
+		font-size: 18px;
+	}
+}

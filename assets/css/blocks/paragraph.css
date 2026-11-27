@@ -122,3 +122,49 @@ summary code {
 	color: var(--wp--preset--color--contrast);
 	font: 500 14px/1.5 var(--wp--preset--font-family--mono);
 }
+
+/* ── Phase 4 (design/Sections.dc.html) ──────────────────────── */
+
+/* Star rating (design .stars). The paragraph text ("4 out of 5 stars") is the
+   accessible name; the stars are drawn over it. Whole stars, as in the design:
+   add appcave-stars-1 … appcave-stars-5 (default 5). */
+p.appcave-stars {
+	--appcave-star-size: 18px;
+	--appcave-rating: 5;
+	width: calc(5 * (var(--appcave-star-size) + 2px) - 2px);
+	height: var(--appcave-star-size);
+	overflow: hidden;
+	color: transparent;
+	font-size: 0;
+	line-height: 0;
+	background: linear-gradient(90deg, var(--wp--custom--star) calc(var(--appcave-rating) * (var(--appcave-star-size) + 2px)), color-mix(in srgb, var(--wp--custom--star) 22%, transparent) 0);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z'/%3E%3C/svg%3E") 0 0 / calc(var(--appcave-star-size) + 2px) var(--appcave-star-size) repeat-x;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 3 6.5 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.2l7-.7z'/%3E%3C/svg%3E") 0 0 / calc(var(--appcave-star-size) + 2px) var(--appcave-star-size) repeat-x;
+}
+
+.appcave-rating p.appcave-stars {
+	--appcave-star-size: 22px;
+}
+
+p.appcave-stars.appcave-stars-1 { --appcave-rating: 1; }
+p.appcave-stars.appcave-stars-2 { --appcave-rating: 2; }
+p.appcave-stars.appcave-stars-3 { --appcave-rating: 3; }
+p.appcave-stars.appcave-stars-4 { --appcave-rating: 4; }
+
+[dir="rtl"] p.appcave-stars {
+	transform: scaleX(-1);
+}
+
+/* Initials avatar (design .avatar). */
+p.appcave-avatar {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--surface-2);
+	color: var(--wp--preset--color--contrast);
+	font: 700 15px/1 var(--wp--preset--font-family--display);
+}

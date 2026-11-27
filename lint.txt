@@ -1,0 +1,14 @@
+
+FILE: D:\XAMPP\htdocs\dev\wp-content\themes\appcave\patterns\versions.php
+--------------------------------------------------------------------------------
+FOUND 2 ERRORS AFFECTING 1 LINE
+--------------------------------------------------------------------------------
+ 44 | ERROR | [x] Newline required after opening brace
+    |       |     (Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace)
+ 44 | ERROR | [x] Newline required after opening brace
+    |       |     (Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace)
+--------------------------------------------------------------------------------
+PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
+--------------------------------------------------------------------------------
+
+

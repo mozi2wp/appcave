@@ -8,6 +8,8 @@
  * labels and overlay styling.
  * Phase 3 (core sections): component block styles, per-block CSS, section
  * patterns, carousel and copy scripts.
+ * Phase 4 (extra sections): block styles for tabs, timeline, rating bars,
+ * app icon and video poster; core Tabs server state and no-JavaScript fallback.
  *
  * @package AppCave
  */
@@ -231,6 +233,7 @@ function appcave_register_block_styles() {
 		),
 		'core/group'     => array(
 			'alt-section'   => __( 'Alt section', 'appcave' ),
+			'timeline'      => __( 'Timeline', 'appcave' ),
 			'steps'         => __( 'Numbered steps', 'appcave' ),
 			'link-card'     => __( 'Link card', 'appcave' ),
 			'alert-info'    => __( 'Alert: info', 'appcave' ),
@@ -248,13 +251,17 @@ function appcave_register_block_styles() {
 			'badge-error'   => __( 'Badge: error', 'appcave' ),
 		),
 		'core/list'      => array(
-			'checks' => __( 'Check marks', 'appcave' ),
-			'chips'  => __( 'Chips', 'appcave' ),
+			'checks'      => __( 'Check marks', 'appcave' ),
+			'chips'       => __( 'Chips', 'appcave' ),
+			'changes'     => __( 'Changes (New, Improved, Fixed)', 'appcave' ),
+			'rating-bars' => __( 'Rating bars', 'appcave' ),
 		),
 		'core/image'     => array(
 			'phone-frame'  => __( 'Phone frame', 'appcave' ),
 			'media'        => __( 'Rounded media', 'appcave' ),
 			'feature-icon' => __( 'Feature icon', 'appcave' ),
+			'app-icon'     => __( 'App icon', 'appcave' ),
+			'video-poster' => __( 'Video poster', 'appcave' ),
 		),
 		'core/gallery'   => array(
 			'carousel' => __( 'Carousel', 'appcave' ),
@@ -264,6 +271,9 @@ function appcave_register_block_styles() {
 		),
 		'core/table'     => array(
 			'app-table' => __( 'App table', 'appcave' ),
+		),
+		'core/tabs'      => array(
+			'pills' => __( 'Pill tabs', 'appcave' ),
 		),
 	);
 
@@ -285,7 +295,7 @@ add_action( 'init', 'appcave_register_block_styles' );
  * Per-block styles, loaded only when the block is on the page (and in the editor).
  */
 function appcave_enqueue_block_styles() {
-	$blocks = array( 'button', 'columns', 'details', 'gallery', 'group', 'image', 'list', 'paragraph', 'table' );
+	$blocks = array( 'button', 'columns', 'details', 'gallery', 'group', 'image', 'list', 'paragraph', 'quote', 'table', 'tabs' );
 	foreach ( $blocks as $block ) {
 		wp_enqueue_block_style(
 			'core/' . $block,
@@ -486,7 +496,8 @@ function appcave_icon_svg( $name ) {
 }
 
 /**
- * Feature icons: swap a theme icon <img> for inline SVG so it takes the accent colour.
+ * Feature icons and app icons: swap a theme icon <img> for inline SVG so it
+ * takes the accent (or on-accent) colour.
  *
  * Only images from this theme's assets/icons/ folder are swapped; any other
  * image chosen in the editor is shown as it is, inside the same tile.
@@ -496,7 +507,7 @@ function appcave_icon_svg( $name ) {
  * @return string
  */
 function appcave_inline_feature_icon( $block_content, $block ) {
-	if ( ! appcave_block_has_class( $block, 'is-style-feature-icon' ) ) {
+	if ( ! appcave_block_has_class( $block, 'is-style-feature-icon' ) && ! appcave_block_has_class( $block, 'is-style-app-icon' ) ) {
 		return $block_content;
 	}
 
@@ -569,3 +580,48 @@ function appcave_render_copy_button( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block_core/button', 'appcave_render_copy_button', 10, 2 );
+
+/**
+ * Core Tabs: give WordPress the tabs' derived state on the server, so the page
+ * is right before (and without) JavaScript.
+ *
+ * In WordPress 7.1 the Tabs view script works out which tab is active only in
+ * the browser, so the server renders every panel with the hidden attribute and
+ * no aria-selected on the tabs. These closures mirror state.isActiveTab and
+ * state.tabIndexAttribute from the core view script, and the Interactivity API
+ * evaluates them while rendering. The active tab (activeTabIndex, default the
+ * first) is then selected and its panel shown. Closures are not sent to the
+ * browser, where core's own getters take over.
+ *
+ * Without JavaScript, tabs.css shows every panel one after another and hides
+ * the tab buttons, which cannot work.
+ */
+function appcave_tabs_server_state() {
+	if ( ! function_exists( 'wp_interactivity_state' ) || ! function_exists( 'wp_interactivity_get_element' ) ) {
+		return;
+	}
+
+	$is_active = static function () {
+		$context = wp_interactivity_get_context();
+		$element = wp_interactivity_get_element();
+		$active  = isset( $context['activeTabIndex'] ) ? (int) $context['activeTabIndex'] : 0;
+		$id      = isset( $element['attributes']['id'] ) ? (string) $element['attributes']['id'] : '';
+
+		if ( ! preg_match( '/-tab-(\d+)$/', $id, $match ) ) {
+			return false;
+		}
+		return (int) $match[1] === $active;
+	};
+
+	wp_interactivity_state(
+		'core/tabs',
+		array(
+			'isActiveTab'       => $is_active,
+			'tabIndexAttribute' => static function () use ( $is_active ) {
+				return $is_active() ? 0 : -1;
+			},
+		)
+	);
+}
+// Block themes render the template before wp_head, so register this early.
+add_action( 'wp', 'appcave_tabs_server_state' );

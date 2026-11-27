@@ -101,7 +101,7 @@ summary:focus-visible,
 }
 
 /* Primary (default) */
-.wp-block-button:not(.is-style-ghost):not(.is-style-ghost-small):not(.is-style-outline):not(.is-style-theme-toggle) > .wp-block-button__link,
+.wp-block-button:not(.is-style-ghost):not(.is-style-ghost-small):not(.is-style-ghost-large):not(.is-style-chip):not(.is-style-outline):not(.is-style-theme-toggle) > .wp-block-button__link,
 .wp-element-button:not(.wp-block-button__link) {
 	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 6px 16px color-mix(in srgb, var(--wp--preset--color--accent) 28%, transparent);
 }

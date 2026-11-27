@@ -28,6 +28,7 @@
 	--wp--preset--shadow--card: var(--wp--custom--dark--shadow-card);
 	--wp--preset--shadow--raised: var(--wp--custom--dark--shadow-raised);
 	--wp--custom--phone: var(--wp--custom--dark--phone);
+	--wp--custom--star: var(--wp--custom--dark--star);
 	color-scheme: dark;
 }
 
@@ -52,6 +53,7 @@
 		--wp--preset--shadow--card: var(--wp--custom--dark--shadow-card);
 		--wp--preset--shadow--raised: var(--wp--custom--dark--shadow-raised);
 		--wp--custom--phone: var(--wp--custom--dark--phone);
+		--wp--custom--star: var(--wp--custom--dark--star);
 		color-scheme: dark;
 	}
 }

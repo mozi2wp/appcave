@@ -1,8 +1,8 @@
 # Progress notes
 
 ## Current state
-- Phase: 3 (Core sections) — npm test 24/24 passed 2026-11-27 after the fixes below (landing page in light and dark, 320–1920px, axe clean, carousel, copy button, no-JS fallback). Block validation clean for all 14 section patterns. Browser check on the real site: no horizontal scroll, sections full width, hero spacing as designed. Still to report: composer lint result.
-- Next task: Phase 4 (Extra sections, design/Sections.dc.html) once lint is clean.
+- Phase: 4 (Extra sections) — built and checked in the browser 2026-11-27; waiting for the user's `composer lint`, `npm test` and git commit (this session had no shell on the PC).
+- Next task: if lint and tests pass, commit Phase 4, then Phase 5 (Download page, design/Download.dc.html).
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -20,7 +20,7 @@
 - Style variation partials (styles/colors, styles/typography) and block section styles: WP 6.6+.
 - Block Bindings API: WP 6.5+, editor UI and `block_bindings_supported_attributes_{$block_type}` filter improved in 6.9.
 - Core Accordion block: WP 6.9+ → use it for FAQ, troubleshooting and version history instead of raw Details blocks.
-- Core Tabs block: stable in WP 7.1+ (Tabs Menu, Tabs Menu Item, Tab Panels, Tab). Still to verify in Phase 4: does it degrade to stacked panels without JavaScript?
+- Core Tabs block: in WP 7.1 the blocks are core/tabs > core/tab-list (buttons) + core/tab-panels > core/tab-panel (checked 2026-11-27 on the local site). It does NOT degrade on its own: the server renders every panel hidden and no aria-selected until the view script runs. Fixed in the theme (Phase 4 notes).
 - Core Breadcrumbs block: WP 7.0+ → candidate for the download-page breadcrumb.
 - Core Icon block: WP 7.0+, icon-set registration API in 7.1 → candidate for feature icons.
 - WP 7.1 adds native hover/focus state styling in theme.json and responsive styles → may replace some custom CSS.
@@ -123,8 +123,46 @@
 ### Size note for Phase 8
 - Front-page theme CSS is now about 61 KB unminified (base, dark, frame and the block files), over the 40 KB budget in PLAN.md; carousel.js is about 10 KB, over the 8 KB JS budget with the toggle and copy scripts. Phase 8 should minify (or ship .min files) and re-measure.
 
+## Phase 4 notes (2026-11-27)
+- Source: design/Sections.dc.html, read in full. Theme version 0.4.0.
+- Patterns (category "App Landing"): hero-headline (A), download-banner (B), app-info (C), stats (D), logos (E), tabs (F), video (G), reviews (H), changelog (I), newsletter (J), alerts (K). Demo page pattern: sections-extra, "All extra sections (A to K)" (category "App Landing: full pages").
+- Test page on the local site: "Extra sections", slug extra-sections, template "Page without title", published (page ID 313). Content is the expanded patterns (real blocks). tests/sections.spec.js uses it; override with set SECTIONS_PAGE=/my-page/.
+- Section ids: top (A), get-app (B), info (C), explore (F), video (G), reviews (H), changelog (I), updates (J), notices (K). Stats and logos have no id (none in the design). The banner has no heading, so it is named by the Group block's aria-label ("Download Kitebox").
+- Block styles added: Tabs "Pill tabs"; Group "Timeline"; List "Changes (New, Improved, Fixed)", "Rating bars"; Image "App icon", "Video poster". Per-block CSS added: tabs.css, quote.css (enqueued with the other block files).
+- Icons added to assets/icons: tag, package, phone, building, calendar, grid, coin, globe, code, cpu, app-mark. The App icon image style inlines theme icons like Feature icon (same render filter), in the on-accent colour; any other image fills the tile.
+- New token: settings.custom.star (#B45309, dark #FBBF24), mapped in dark.css; used by stars and rating bars.
+- Tabs: core Tabs block. functions.php registers server-side derived state for the core/tabs store (isActiveTab, tabIndexAttribute) with wp_interactivity_state closures on the `wp` hook, so the first tab is selected and only its panel visible in the HTML. WordPress lists them under derivedStateClosures, so the browser keeps core's own getters. Without JavaScript tabs.css hides the tab buttons and shows every panel stacked. Verified in the browser: server HTML correct, click selects, arrows/Home/End move focus with wrap, Enter selects.
+- All 12 new patterns parse as valid blocks in the editor (checked with the editor's validator, 2026-11-27).
+- Browser check (built-in browser, 2026-11-27): 1280px light and dark, 390px and 320px: no horizontal scroll, every link/button at least 44px tall, one h1, every section named.
+
+### Deviations from the plan or design (and why)
+- Tabs follow core behaviour: arrow keys move focus and Enter/Space selects (manual activation). The design selects on arrow keys. Both are valid WAI-ARIA patterns; keeping core avoids a custom script.
+- Without JavaScript the tab buttons are hidden (they cannot work) and panels stack, each led by its h3.
+- App information is Groups with label/value paragraphs, not a <dl> (no core block outputs one), as with the hero facts in Phase 3.
+- Sample figures are bracketed ("[1M]+", "[4.6]", "Downloads [Your number]", "Based on [2,480] ratings") so nothing reads as real data (PLAN rule 6). Stars use whole stars (appcave-stars-1 to -5), as the design draws 4.6 as four stars. Rating bar lengths come from classes appcave-bar-0 to -100 in steps of 5.
+- Stars are drawn over the paragraph text ("Average [4.6] out of 5 stars"), which stays the accessible name (font-size 0), instead of role="img" + aria-label (a Paragraph block cannot carry those).
+- Video: the design's click-to-load poster is a script. The pattern ships an Image with the "Video poster" style (neutral dark poster, title in the caption) and says to replace it with a Video or Embed block; .appcave-video styles both. The poster is not a button and does nothing on click. The poster image cannot follow the accent colour.
+- Newsletter: the theme cannot process forms (WordPress.org rules). The pattern has a dashed slot for the newsletter plugin's form block; email inputs, labels, submit buttons and aria-invalid inside .appcave-news__form get the design's styles. Connecting a service (user decision) is for Phase 7 or a form plugin.
+- Alerts are static: no dismiss button (it needs a script; remove the block instead). Alert buttons are 44px ("Small"), not the design's 40px, to keep the 44px touch-target bar.
+- Logo slots read "Logo 01" etc.; the design's hidden "Partner logo" prefix was dropped (one visible label is enough).
+- Changelog timeline is a Group style, not a List style (list items cannot hold the h3 per release).
+- Review cards are article Groups with a Quote block; initials avatar is a paragraph.
+
+### Fixes to earlier phases found during Phase 4
+- FAQ and troubleshooting lists (.appcave-acc-list) started 31px left of their heading from about 1200px wide (margin-inline-start: 0 put them at the section padding, not the content edge). Now the start margin is max(0px, (100% - content size) / 2). The timeline uses the same rule.
+- Ghost large and Chip buttons got the primary button's accent shadow (base.css selector did not exclude them). Visible under "Previous versions" in the Phase 3 hero. Fixed.
+
+### How to run the Phase 4 checks
+1. The page "Extra sections" (/extra-sections/) must exist and be published (already done on the local site).
+2. composer lint, then npm test (tests/sections.spec.js is new).
+3. Compare tests/screenshots/sections-*.png with design/Sections.dc.html.
+
+### Notes for Phase 8
+- The Phase 1–3 icon and image SVGs each carry an embedded c2pa metadata block (about 8 KB per icon). Inline icons copy that into the page HTML. Strip the <metadata> element from those files before release. The Phase 4 icons are plain.
+
 ## Open issues
 - User to confirm the plugin name and slug.
+- Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.
 - Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ by hand before Phase 8.
 - `npm test` passes with Edge (2026-11-27, Phase 0 smoke test).
 - Phase 1 verified 2026-11-27: fonts copied and loading, `composer lint` clean (phpcs.xml.dist array syntax updated), `npm test` 6/6, screenshots at 390/1280 in light and dark reviewed against Main.dc.html.
