@@ -1,8 +1,8 @@
 # Progress notes
 
 ## Current state
-- Phase: 6 (Presets) — built and checked in the browser 2026-11-27; waiting for the user's font install (npm install, npm run fonts), `composer lint`, `npm test` and git commit (this session had no shell on the PC). Phase 5 was committed.
-- Next task: if fonts, lint and tests pass, commit Phase 6, then Phase 7 (Plugin). Phase 7 needs the plugin name and slug decided first.
+- Phase: 6 (Presets) — built and checked in the browser 2026-11-27. User ran npm run contrast and npm test: all passed. composer lint found 7 errors and 1 warning in inc/sections.php (docblock format, a parameter named $never, an inline if); fixed 2026-11-27, rendered markup unchanged. Waiting for the user's second composer lint and the git commit.
+- Next task: if lint is clean, commit Phase 6, then Phase 7 (Plugin). Phase 7 needs the plugin name and slug decided first.
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
