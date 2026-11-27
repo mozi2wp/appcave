@@ -116,3 +116,14 @@
 	text-align: end;
 	overflow-wrap: anywhere;
 }
+
+/* System requirements (Phase 6, design Game .req): three columns, so the
+   table scrolls later; the recommended column stands out. */
+.wp-block-table.is-style-app-table.appcave-req table {
+	min-width: 480px;
+}
+
+.wp-block-table.is-style-app-table.appcave-req tbody td:last-child {
+	color: var(--wp--preset--color--contrast);
+	font-weight: 600;
+}

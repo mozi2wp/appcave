@@ -1,0 +1,316 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Game",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#FFF7ED",
+					"name": "Base"
+				},
+				{
+					"slug": "surface",
+					"color": "#FFFFFF",
+					"name": "Surface"
+				},
+				{
+					"slug": "surface-2",
+					"color": "#FDEBD8",
+					"name": "Surface 2"
+				},
+				{
+					"slug": "contrast",
+					"color": "#1C1410",
+					"name": "Contrast"
+				},
+				{
+					"slug": "muted",
+					"color": "#6B4F3F",
+					"name": "Muted"
+				},
+				{
+					"slug": "border",
+					"color": "#A0826D",
+					"name": "Border"
+				},
+				{
+					"slug": "hairline",
+					"color": "#F2DCC6",
+					"name": "Hairline"
+				},
+				{
+					"slug": "accent",
+					"color": "#AE3C0C",
+					"name": "Accent"
+				},
+				{
+					"slug": "on-accent",
+					"color": "#FFFFFF",
+					"name": "On accent"
+				},
+				{
+					"slug": "accent-2",
+					"color": "#7C3AED",
+					"name": "Accent 2"
+				},
+				{
+					"slug": "accent-dark",
+					"color": "#FF8A3D",
+					"name": "Accent (dark mode)"
+				},
+				{
+					"slug": "on-accent-dark",
+					"color": "#1A0F05",
+					"name": "On accent (dark mode)"
+				},
+				{
+					"slug": "accent-2-dark",
+					"color": "#A78BFA",
+					"name": "Accent 2 (dark mode)"
+				},
+				{
+					"slug": "success",
+					"color": "#157F3D",
+					"name": "Success"
+				},
+				{
+					"slug": "warning",
+					"color": "#8F5200",
+					"name": "Warning"
+				},
+				{
+					"slug": "error",
+					"color": "#B42318",
+					"name": "Error"
+				},
+				{
+					"slug": "success-bg",
+					"color": "#E7F5EC",
+					"name": "Success background"
+				},
+				{
+					"slug": "warning-bg",
+					"color": "#FDF3E1",
+					"name": "Warning background"
+				},
+				{
+					"slug": "error-bg",
+					"color": "#FCEBEA",
+					"name": "Error background"
+				}
+			]
+		},
+		"shadow": {
+			"presets": [
+				{
+					"slug": "card",
+					"name": "Card",
+					"shadow": "0 2px 0 rgba(28,20,16,.06), 0 10px 28px rgba(194,65,12,.10)"
+				},
+				{
+					"slug": "raised",
+					"name": "Raised",
+					"shadow": "0 4px 0 rgba(28,20,16,.08), 0 28px 56px rgba(194,65,12,.18)"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Baloo 2",
+					"fontFamily": "\"Baloo 2\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Baloo 2",
+							"fontStyle": "normal",
+							"fontWeight": "400 800",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/baloo-2/baloo-2-latin-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Baloo 2",
+							"fontStyle": "normal",
+							"fontWeight": "400 800",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/baloo-2/baloo-2-latin-ext-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						}
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Nunito",
+					"fontFamily": "\"Nunito\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "200 1000",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-latin-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "200 1000",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-latin-ext-wght-normal.woff2"
+							],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						}
+					]
+				},
+				{
+					"slug": "mono",
+					"name": "Monospace",
+					"fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "x-small",
+					"size": "13px",
+					"name": "Extra small"
+				},
+				{
+					"slug": "small",
+					"size": "15px",
+					"name": "Small"
+				},
+				{
+					"slug": "medium",
+					"size": "16px",
+					"name": "Medium"
+				},
+				{
+					"slug": "large",
+					"size": "18px",
+					"name": "Large"
+				},
+				{
+					"slug": "x-large",
+					"size": "20px",
+					"name": "Extra large"
+				},
+				{
+					"slug": "xx-large",
+					"size": "31px",
+					"name": "Section heading"
+				},
+				{
+					"slug": "xxx-large",
+					"size": "44px",
+					"name": "Page heading"
+				}
+			]
+		},
+		"custom": {
+			"look": "game",
+			"colorMode": "dark",
+			"fontWeight": {
+				"heading": "800",
+				"button": "800",
+				"eyebrow": "800"
+			},
+			"radius": {
+				"button": "16px",
+				"card": "22px",
+				"panel": "28px",
+				"media": "28px",
+				"cta": "28px",
+				"icon": "20px",
+				"iconLarge": "20px",
+				"mark": "12px"
+			},
+			"pageHeading": {
+				"medium": "58px",
+				"wide": "66px"
+			},
+			"siteTitle": {
+				"size": "22px",
+				"weight": "800",
+				"markSize": "38px"
+			},
+			"phone": "#1C1410",
+			"button": {
+				"shadow": "0 4px 0 color-mix(in srgb, var(--wp--preset--color--accent) 55%, #000)",
+				"shadowActive": "0 1px 0 color-mix(in srgb, var(--wp--preset--color--accent) 55%, #000)",
+				"pressed": "translateY(3px)",
+				"ghostBorder": "2px",
+				"largeHeight": "58px",
+				"largePadding": "30px",
+				"largeSize": "18px"
+			},
+			"heroGlow": {
+				"oneBackground": "color-mix(in srgb, var(--wp--preset--color--accent-2) 22%, transparent)",
+				"oneInset": "6% 2% 2% 2%",
+				"oneRadius": "48px",
+				"oneTransform": "rotate(-4deg)",
+				"twoBackground": "color-mix(in srgb, var(--wp--preset--color--accent) 20%, transparent)",
+				"twoInset": "10% 6% 6% 6%",
+				"twoWidth": "auto",
+				"twoHeight": "auto",
+				"twoRadius": "48px",
+				"twoTransform": "rotate(5deg)"
+			},
+			"cta": {
+				"background": "linear-gradient(160deg, color-mix(in srgb, var(--wp--preset--color--accent-2) 16%, var(--wp--preset--color--surface)), var(--wp--preset--color--surface))"
+			},
+			"download": {
+				"title": "34px",
+				"panelTitle": "26px",
+				"sideTitle": "21px"
+			},
+			"dark": {
+				"base": "#120B1F",
+				"surface": "#1D1430",
+				"surface-2": "#2A1F42",
+				"contrast": "#FBF7FF",
+				"muted": "#C4B5DD",
+				"border": "#7D6E99",
+				"hairline": "#352A4D",
+				"success": "#4ADE80",
+				"warning": "#FBBF24",
+				"error": "#F87171",
+				"success-bg": "#132A20",
+				"warning-bg": "#2E2412",
+				"error-bg": "#2F1520",
+				"phone": "#05030A",
+				"star": "#FBBF24",
+				"shadow-card": "0 2px 0 rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35)",
+				"shadow-raised": "0 4px 0 rgba(0,0,0,.4), 0 28px 56px rgba(0,0,0,.5)"
+			}
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "800"
+				}
+			},
+			"button": {
+				"typography": {
+					"fontWeight": "800"
+				}
+			},
+			"h1": {
+				"typography": {
+					"lineHeight": "1.02"
+				}
+			}
+		}
+	}
+}

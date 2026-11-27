@@ -12,13 +12,38 @@
 	margin: 0;
 }
 
-/* Soft accent glow behind the phone (design hero). */
-.wp-block-image.is-style-phone-frame::before {
+/* Decorative shapes behind the phone (design hero). Each look draws its own
+   from tokens: Utility one soft glow, Game two tilted cards (second accent
+   and accent), Social a large and a small circle. */
+.wp-block-image.is-style-phone-frame::before,
+.wp-block-image.is-style-phone-frame::after {
 	content: "";
 	position: absolute;
-	inset: 8% 4% 4% 4%;
-	border-radius: 48px;
-	background: color-mix(in srgb, var(--wp--preset--color--accent) 12%, transparent);
+	max-width: 100%;
+	pointer-events: none;
+}
+
+.wp-block-image.is-style-phone-frame::before {
+	inset: var(--wp--custom--hero-glow--one-inset);
+	width: var(--wp--custom--hero-glow--one-width);
+	height: var(--wp--custom--hero-glow--one-height);
+	border-radius: var(--wp--custom--hero-glow--one-radius);
+	background: var(--wp--custom--hero-glow--one-background);
+	transform: var(--wp--custom--hero-glow--one-transform);
+}
+
+.wp-block-image.is-style-phone-frame::after {
+	inset: var(--wp--custom--hero-glow--two-inset);
+	width: var(--wp--custom--hero-glow--two-width);
+	height: var(--wp--custom--hero-glow--two-height);
+	border-radius: var(--wp--custom--hero-glow--two-radius);
+	background: var(--wp--custom--hero-glow--two-background);
+	transform: var(--wp--custom--hero-glow--two-transform);
+}
+
+/* The phone sits above the second shape. */
+.wp-block-image.is-style-phone-frame img {
+	z-index: 1;
 }
 
 .wp-block-image.is-style-phone-frame img {
@@ -81,7 +106,7 @@
 	width: 48px;
 	height: 48px;
 	margin: 0;
-	border-radius: 14px;
+	border-radius: var(--wp--custom--radius--feature-icon);
 	background: color-mix(in srgb, var(--wp--preset--color--accent) 13%, transparent);
 	color: var(--wp--preset--color--accent);
 }
@@ -98,7 +123,7 @@
 .is-style-link-card .wp-block-image.is-style-feature-icon {
 	width: 44px;
 	height: 44px;
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--feature-icon-small);
 }
 
 .appcave-icon-item .wp-block-image.is-style-feature-icon svg,
@@ -121,7 +146,7 @@
 	height: 56px;
 	margin: 0;
 	overflow: hidden;
-	border-radius: 16px;
+	border-radius: var(--wp--custom--radius--icon);
 	background: var(--wp--preset--color--accent);
 	color: var(--wp--preset--color--on-accent);
 }

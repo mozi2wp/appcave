@@ -1,0 +1,106 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Utility: Teal",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#F6F6F8",
+					"name": "Base"
+				},
+				{
+					"slug": "surface",
+					"color": "#FFFFFF",
+					"name": "Surface"
+				},
+				{
+					"slug": "surface-2",
+					"color": "#EEEFF3",
+					"name": "Surface 2"
+				},
+				{
+					"slug": "contrast",
+					"color": "#15161B",
+					"name": "Contrast"
+				},
+				{
+					"slug": "muted",
+					"color": "#565B68",
+					"name": "Muted"
+				},
+				{
+					"slug": "border",
+					"color": "#898E9B",
+					"name": "Border"
+				},
+				{
+					"slug": "hairline",
+					"color": "#E3E4E9",
+					"name": "Hairline"
+				},
+				{
+					"slug": "accent",
+					"color": "#0F7068",
+					"name": "Accent"
+				},
+				{
+					"slug": "on-accent",
+					"color": "#FFFFFF",
+					"name": "On accent"
+				},
+				{
+					"slug": "accent-2",
+					"color": "#0F7068",
+					"name": "Accent 2"
+				},
+				{
+					"slug": "accent-dark",
+					"color": "#5EEAD4",
+					"name": "Accent (dark mode)"
+				},
+				{
+					"slug": "on-accent-dark",
+					"color": "#0F1014",
+					"name": "On accent (dark mode)"
+				},
+				{
+					"slug": "accent-2-dark",
+					"color": "#5EEAD4",
+					"name": "Accent 2 (dark mode)"
+				},
+				{
+					"slug": "success",
+					"color": "#157F3D",
+					"name": "Success"
+				},
+				{
+					"slug": "warning",
+					"color": "#8F5200",
+					"name": "Warning"
+				},
+				{
+					"slug": "error",
+					"color": "#B42318",
+					"name": "Error"
+				},
+				{
+					"slug": "success-bg",
+					"color": "#E7F5EC",
+					"name": "Success background"
+				},
+				{
+					"slug": "warning-bg",
+					"color": "#FDF3E1",
+					"name": "Warning background"
+				},
+				{
+					"slug": "error-bg",
+					"color": "#FCEBEA",
+					"name": "Error background"
+				}
+			]
+		}
+	}
+}

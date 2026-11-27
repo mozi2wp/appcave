@@ -6,9 +6,9 @@
 
 /* Large primary: hero and final call to action. */
 .wp-block-button.is-style-large > .wp-block-button__link {
-	min-height: 56px;
-	padding-inline: 28px;
-	font-size: 17px;
+	min-height: var(--wp--custom--button--large-height);
+	padding-inline: var(--wp--custom--button--large-padding);
+	font-size: var(--wp--custom--button--large-size);
 }
 
 .wp-block-button.is-style-large.appcave-icon-download > .wp-block-button__link::before {
@@ -18,10 +18,11 @@
 
 /* Ghost large: transparent with a border, 56px tall. */
 .wp-block-button.is-style-ghost-large > .wp-block-button__link {
-	min-height: 56px;
+	min-height: var(--wp--custom--button--large-height);
 	background: transparent;
 	color: var(--wp--preset--color--contrast);
 	border-color: var(--wp--preset--color--border);
+	border-width: var(--wp--custom--button--ghost-border);
 	box-shadow: none;
 }
 

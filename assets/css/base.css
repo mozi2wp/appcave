@@ -17,13 +17,13 @@ html:root {
 		--wp--custom--gutter: 32px;
 		--wp--preset--spacing--70: 96px;
 		--wp--preset--font-size--xx-large: 39px;
-		--wp--preset--font-size--xxx-large: 49px;
+		--wp--preset--font-size--xxx-large: var(--wp--custom--page-heading--medium);
 	}
 }
 
 @media (min-width: 1280px) {
 	html:root {
-		--wp--preset--font-size--xxx-large: 56px;
+		--wp--preset--font-size--xxx-large: var(--wp--custom--page-heading--wide);
 	}
 }
 
@@ -97,13 +97,19 @@ summary:focus-visible,
 
 .wp-element-button:active,
 .wp-block-button__link:active {
-	transform: translateY(1px) scale(0.99);
+	transform: var(--wp--custom--button--pressed);
 }
 
 /* Primary (default) */
 .wp-block-button:not(.is-style-ghost):not(.is-style-ghost-small):not(.is-style-ghost-large):not(.is-style-chip):not(.is-style-outline):not(.is-style-theme-toggle) > .wp-block-button__link,
 .wp-element-button:not(.wp-block-button__link) {
-	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 6px 16px color-mix(in srgb, var(--wp--preset--color--accent) 28%, transparent);
+	box-shadow: var(--wp--custom--button--shadow);
+}
+
+/* Each look sets its own primary shadow and pressed state (Game: chunky "pressable" buttons). */
+.wp-block-button:not(.is-style-ghost):not(.is-style-ghost-small):not(.is-style-ghost-large):not(.is-style-chip):not(.is-style-outline):not(.is-style-theme-toggle) > .wp-block-button__link:active,
+.wp-element-button:not(.wp-block-button__link):active {
+	box-shadow: var(--wp--custom--button--shadow-active);
 }
 
 /* Ghost (and Ghost small) */
@@ -112,6 +118,7 @@ summary:focus-visible,
 	background: transparent;
 	color: var(--wp--preset--color--contrast);
 	border-color: var(--wp--preset--color--border);
+	border-width: var(--wp--custom--button--ghost-border);
 	box-shadow: none;
 }
 

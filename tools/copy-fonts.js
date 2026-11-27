@@ -8,7 +8,10 @@ const root = path.join( __dirname, '..' );
 const families = [
 	{ pkg: '@fontsource-variable/plus-jakarta-sans', id: 'plus-jakarta-sans' },
 	{ pkg: '@fontsource-variable/inter', id: 'inter' },
-	// Phase 6 adds: baloo-2, nunito, outfit, dm-sans.
+	{ pkg: '@fontsource-variable/baloo-2', id: 'baloo-2' },
+	{ pkg: '@fontsource-variable/nunito', id: 'nunito' },
+	{ pkg: '@fontsource-variable/outfit', id: 'outfit' },
+	{ pkg: '@fontsource-variable/dm-sans', id: 'dm-sans' },
 ];
 const subsets = [ 'latin', 'latin-ext' ];
 

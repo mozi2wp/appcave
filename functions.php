@@ -12,6 +12,9 @@
  * app icon and video poster; core Tabs server state and no-JavaScript fallback.
  * Phase 5 (download page): block styles for panels, vertical steps, link
  * lists, details tables and the full-width download button; breadcrumb styles.
+ * Phase 6 (presets): Game and Social style variations, colour palettes and
+ * font pairs under styles/; shared section builders in inc/sections.php;
+ * preload of the active look's heading font.
  *
  * @package AppCave
  */
@@ -19,6 +22,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once get_template_directory() . '/inc/sections.php';
 
 /**
  * Theme version, used to bust asset caches.
@@ -79,13 +84,52 @@ function appcave_head_early() {
 	$script = "(function(d){var r=d.documentElement,m;try{m=localStorage.getItem('appcave-color-mode');}catch(e){}if(m==='light'||m==='dark'){r.setAttribute('data-theme',m);}r.classList.add('appcave-js');})(document);";
 	wp_print_inline_script_tag( $script, array( 'id' => 'appcave-color-mode' ) );
 
-	$font = '/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-wght-normal.woff2';
-	if ( file_exists( get_template_directory() . $font ) ) {
+	$font = appcave_heading_font_url();
+	if ( '' !== $font ) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-			esc_url( get_template_directory_uri() . $font )
+			esc_url( $font )
 		);
 	}
+}
+
+/**
+ * URL of the active look's heading font (latin subset), for preloading.
+ *
+ * Reads the "display" font family from the merged global settings, so a style
+ * variation or font pair chosen in the Site Editor is followed. Only theme
+ * files that exist are returned; fonts from the Font Library are left alone.
+ *
+ * @return string URL, or '' when there is nothing to preload.
+ */
+function appcave_heading_font_url() {
+	$families = wp_get_global_settings( array( 'typography', 'fontFamilies' ) );
+	if ( ! is_array( $families ) ) {
+		return '';
+	}
+
+	// Later origins win: a user choice (custom) over the theme's own.
+	foreach ( array( 'custom', 'theme' ) as $origin ) {
+		if ( empty( $families[ $origin ] ) || ! is_array( $families[ $origin ] ) ) {
+			continue;
+		}
+		foreach ( $families[ $origin ] as $family ) {
+			if ( ! isset( $family['slug'] ) || 'display' !== $family['slug'] ) {
+				continue;
+			}
+			if ( empty( $family['fontFace'][0]['src'] ) ) {
+				return '';
+			}
+			$src = (array) $family['fontFace'][0]['src'];
+			$src = (string) reset( $src );
+			if ( 0 !== strpos( $src, 'file:./' ) ) {
+				return '';
+			}
+			$file = substr( $src, strlen( 'file:./' ) );
+			return file_exists( get_theme_file_path( $file ) ) ? get_theme_file_uri( $file ) : '';
+		}
+	}
+	return '';
 }
 add_action( 'wp_head', 'appcave_head_early', 1 );
 

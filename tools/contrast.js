@@ -1,15 +1,19 @@
 // Dev tool: WCAG 2.2 contrast check for every look x accent x mode.
 // Run: npm run contrast   (exit code 1 when any pair fails)
 //
-// Looks:   theme.json (Utility) + styles/*.json (Phase 6).
-// Accents: styles/colors/*.json when present, otherwise the look's own accent.
-//          Add --design-accents to try the four pairs from the design's tweak panel.
-// Modes:   light = settings.color.palette, dark = settings.custom.dark.
+// Looks:    theme.json (Utility) + styles/game.json, styles/social.json.
+// Palettes: styles/colors/{look}-{accent}.json, checked with their own look
+//           (3 looks x 4 accents x light/dark = 24 combinations).
+//           Add --all to also check every palette with every look's dark neutrals.
+//           Add --design to check the artboards' original accent values instead.
+// Modes:    light = the palette; dark = the look's settings.custom.dark neutrals
+//           plus the palette's accent-dark, on-accent-dark and accent-2-dark.
 const fs = require( 'fs' );
 const path = require( 'path' );
 
 const root = path.join( __dirname, '..' );
 const readJson = ( f ) => JSON.parse( fs.readFileSync( f, 'utf8' ) );
+const args = process.argv.slice( 2 );
 
 // ── Colour maths ────────────────────────────────────────────────
 const hex = ( h ) => {
@@ -33,53 +37,45 @@ const mix = ( a, b, p ) => a.map( ( v, i ) => Math.round( v * p + b[ i ] * ( 1 -
 // color-mix(in srgb, a p%, transparent) painted over bg.
 const tint = ( a, p, bg ) => mix( a, bg, p );
 
-// ── Load looks and accents ──────────────────────────────────────
-const deepMerge = ( a, b ) => {
-	if ( Array.isArray( b ) || typeof b !== 'object' || b === null ) return b;
-	const out = { ...a };
-	for ( const k of Object.keys( b ) ) out[ k ] = k in ( a || {} ) ? deepMerge( a[ k ], b[ k ] ) : b[ k ];
-	return out;
-};
-const paletteMap = ( list, base = {} ) => {
-	const m = { ...base };
+// ── Load looks and palettes ─────────────────────────────────────
+const paletteMap = ( list ) => {
+	const m = {};
 	( list || [] ).forEach( ( c ) => ( m[ c.slug ] = c.color ) );
 	return m;
 };
 
 const theme = readJson( path.join( root, 'theme.json' ) );
-const looks = [ { name: 'utility', json: theme } ];
+const looks = { utility: { light: paletteMap( theme.settings.color.palette ), dark: theme.settings.custom.dark } };
 const stylesDir = path.join( root, 'styles' );
-if ( fs.existsSync( stylesDir ) ) {
-	for ( const f of fs.readdirSync( stylesDir ) ) {
-		if ( ! f.endsWith( '.json' ) ) continue;
-		const v = readJson( path.join( stylesDir, f ) );
-		if ( v.blockTypes ) continue; // block style partials, not looks
-		looks.push( { name: f.replace( '.json', '' ), json: deepMerge( theme, v ) } );
-	}
+for ( const f of fs.readdirSync( stylesDir ) ) {
+	if ( ! f.endsWith( '.json' ) ) continue;
+	const v = readJson( path.join( stylesDir, f ) );
+	if ( v.blockTypes ) continue; // block style partials, not looks
+	looks[ f.replace( '.json', '' ) ] = {
+		light: paletteMap( v.settings.color.palette ),
+		dark: { ...theme.settings.custom.dark, ...v.settings.custom.dark },
+	};
 }
 
-let accents = [];
+// Design accent values, for --design (the artboards' tweak panels).
+const DESIGN = {
+	'utility-indigo': [ '#4338CA', '#A5A0FF' ], 'utility-teal': [ '#0F766E', '#5EEAD4' ], 'utility-rose': [ '#B4235A', '#F9A8D4' ], 'utility-orange': [ '#C2410C', '#FDBA74' ],
+	'game-orange': [ '#C2410C', '#FF8A3D' ], 'game-violet': [ '#7C3AED', '#A78BFA' ], 'game-teal': [ '#0F766E', '#5EEAD4' ], 'game-red': [ '#BE123C', '#FB7185' ],
+	'social-teal': [ '#0F766E', '#5EEAD4' ], 'social-indigo': [ '#4338CA', '#A5A0FF' ], 'social-rose': [ '#B4235A', '#F9A8D4' ], 'social-orange': [ '#C2410C', '#FDBA74' ],
+};
+
+const palettes = [];
 const colorsDir = path.join( stylesDir, 'colors' );
-if ( fs.existsSync( colorsDir ) ) {
-	for ( const f of fs.readdirSync( colorsDir ) ) {
-		if ( ! f.endsWith( '.json' ) ) continue;
-		const v = readJson( path.join( colorsDir, f ) );
-		const light = paletteMap( v.settings?.color?.palette );
-		const dark = v.settings?.custom?.dark || {};
-		accents.push( { name: f.replace( '.json', '' ), light, dark } );
+for ( const f of fs.readdirSync( colorsDir ).sort() ) {
+	if ( ! f.endsWith( '.json' ) ) continue;
+	const name = f.replace( '.json', '' );
+	const map = paletteMap( readJson( path.join( colorsDir, f ) ).settings.color.palette );
+	if ( args.includes( '--design' ) && DESIGN[ name ] ) {
+		const same2 = map[ 'accent-2' ] === map.accent;
+		[ map.accent, map[ 'accent-dark' ] ] = DESIGN[ name ];
+		if ( same2 ) [ map[ 'accent-2' ], map[ 'accent-2-dark' ] ] = DESIGN[ name ];
 	}
-}
-if ( ! accents.length && process.argv.includes( '--design-accents' ) ) {
-	// Pairs offered in the design's tweak panel (PLAN.md, "Design tokens").
-	accents = [
-		[ 'indigo', '#4338CA', '#A5A0FF' ],
-		[ 'teal', '#0F766E', '#5EEAD4' ],
-		[ 'rose', '#B4235A', '#F9A8D4' ],
-		[ 'orange', '#C2410C', '#FDBA74' ],
-	].map( ( [ name, l, d ] ) => ( { name, light: { accent: l }, dark: { accent: d } } ) );
-}
-if ( ! accents.length ) {
-	accents = [ { name: 'default', light: {}, dark: {} } ];
+	palettes.push( { name, look: name.split( '-' )[ 0 ], map } );
 }
 
 // ── Pairs to check ──────────────────────────────────────────────
@@ -109,22 +105,42 @@ const pairs = [
 	[ 'focus ring on base (UI)', 'accent', 'base', UI ],
 	[ 'focus ring on surface (UI)', 'accent', 'surface', UI ],
 	[ 'focus ring on surface-2 (UI)', 'accent', 'surface-2', UI ],
+	// Second accent: callout note (Game .wifi, Social .invite) is 10-16% accent-2 over surface.
+	[ 'text on accent-2 callout', 'contrast', ( c ) => tint( c[ 'accent-2' ], 0.16, c.surface ), TEXT ],
+	[ 'text on accent-2 CTA tint', 'contrast', ( c ) => tint( c[ 'accent-2' ], 0.16, c.surface ), TEXT ],
+	// Game pressable button: the 4px ledge under the button is decorative, not checked.
 ];
 
 // ── Run ─────────────────────────────────────────────────────────
+const colourMap = ( obj ) => {
+	const m = {};
+	for ( const [ k, v ] of Object.entries( obj ) ) {
+		if ( typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test( v ) ) m[ k ] = hex( v );
+	}
+	return m;
+};
+
 let fails = 0;
 let checks = 0;
-for ( const look of looks ) {
-	const light = paletteMap( look.json.settings.color.palette );
-	const dark = { ...light, ...( look.json.settings.custom?.dark || {} ) };
-	for ( const acc of accents ) {
-		for ( const [ mode, base, over ] of [ [ 'light', light, acc.light ], [ 'dark', dark, acc.dark ] ] ) {
-			const map = {};
-			for ( const [ k, v ] of Object.entries( { ...base, ...over } ) ) {
-				if ( typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test( v ) ) map[ k ] = hex( v );
-			}
-			const combo = `${ look.name } / ${ acc.name } / ${ mode }`;
+let combos = 0;
+for ( const pal of palettes ) {
+	const lookNames = args.includes( '--all' ) ? Object.keys( looks ) : [ pal.look ];
+	for ( const lookName of lookNames ) {
+		const look = looks[ lookName ];
+		if ( ! look ) continue;
+		const light = pal.map;
+		const dark = {
+			...light,
+			...look.dark,
+			accent: light[ 'accent-dark' ],
+			'on-accent': light[ 'on-accent-dark' ],
+			'accent-2': light[ 'accent-2-dark' ],
+		};
+		for ( const [ mode, values ] of [ [ 'light', light ], [ 'dark', dark ] ] ) {
+			const map = colourMap( values );
+			const combo = `${ lookName } / ${ pal.name } / ${ mode }`;
 			const bad = [];
+			combos++;
 			for ( const [ label, fg, bg, min ] of pairs ) {
 				const f = typeof fg === 'function' ? fg( map ) : map[ fg ];
 				const b = typeof bg === 'function' ? bg( map ) : map[ bg ];
@@ -139,5 +155,5 @@ for ( const look of looks ) {
 		}
 	}
 }
-console.log( `\n${ checks } checks, ${ fails } failures, ${ looks.length } look(s) x ${ accents.length } accent(s) x 2 modes` );
+console.log( `\n${ checks } checks, ${ fails } failures, ${ combos } combinations` );
 process.exit( fails ? 1 : 0 );

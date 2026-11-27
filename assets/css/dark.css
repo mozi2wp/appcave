@@ -2,8 +2,10 @@
  * AppCave dark mode.
  *
  * theme.json has no dark concept, so the colour presets are swapped here.
- * Dark values come from settings.custom.dark in theme.json (and in each style
- * variation), so every look and accent keeps a matching dark partner.
+ * Dark neutrals come from settings.custom.dark in theme.json (and in each style
+ * variation). The accent colours have their dark partners in the palette
+ * itself (accent-dark, on-accent-dark, accent-2-dark), so every colour palette
+ * under styles/colors/ carries its own dark mode and stays editable.
  *
  * data-theme on <html>: "light", "dark" or "auto" (follows the system).
  */
@@ -16,9 +18,9 @@
 	--wp--preset--color--muted: var(--wp--custom--dark--muted);
 	--wp--preset--color--border: var(--wp--custom--dark--border);
 	--wp--preset--color--hairline: var(--wp--custom--dark--hairline);
-	--wp--preset--color--accent: var(--wp--custom--dark--accent);
-	--wp--preset--color--on-accent: var(--wp--custom--dark--on-accent);
-	--wp--preset--color--accent-2: var(--wp--custom--dark--accent-2);
+	--wp--preset--color--accent: var(--wp--preset--color--accent-dark);
+	--wp--preset--color--on-accent: var(--wp--preset--color--on-accent-dark);
+	--wp--preset--color--accent-2: var(--wp--preset--color--accent-2-dark);
 	--wp--preset--color--success: var(--wp--custom--dark--success);
 	--wp--preset--color--warning: var(--wp--custom--dark--warning);
 	--wp--preset--color--error: var(--wp--custom--dark--error);
@@ -41,9 +43,9 @@
 		--wp--preset--color--muted: var(--wp--custom--dark--muted);
 		--wp--preset--color--border: var(--wp--custom--dark--border);
 		--wp--preset--color--hairline: var(--wp--custom--dark--hairline);
-		--wp--preset--color--accent: var(--wp--custom--dark--accent);
-		--wp--preset--color--on-accent: var(--wp--custom--dark--on-accent);
-		--wp--preset--color--accent-2: var(--wp--custom--dark--accent-2);
+		--wp--preset--color--accent: var(--wp--preset--color--accent-dark);
+		--wp--preset--color--on-accent: var(--wp--preset--color--on-accent-dark);
+		--wp--preset--color--accent-2: var(--wp--preset--color--accent-2-dark);
 		--wp--preset--color--success: var(--wp--custom--dark--success);
 		--wp--preset--color--warning: var(--wp--custom--dark--warning);
 		--wp--preset--color--error: var(--wp--custom--dark--error);

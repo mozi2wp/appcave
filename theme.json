@@ -23,6 +23,9 @@
 				{ "slug": "accent", "color": "#4338CA", "name": "Accent" },
 				{ "slug": "on-accent", "color": "#FFFFFF", "name": "On accent" },
 				{ "slug": "accent-2", "color": "#4338CA", "name": "Accent 2" },
+				{ "slug": "accent-dark", "color": "#A5A0FF", "name": "Accent (dark mode)" },
+				{ "slug": "on-accent-dark", "color": "#0F1014", "name": "On accent (dark mode)" },
+				{ "slug": "accent-2-dark", "color": "#A5A0FF", "name": "Accent 2 (dark mode)" },
 				{ "slug": "success", "color": "#157F3D", "name": "Success" },
 				{ "slug": "warning", "color": "#8F5200", "name": "Warning" },
 				{ "slug": "error", "color": "#B42318", "name": "Error" },
@@ -119,6 +122,7 @@
 			]
 		},
 		"custom": {
+			"look": "utility",
 			"colorMode": "auto",
 			"gutter": "16px",
 			"lineHeight": {
@@ -129,15 +133,62 @@
 			"fontWeight": {
 				"heading": "700",
 				"button": "600",
-				"label": "600"
+				"label": "600",
+				"eyebrow": "600"
 			},
 			"radius": {
 				"button": "999px",
 				"card": "16px",
+				"panel": "20px",
 				"small": "10px",
 				"media": "24px",
 				"cta": "28px",
+				"icon": "16px",
+				"iconLarge": "18px",
+				"featureIcon": "14px",
+				"featureIconSmall": "12px",
+				"mark": "10px",
 				"focus": "6px"
+			},
+			"pageHeading": {
+				"medium": "49px",
+				"wide": "56px"
+			},
+			"siteTitle": {
+				"size": "19px",
+				"weight": "700",
+				"markSize": "36px"
+			},
+			"button": {
+				"shadow": "0 1px 0 rgba(255,255,255,.15) inset, 0 6px 16px color-mix(in srgb, var(--wp--preset--color--accent) 28%, transparent)",
+				"shadowActive": "0 1px 0 rgba(255,255,255,.15) inset, 0 6px 16px color-mix(in srgb, var(--wp--preset--color--accent) 28%, transparent)",
+				"pressed": "translateY(1px) scale(0.99)",
+				"ghostBorder": "1.5px",
+				"largeHeight": "56px",
+				"largePadding": "28px",
+				"largeSize": "17px"
+			},
+			"heroGlow": {
+				"oneBackground": "color-mix(in srgb, var(--wp--preset--color--accent) 12%, transparent)",
+				"oneInset": "8% 4% 4% 4%",
+				"oneWidth": "auto",
+				"oneHeight": "auto",
+				"oneRadius": "48px",
+				"oneTransform": "none",
+				"twoBackground": "transparent",
+				"twoInset": "auto",
+				"twoWidth": "0px",
+				"twoHeight": "0px",
+				"twoRadius": "0px",
+				"twoTransform": "none"
+			},
+			"cta": {
+				"background": "var(--wp--preset--color--surface)"
+			},
+			"download": {
+				"title": "31px",
+				"panelTitle": "25px",
+				"sideTitle": "20px"
 			},
 			"phone": "#15161B",
 			"star": "#B45309",
@@ -150,9 +201,6 @@
 				"muted": "#A4A9B6",
 				"border": "#6E7380",
 				"hairline": "#2A2C34",
-				"accent": "#A5A0FF",
-				"on-accent": "#0F1014",
-				"accent-2": "#A5A0FF",
 				"success": "#4ADE80",
 				"warning": "#FBBF24",
 				"error": "#F87171",
