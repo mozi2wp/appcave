@@ -19,3 +19,8 @@ CLAUDE.md
 RUNBOOK.md
 tools
 *.zip
+lint.txt
+dist
+.claude
+.vscode
+.DS_Store

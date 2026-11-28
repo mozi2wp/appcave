@@ -6,3 +6,4 @@ vendor/
 test-results/
 playwright-report/
 tests/screenshots/
+dist/

@@ -1,0 +1,91 @@
+=== AppCave ===
+Contributors: mozi2wp
+Requires at least: 7.1
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A block theme for one-app landing and download pages, with three looks, four accent colours, and light, dark and automatic modes.
+
+== Description ==
+
+AppCave is a block theme for a site about one Android app that has no website of its own. It gives you a landing page and a download page, built entirely from patterns you can edit in the Site Editor.
+
+* Three looks, chosen under Appearance > Editor > Styles: Utility (the default), Game and Social. Each look has its own fonts, shapes and colours, and offers four accent colours.
+* Light, dark and automatic colour modes. Visitors switch with the button in the header; their choice is remembered in their browser only.
+* About 35 section patterns in the "App Landing" category: hero with phone mockup, features, screenshots carousel, install steps, compatibility, version history, safety and permissions, FAQ, troubleshooting, reviews, stats, logo strip, tabs, video, changelog, newsletter slot, alerts, final call to action and more.
+* Six full-page patterns in "App Landing: full pages": a landing page and a download page for each look.
+* A "Download page" template with breadcrumbs, a download card, after-download steps, the official SHA-256 checksum with a copy button, file details and a help card.
+* Built for accessibility: skip link, visible focus ring, labelled landmarks and sections, keyboard-operable carousel and tabs, reduced-motion support, and contrast checked in every look, accent and mode.
+* Fast: no jQuery, no framework, fonts hosted in the theme, scripts and section styles load only on pages that use them.
+
+All demo text, numbers and reviews are placeholders in [brackets]. Replace them with your own.
+
+= The AppCave Kit plugin (optional) =
+
+The theme works fully on its own. The free AppCave Kit plugin, from the WordPress.org plugin directory, adds app data you enter once (versions, file sizes, checksums), a version picker, a version history table, a checksum checker and structured data for search engines. When it is active, the theme's patterns use it automatically.
+
+= Files you host =
+
+AppCave only lays out pages. You are responsible for the app files you offer for download, for having the right to distribute them, and for the accuracy of the checksums and details you publish.
+
+= Privacy =
+
+AppCave does not collect, store or send any personal data, and it makes no requests to other sites. The light/dark choice is saved in the visitor's own browser (localStorage key "appcave-color-mode") and never leaves it. The newsletter pattern is an empty slot: if you place a form plugin's block in it, that plugin's privacy terms apply.
+
+== Installation ==
+
+1. In your admin, go to Appearance > Themes > Add New Theme, search for "AppCave", then install and activate it.
+2. Go to Settings > Reading and set "Your homepage displays" to "A static page". Create a page for it.
+3. Edit that page, open the block inserter > Patterns > "App Landing: full pages", and insert "Landing page: Utility (Kitebox)" (or the Game or Social one).
+4. Create a page with the slug "download", choose the "Download page" template, and insert one of the download page patterns.
+5. Replace the demo app name, text, screenshots and links with your own.
+
+== Frequently Asked Questions ==
+
+= How do I switch to the Game or Social look? =
+
+Appearance > Editor > Styles > Browse styles. Choose a look, then an accent colour palette for that look.
+
+= Can I offer iOS or desktop downloads? =
+
+Version 1 is designed for Android APK files. You can link any file from the download buttons, but the copy and layout assume an Android app.
+
+= Does the theme process the newsletter form? =
+
+No. Themes on WordPress.org may not process forms. Add the form block of a newsletter or form plugin to the newsletter section's slot.
+
+= Why does the download button lead to a missing file? =
+
+The demo links to a placeholder address. Select the button in the editor and set the link to your APK file, or install AppCave Kit and enter your versions there.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First release.
+
+== Resources ==
+
+AppCave WordPress Theme, Copyright 2026 Mozi2WP.
+AppCave is distributed under the terms of the GNU GPL v2 or later.
+
+Fonts (all SIL Open Font License 1.1, https://openfontlicense.org/; each font folder holds its OFL.txt):
+* Plus Jakarta Sans, Copyright 2020 The Plus Jakarta Sans Project Authors, OFL 1.1, https://github.com/tokotype/PlusJakartaSans
+* Inter, Copyright 2016 The Inter Project Authors, OFL 1.1, https://github.com/rsms/inter
+* Baloo 2, Copyright 2019 The Baloo 2 Project Authors, OFL 1.1, https://github.com/EkType/Baloo2
+* Nunito, Copyright 2014 The Nunito Project Authors, OFL 1.1, https://github.com/googlefonts/nunito
+* Outfit, Copyright 2021 The Outfit Project Authors, OFL 1.1, https://github.com/Outfitio/Outfit-Fonts
+* DM Sans, Copyright 2014 The DM Sans Project Authors, OFL 1.1, https://github.com/googlefonts/dm-fonts
+
+Icons:
+* assets/icons/*.svg and the sun and moon icons in functions.php: line icons drawn for AppCave in the style of Lucide; several shapes follow Lucide icons. Lucide, Copyright Lucide Contributors, ISC License, https://lucide.dev/license (portions Copyright 2013-2022 Cole Bemis, Feather, MIT License, https://github.com/feathericons/feather).
+
+Images:
+* assets/images/*.svg (placeholder screenshots, hero screen, video poster, media placeholder): Copyright 2026 Mozi2WP, GPLv2 or later, drawn for this theme.
+* screenshot.png: Copyright 2026 Mozi2WP, GPLv2 or later, a capture of this theme's own demo page.

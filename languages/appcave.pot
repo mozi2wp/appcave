@@ -1,0 +1,3333 @@
+# Copyright (C) 2026 Mozi2WP
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AppCave 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T04:27:07+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: AppCave tools/make-pot.php\n"
+"X-Domain: appcave\n"
+
+#: functions.php:204
+msgid "Pause automatic sliding"
+msgstr ""
+
+#: functions.php:205
+msgid "Start automatic sliding"
+msgstr ""
+
+#: functions.php:206
+msgid "Previous screenshots"
+msgstr ""
+
+#: functions.php:207
+msgid "Next screenshots"
+msgstr ""
+
+#: functions.php:208
+msgid "Choose screenshot position"
+msgstr ""
+
+#. translators: 1: first visible slide, 2: last visible slide, 3: total slides.
+#: functions.php:210
+#, php-format
+msgid "Show screenshots %1$s to %2$s of %3$s"
+msgstr ""
+
+#. translators: 1: slide number, 2: total slides.
+#: functions.php:212
+#, php-format
+msgid "Show screenshot %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: first visible slide, 2: last visible slide, 3: total slides.
+#: functions.php:214
+#, php-format
+msgid "Showing screenshots %1$s to %2$s of %3$s"
+msgstr ""
+
+#. translators: 1: slide number, 2: total slides.
+#: functions.php:216
+#, php-format
+msgid "Showing screenshot %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: slide number, 2: total slides.
+#: functions.php:218
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: functions.php:238
+msgid "Copied"
+msgstr ""
+
+#: functions.php:239
+msgid "Checksum copied to clipboard"
+msgstr ""
+
+#: functions.php:240
+msgid "Could not copy. Select the code and copy it by hand."
+msgstr ""
+
+#: functions.php:250 functions.php:498
+msgid "Switch to dark theme"
+msgstr ""
+
+#: functions.php:251
+msgid "Switch to light theme"
+msgstr ""
+
+#: functions.php:267
+msgid "Ghost"
+msgstr ""
+
+#: functions.php:274
+msgid "Small"
+msgstr ""
+
+#: functions.php:281
+msgid "Ghost small"
+msgstr ""
+
+#: functions.php:288
+msgid "Light/dark toggle"
+msgstr ""
+
+#: functions.php:295
+msgid "Card"
+msgstr ""
+
+#: functions.php:302
+msgid "With app mark"
+msgstr ""
+
+#: functions.php:310
+msgid "Large"
+msgstr ""
+
+#: functions.php:311
+msgid "Ghost large"
+msgstr ""
+
+#: functions.php:312
+msgid "Chip"
+msgstr ""
+
+#: functions.php:313
+msgid "Extra large (full width)"
+msgstr ""
+
+#: functions.php:316
+msgid "Alt section"
+msgstr ""
+
+#: functions.php:317
+msgid "Panel"
+msgstr ""
+
+#: functions.php:318
+msgid "Numbered steps (vertical)"
+msgstr ""
+
+#: functions.php:319
+msgid "Timeline"
+msgstr ""
+
+#: functions.php:320
+msgid "Numbered steps"
+msgstr ""
+
+#: functions.php:321
+msgid "Link card"
+msgstr ""
+
+#: functions.php:322
+msgid "Alert: info"
+msgstr ""
+
+#: functions.php:323
+msgid "Alert: success"
+msgstr ""
+
+#: functions.php:324
+msgid "Alert: warning"
+msgstr ""
+
+#: functions.php:325
+msgid "Alert: error"
+msgstr ""
+
+#: functions.php:328
+msgid "Eyebrow"
+msgstr ""
+
+#: functions.php:329
+msgid "Lede"
+msgstr ""
+
+#: functions.php:330
+msgid "Badge"
+msgstr ""
+
+#: functions.php:331
+msgid "Badge: neutral"
+msgstr ""
+
+#: functions.php:332
+msgid "Badge: success"
+msgstr ""
+
+#: functions.php:333
+msgid "Badge: warning"
+msgstr ""
+
+#: functions.php:334
+msgid "Badge: error"
+msgstr ""
+
+#: functions.php:337
+msgid "Check marks"
+msgstr ""
+
+#: functions.php:338
+msgid "Chips"
+msgstr ""
+
+#: functions.php:339
+msgid "Changes (New, Improved, Fixed)"
+msgstr ""
+
+#: functions.php:340
+msgid "Rating bars"
+msgstr ""
+
+#: functions.php:341
+msgid "Links with arrows"
+msgstr ""
+
+#: functions.php:344
+msgid "Phone frame"
+msgstr ""
+
+#: functions.php:345
+msgid "Rounded media"
+msgstr ""
+
+#: functions.php:346
+msgid "Feature icon"
+msgstr ""
+
+#: functions.php:347
+msgid "App icon"
+msgstr ""
+
+#: functions.php:348
+msgid "Video poster"
+msgstr ""
+
+#: functions.php:351
+msgid "Carousel"
+msgstr ""
+
+#: functions.php:354
+msgid "Accordion"
+msgstr ""
+
+#: functions.php:357
+msgid "App table"
+msgstr ""
+
+#: functions.php:358
+msgid "Details list"
+msgstr ""
+
+#: functions.php:361
+msgid "Pill tabs"
+msgstr ""
+
+#: functions.php:457
+msgid "App Landing"
+msgstr ""
+
+#: functions.php:458
+msgid "Sections for an app landing page."
+msgstr ""
+
+#: functions.php:464
+msgid "App Landing: full pages"
+msgstr ""
+
+#: functions.php:465
+msgid "Complete landing and download pages."
+msgstr ""
+
+#: functions.php:518
+msgid "Skip to content"
+msgstr ""
+
+#: functions.php:699
+msgid "carousel"
+msgstr ""
+
+#: functions.php:700
+msgid "App screenshots"
+msgstr ""
+
+#: functions.php:787
+msgid "AppCave works on its own. The free AppCave Kit plugin adds a version picker, version history, a checksum checker and search engine data, all filled in from one settings screen."
+msgstr ""
+
+#: functions.php:789
+msgid "Get AppCave Kit"
+msgstr ""
+
+#: functions.php:791
+msgid "Dismiss this notice"
+msgstr ""
+
+#: inc/sections.php:70 inc/sections.php:117 inc/sections.php:670 patterns/app-info.php:23 patterns/download-game.php:60 patterns/download-social.php:58 patterns/file-details.php:16 patterns/hero-headline.php:45 patterns/hero-mockup.php:21 patterns/landing-game.php:25 patterns/landing-game.php:114 patterns/landing-social.php:25 patterns/landing-social.php:114
+msgid "Version"
+msgstr ""
+
+#: inc/sections.php:71 patterns/app-info.php:24 patterns/hero-mockup.php:22 patterns/landing-social.php:115
+msgid "File size"
+msgstr ""
+
+#: inc/sections.php:72 inc/sections.php:118 inc/sections.php:670 patterns/download-game.php:61 patterns/download-social.php:59 patterns/file-details.php:17 patterns/hero-headline.php:49 patterns/landing-game.php:26 patterns/landing-social.php:26
+msgid "Size"
+msgstr ""
+
+#: inc/sections.php:73 inc/sections.php:120 patterns/app-info.php:26 patterns/download-game.php:63 patterns/download-social.php:61 patterns/file-details.php:19 patterns/hero-headline.php:53 patterns/hero-mockup.php:23 patterns/landing-game.php:27 patterns/landing-game.php:117 patterns/landing-social.php:27 patterns/landing-social.php:117
+msgid "Requires"
+msgstr ""
+
+#: inc/sections.php:74 patterns/hero-headline.php:57 patterns/hero-mockup.php:24
+msgid "Updated"
+msgstr ""
+
+#: inc/sections.php:75 inc/sections.php:119 inc/sections.php:670 patterns/download-game.php:62 patterns/download-social.php:60 patterns/file-details.php:18
+msgid "Released"
+msgstr ""
+
+#: inc/sections.php:76 patterns/app-info.php:29 patterns/landing-game.php:120 patterns/landing-social.php:120
+msgid "Last updated"
+msgstr ""
+
+#: inc/sections.php:77 inc/sections.php:121 patterns/app-info.php:27 patterns/download-game.php:64 patterns/download-social.php:62 patterns/file-details.php:20 patterns/landing-game.php:118 patterns/landing-social.php:118
+msgid "Tested up to"
+msgstr ""
+
+#: inc/sections.php:78 inc/sections.php:123 patterns/app-info.php:28 patterns/download-social.php:64 patterns/file-details.php:22 patterns/landing-social.php:119
+msgid "Publisher"
+msgstr ""
+
+#: inc/sections.php:79 inc/sections.php:124 patterns/download-game.php:66 patterns/landing-game.php:119
+msgid "Developer"
+msgstr ""
+
+#: inc/sections.php:80 inc/sections.php:122 patterns/app-info.php:34 patterns/file-details.php:21
+msgid "Architecture"
+msgstr ""
+
+#: inc/sections.php:81 patterns/app-info.php:30 patterns/landing-social.php:121
+msgid "Category"
+msgstr ""
+
+#: inc/sections.php:82 patterns/app-info.php:31
+msgid "Price"
+msgstr ""
+
+#: inc/sections.php:83 patterns/app-info.php:33
+msgid "Package name"
+msgstr ""
+
+#: inc/sections.php:84 inc/sections.php:125 patterns/download-game.php:65 patterns/landing-game.php:122
+msgid "Age rating"
+msgstr ""
+
+#: inc/sections.php:345
+msgid "Copy"
+msgstr ""
+
+#. translators: %s: version number, read by screen readers after the word "Download".
+#: inc/sections.php:643
+#, php-format
+msgid "version %s"
+msgstr ""
+
+#: inc/sections.php:644 patterns/changelog.php:72
+msgid "Latest"
+msgstr ""
+
+#: inc/sections.php:650 inc/sections.php:670 patterns/download-banner.php:42 patterns/header.php:43
+msgid "Download"
+msgstr ""
+
+#: inc/sections.php:670
+msgid "What changed"
+msgstr ""
+
+#: inc/sections.php:670
+msgid "Each release with its date, size and main changes"
+msgstr ""
+
+#: inc/sections.php:840 inc/sections.php:1182
+msgid "Latest version"
+msgstr ""
+
+#: inc/sections.php:938
+msgid "Never requested"
+msgstr ""
+
+#: inc/sections.php:1085
+msgid "Spec"
+msgstr ""
+
+#: inc/sections.php:1085
+msgid "Minimum"
+msgstr ""
+
+#: inc/sections.php:1085 inc/sections.php:1200
+msgid "Recommended"
+msgstr ""
+
+#: inc/sections.php:1165
+msgid "Need an older version?"
+msgstr ""
+
+#: inc/sections.php:1165
+msgid "See the version history"
+msgstr ""
+
+#: inc/sections.php:1253
+msgid "After downloading"
+msgstr ""
+
+#. translators: %s: version number.
+#: inc/sections.php:1296
+#, php-format
+msgid "Open a hash-checker app on your phone and compare the SHA-256 code it shows for the downloaded file with the official code for version %s. Spaces and capital letters don't matter."
+msgstr ""
+
+#. translators: %s: version number.
+#: inc/sections.php:1298
+#, php-format
+msgid "Official SHA-256 for version %s"
+msgstr ""
+
+#: inc/sections.php:1303
+msgid "Check your file is genuine"
+msgstr ""
+
+#: inc/sections.php:1332 inc/sections.php:1408
+msgid "Copy code"
+msgstr ""
+
+#: inc/sections.php:1340
+msgid "No match? Delete the file and download it again from this page."
+msgstr ""
+
+#: inc/sections.php:1362
+msgid "File details"
+msgstr ""
+
+#: inc/sections.php:1429
+msgid "Need help?"
+msgstr ""
+
+#: inc/sections.php:1462 inc/sections.php:1463 patterns/download-utility.php:26 patterns/download-utility.php:27
+msgid "File details and help"
+msgstr ""
+
+#: patterns/after-download.php
+msgctxt "Pattern title"
+msgid "After downloading"
+msgstr ""
+
+#: patterns/after-download.php
+msgctxt "Pattern description"
+msgid "Three numbered steps joined by a line (open, allow, install) and a warning note to switch \"Install unknown apps\" back off. Source: design/Download.dc.html \"After downloading\"."
+msgstr ""
+
+#: patterns/after-download.php:16 patterns/download-game.php:42 patterns/download-social.php:40
+msgid "Open the file"
+msgstr ""
+
+#: patterns/after-download.php:16
+msgid "Tap the download notification, or find kitebox-2.4.1.apk in your Files app under Downloads."
+msgstr ""
+
+#: patterns/after-download.php:17 patterns/download-game.php:43 patterns/download-social.php:41
+msgid "Allow this install"
+msgstr ""
+
+#: patterns/after-download.php:17
+msgid "If Android asks, allow your browser to install apps:"
+msgstr ""
+
+#: patterns/after-download.php:17 patterns/download-game.php:43 patterns/download-social.php:41 patterns/install-steps.php:21 patterns/landing-game.php:156 patterns/landing-social.php:172
+msgid "Settings › Apps › Special access › Install unknown apps"
+msgstr ""
+
+#: patterns/after-download.php:18
+msgid "Install and open"
+msgstr ""
+
+#: patterns/after-download.php:18
+msgid "Tap Install, then Open. Grant storage access when Kitebox asks."
+msgstr ""
+
+#: patterns/after-download.php:20
+msgid "Switch \"Install unknown apps\" back off once you're done, so nothing else can install without asking."
+msgstr ""
+
+#: patterns/alerts.php
+msgctxt "Pattern title"
+msgid "Alerts and banners"
+msgstr ""
+
+#: patterns/alerts.php
+msgctxt "Pattern description"
+msgid "Four notices using the Group \"Alert\" styles (info, warning, success, error), each with an icon, a bold title, text and optional buttons. Status is never shown by colour alone. Copy any single alert into other sections. Source: design/Sections.dc.html section K."
+msgstr ""
+
+#: patterns/alerts.php:19
+msgid "Update available: version 2.4.1"
+msgstr ""
+
+#: patterns/alerts.php:20
+msgid "Faster scans and bin filters. Installing keeps your settings."
+msgstr ""
+
+#: patterns/alerts.php:22
+msgid "Update now"
+msgstr ""
+
+#: patterns/alerts.php:23 patterns/changelog.php:54
+msgid "What's new"
+msgstr ""
+
+#: patterns/alerts.php:28
+msgid "You're viewing an older version (2.3.0)"
+msgstr ""
+
+#: patterns/alerts.php:29
+msgid "It may miss fixes for newer Android versions."
+msgstr ""
+
+#: patterns/alerts.php:29
+msgid "Get the latest version"
+msgstr ""
+
+#: patterns/alerts.php:34
+msgid "File verified"
+msgstr ""
+
+#: patterns/alerts.php:35
+msgid "The checksum matches the official release."
+msgstr ""
+
+#: patterns/alerts.php:40
+msgid "Download didn't finish"
+msgstr ""
+
+#: patterns/alerts.php:41
+msgid "Check your connection and try again. The file should be 18.6 MB."
+msgstr ""
+
+#: patterns/alerts.php:43
+msgid "Try again"
+msgstr ""
+
+#: patterns/alerts.php:53
+msgid "Notices"
+msgstr ""
+
+#: patterns/alerts.php:57
+msgid "Alerts and banners"
+msgstr ""
+
+#: patterns/app-info.php
+msgctxt "Pattern title"
+msgid "App information"
+msgstr ""
+
+#: patterns/app-info.php
+msgctxt "Pattern description"
+msgid "Release card with app icon, name, \"Latest version\" badge and download button, over a 1/2/3-column grid of twelve facts with icons. Source: design/Sections.dc.html section C."
+msgstr ""
+
+#: patterns/app-info.php:17 patterns/landing-social.php:108
+msgid "App information"
+msgstr ""
+
+#: patterns/app-info.php:18 patterns/landing-game.php:109 patterns/landing-social.php:109
+msgid "Everything about this release"
+msgstr ""
+
+#: patterns/app-info.php:19
+msgid "Kitebox — Storage Cleaner"
+msgstr ""
+
+#: patterns/app-info.php:20
+msgid "Tools · by Kitebox Labs (fictional)"
+msgstr ""
+
+#: patterns/app-info.php:21
+msgid "Download 18.6 MB"
+msgstr ""
+
+#: patterns/app-info.php:23
+msgid "2.4.1 (build 241)"
+msgstr ""
+
+#: patterns/app-info.php:24 patterns/download-card.php:19 patterns/file-details.php:17 patterns/hero-headline.php:49 patterns/hero-mockup.php:22 patterns/versions.php:21
+msgid "18.6 MB"
+msgstr ""
+
+#: patterns/app-info.php:25 patterns/landing-game.php:116 patterns/landing-social.php:116 patterns/stats.php:15
+msgid "Downloads"
+msgstr ""
+
+#: patterns/app-info.php:25 patterns/landing-game.php:116 patterns/landing-social.php:116
+msgid "[Your number]"
+msgstr ""
+
+#: patterns/app-info.php:26
+msgid "Android 8.0 (Oreo) or newer"
+msgstr ""
+
+#: patterns/app-info.php:27 patterns/download-game.php:64 patterns/download-social.php:62 patterns/file-details.php:20 patterns/landing-game.php:118 patterns/landing-social.php:118
+msgid "Android 16"
+msgstr ""
+
+#: patterns/app-info.php:28 patterns/file-details.php:22
+msgid "Kitebox Labs"
+msgstr ""
+
+#: patterns/app-info.php:29 patterns/changelog.php:21 patterns/file-details.php:18
+msgid "24 Oct 2026"
+msgstr ""
+
+#: patterns/app-info.php:30
+msgid "Tools · Storage"
+msgstr ""
+
+#: patterns/app-info.php:31
+msgid "Free · no in-app purchases"
+msgstr ""
+
+#: patterns/app-info.php:32 patterns/landing-game.php:125 patterns/landing-social.php:125 patterns/stats.php:18
+msgid "Languages"
+msgstr ""
+
+#: patterns/app-info.php:32
+msgid "English, Urdu, Hindi, Arabic +8"
+msgstr ""
+
+#: patterns/app-info.php:34
+msgid "arm64-v8a, armeabi-v7a"
+msgstr ""
+
+#: patterns/app-info.php:36 patterns/landing-social.php:127
+msgid "Sample figures for a fictional app. Replace them with your release data."
+msgstr ""
+
+#: patterns/changelog.php
+msgctxt "Pattern title"
+msgid "Changelog timeline"
+msgstr ""
+
+#: patterns/changelog.php
+msgctxt "Pattern description"
+msgid "Vertical timeline of releases, newest first, each with a version heading, date and a list of changes tagged New, Improved or Fixed (class appcave-change-new, -improved or -fixed on each list item). Source: design/Sections.dc.html section I."
+msgstr ""
+
+#: patterns/changelog.php:14
+msgid "New"
+msgstr ""
+
+#: patterns/changelog.php:15
+msgid "Improved"
+msgstr ""
+
+#: patterns/changelog.php:16
+msgid "Fixed"
+msgstr ""
+
+#: patterns/changelog.php:23
+msgid "Filters in the bin: sort by date removed or size"
+msgstr ""
+
+#: patterns/changelog.php:24
+msgid "Duplicate scan is about twice as fast on large galleries"
+msgstr ""
+
+#: patterns/changelog.php:25
+msgid "Crash when an SD card was removed mid-scan"
+msgstr ""
+
+#: patterns/changelog.php:30
+msgid "12 Sep 2026"
+msgstr ""
+
+#: patterns/changelog.php:32
+msgid "SD card support"
+msgstr ""
+
+#: patterns/changelog.php:33
+msgid "Redesigned home screen"
+msgstr ""
+
+#: patterns/changelog.php:38
+msgid "3 Aug 2026"
+msgstr ""
+
+#: patterns/changelog.php:40
+msgid "Permission prompt on Android 15"
+msgstr ""
+
+#: patterns/changelog.php:50
+msgid "Changelog"
+msgstr ""
+
+#. translators: %s: version number.
+#: patterns/changelog.php:67
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: patterns/checksum.php
+msgctxt "Pattern title"
+msgid "Checksum check"
+msgstr ""
+
+#: patterns/checksum.php
+msgctxt "Pattern description"
+msgid "How to check the downloaded file is genuine, with the official SHA-256 code and a copy button. The companion plugin replaces it with a paste-and-compare form. Source: design/Download.dc.html checksum verifier."
+msgstr ""
+
+#: patterns/community.php
+msgctxt "Pattern title"
+msgid "Community links"
+msgstr ""
+
+#: patterns/community.php
+msgctxt "Pattern description"
+msgid "Six link cards for social channels, each with an icon, name and short note. Uses generic icons on purpose; swap in each platform's own icon from its brand kit. Source: design/Main.dc.html section 12."
+msgstr ""
+
+#: patterns/community.php:16 patterns/landing-game.php:224
+msgid "Community"
+msgstr ""
+
+#: patterns/community.php:17
+msgid "Follow Kitebox"
+msgstr ""
+
+#: patterns/community.php:18
+msgid "Get release news, tips and help from other users."
+msgstr ""
+
+#: patterns/community.php:20
+msgid "Video guides"
+msgstr ""
+
+#: patterns/community.php:21
+msgid "Tips and tricks"
+msgstr ""
+
+#: patterns/community.php:22
+msgid "Release news"
+msgstr ""
+
+#: patterns/community.php:23
+msgid "User group"
+msgstr ""
+
+#: patterns/community.php:24
+msgid "Update alerts"
+msgstr ""
+
+#: patterns/community.php:25
+msgid "Community chat"
+msgstr ""
+
+#: patterns/compatibility.php
+msgctxt "Pattern title"
+msgid "Compatibility"
+msgstr ""
+
+#: patterns/compatibility.php
+msgctxt "Pattern description"
+msgid "Device support cards with status badges (Supported, Limited, Not available); each badge has an icon and text. Source: design/Main.dc.html section 07."
+msgstr ""
+
+#: patterns/compatibility.php:14
+msgid "Android phones"
+msgstr ""
+
+#: patterns/compatibility.php:14 patterns/landing-game.php:117 patterns/landing-social.php:117
+msgid "Android 8.0 or newer"
+msgstr ""
+
+#: patterns/compatibility.php:14 patterns/compatibility.php:15
+msgid "Supported"
+msgstr ""
+
+#: patterns/compatibility.php:15
+msgid "Tablets and Chromebooks"
+msgstr ""
+
+#: patterns/compatibility.php:15
+msgid "With Android app support"
+msgstr ""
+
+#: patterns/compatibility.php:16
+msgid "Android TV"
+msgstr ""
+
+#: patterns/compatibility.php:16
+msgid "Browsing works; cleaning is limited"
+msgstr ""
+
+#: patterns/compatibility.php:16
+msgid "Limited"
+msgstr ""
+
+#: patterns/compatibility.php:17
+msgid "iPhone, iPad, Windows, Mac"
+msgstr ""
+
+#: patterns/compatibility.php:17
+msgid "No version for these yet"
+msgstr ""
+
+#: patterns/compatibility.php:17
+msgid "Not available"
+msgstr ""
+
+#: patterns/compatibility.php:25
+msgid "Compatibility"
+msgstr ""
+
+#: patterns/compatibility.php:29
+msgid "Where it works"
+msgstr ""
+
+#: patterns/cta.php
+msgctxt "Pattern title"
+msgid "Final call to action"
+msgstr ""
+
+#: patterns/cta.php
+msgctxt "Pattern description"
+msgid "Rounded card with a heading, version facts and a large download button. Source: design/Main.dc.html final CTA."
+msgstr ""
+
+#: patterns/cta.php:15
+msgid "Ready to get some space back?"
+msgstr ""
+
+#: patterns/cta.php:16
+msgid "Version 2.4.1 · 18.6 MB · Android 8.0+"
+msgstr ""
+
+#: patterns/cta.php:17 patterns/header.php:33 patterns/hero-headline.php:34 patterns/hero-mockup.php:18 patterns/install-steps.php:20 patterns/landing-social.php:22 patterns/landing-social.php:81 patterns/landing-social.php:171 patterns/landing-social.php:228 patterns/split-reversed.php:26
+msgid "Download APK"
+msgstr ""
+
+#: patterns/download-banner.php
+msgctxt "Pattern title"
+msgid "Slim download banner"
+msgstr ""
+
+#: patterns/download-banner.php
+msgctxt "Pattern description"
+msgid "One-line card with the app icon, name, version facts, an \"App details\" link and a download button. Drop it between any two sections. Source: design/Sections.dc.html section B."
+msgstr ""
+
+#: patterns/download-banner.php:15 patterns/download-banner.php:16
+msgid "Download Kitebox"
+msgstr ""
+
+#: patterns/download-banner.php:26
+msgid "Get Kitebox for Android"
+msgstr ""
+
+#: patterns/download-banner.php:30
+msgid "v2.4.1 · 18.6 MB · Free"
+msgstr ""
+
+#: patterns/download-banner.php:38
+msgid "App details"
+msgstr ""
+
+#: patterns/download-card.php
+msgctxt "Pattern title"
+msgid "Download card"
+msgstr ""
+
+#: patterns/download-card.php
+msgctxt "Pattern description"
+msgid "Page heading (h1) with the app icon, the latest version, a full-width download button and three reassurance notes. Replace the button link with your APK file. Source: design/Download.dc.html download card."
+msgstr ""
+
+#: patterns/download-card.php:15
+msgid "Download Kitebox for Android"
+msgstr ""
+
+#: patterns/download-card.php:16
+msgid "Free APK · direct from the developer · no sign-up"
+msgstr ""
+
+#: patterns/download-card.php:17 patterns/file-details.php:16
+msgid "Version 2.4.1"
+msgstr ""
+
+#: patterns/download-card.php:18
+msgid "Latest · faster duplicate scan"
+msgstr ""
+
+#: patterns/download-card.php:22
+msgid "Download version 2.4.1 · 18.6 MB"
+msgstr ""
+
+#: patterns/download-card.php:24
+msgid "No waiting or countdown"
+msgstr ""
+
+#: patterns/download-card.php:25
+msgid "No extra apps bundled"
+msgstr ""
+
+#: patterns/download-card.php:26
+msgid "Checksum published below"
+msgstr ""
+
+#: patterns/download-game.php
+msgctxt "Pattern title"
+msgid "Download page: Game (Cloudhop)"
+msgstr ""
+
+#: patterns/download-game.php
+msgctxt "Pattern description"
+msgid "The Game download page with demo copy: download card under a decorative banner, a Wi-Fi note in the second accent, after-download steps and checksum check, with file details and help links in the sidebar. Use it with the \"Download page\" template and the Game style variation. Source: design/Game-Download.dc.html."
+msgstr ""
+
+#: patterns/download-game.php:22
+msgid "Download Cloudhop"
+msgstr ""
+
+#: patterns/download-game.php:23
+msgid "Free to play · Rated Everyone · no account needed"
+msgstr ""
+
+#: patterns/download-game.php:24 patterns/download-game.php:60
+msgid "Version 3.2.0"
+msgstr ""
+
+#: patterns/download-game.php:25
+msgid "Latest · Season 3: Lantern Festival"
+msgstr ""
+
+#: patterns/download-game.php:26 patterns/download-game.php:61 patterns/landing-game.php:26 patterns/landing-game.php:170
+msgid "186 MB"
+msgstr ""
+
+#: patterns/download-game.php:29
+msgid "Download version 3.2.0 · 186 MB"
+msgstr ""
+
+#: patterns/download-game.php:30
+msgid "This is a 186 MB download. Wi-Fi is recommended, and you'll need about 400 MB free to install."
+msgstr ""
+
+#: patterns/download-game.php:33 patterns/download-social.php:31
+msgid "No countdown"
+msgstr ""
+
+#: patterns/download-game.php:34
+msgid "No extra data files (OBB)"
+msgstr ""
+
+#: patterns/download-game.php:35
+msgid "Official, unmodified build"
+msgstr ""
+
+#: patterns/download-game.php:42
+msgid "Tap the download notification, or open cloudhop-3.2.0.apk from your Downloads folder."
+msgstr ""
+
+#: patterns/download-game.php:43 patterns/download-social.php:41 patterns/landing-game.php:156 patterns/landing-social.php:172
+msgid "If asked, allow your browser in"
+msgstr ""
+
+#: patterns/download-game.php:44 patterns/landing-game.php:157
+msgid "Install and play"
+msgstr ""
+
+#: patterns/download-game.php:44
+msgid "Tap Install, then Play. Your first run starts in seconds."
+msgstr ""
+
+#: patterns/download-game.php:46
+msgid "Skip \"modded\" or \"unlimited coins\" versions from other sites — they're a common source of malware and get accounts banned."
+msgstr ""
+
+#: patterns/download-game.php:62 patterns/landing-game.php:120
+msgid "28 Oct 2026"
+msgstr ""
+
+#: patterns/download-game.php:63
+msgid "Android 8.0+ · 3 GB RAM"
+msgstr ""
+
+#: patterns/download-game.php:65 patterns/landing-game.php:28 patterns/landing-game.php:122
+msgid "Everyone"
+msgstr ""
+
+#: patterns/download-game.php:66 patterns/landing-game.php:119
+msgid "Cloudhop Studio"
+msgstr ""
+
+#: patterns/download-game.php:74 patterns/landing-game.php:135 patterns/requirements.php:17
+msgid "Will it run on my phone?"
+msgstr ""
+
+#: patterns/download-game.php:75
+msgid "Fix lag and install errors"
+msgstr ""
+
+#: patterns/download-game.php:76
+msgid "Parents' guide"
+msgstr ""
+
+#: patterns/download-social.php
+msgctxt "Pattern title"
+msgid "Download page: Social (Circlet)"
+msgstr ""
+
+#: patterns/download-social.php
+msgctxt "Pattern description"
+msgid "The Social download page with demo copy: download card with an invite note in the second accent, after-download steps and checksum check, with file details and help links in the sidebar. Use it with the \"Download page\" template and the Social style variation. Source: design/Social-Download.dc.html."
+msgstr ""
+
+#: patterns/download-social.php:21
+msgid "Download Circlet for Android"
+msgstr ""
+
+#: patterns/download-social.php:22
+msgid "Free · no ads in chats · ages 13 and up"
+msgstr ""
+
+#: patterns/download-social.php:23 patterns/download-social.php:58
+msgid "Version 5.0.2"
+msgstr ""
+
+#: patterns/download-social.php:24
+msgid "Latest · shared photo albums"
+msgstr ""
+
+#: patterns/download-social.php:25 patterns/download-social.php:59 patterns/landing-social.php:26 patterns/landing-social.php:115 patterns/landing-social.php:186
+msgid "42 MB"
+msgstr ""
+
+#: patterns/download-social.php:28
+msgid "Download version 5.0.2 · 42 MB"
+msgstr ""
+
+#: patterns/download-social.php:29
+msgid "Got an invite link? Install first, then open the link again and you'll join the circle automatically."
+msgstr ""
+
+#: patterns/download-social.php:32
+msgid "Official, signed build"
+msgstr ""
+
+#: patterns/download-social.php:33
+msgid "Checksum below"
+msgstr ""
+
+#: patterns/download-social.php:40
+msgid "Tap the download notification, or open circlet-5.0.2.apk from your Downloads folder."
+msgstr ""
+
+#: patterns/download-social.php:42
+msgid "Verify your number"
+msgstr ""
+
+#: patterns/download-social.php:42
+msgid "Open Circlet, enter your phone number and type the 6-digit code we send you."
+msgstr ""
+
+#: patterns/download-social.php:44
+msgid "Never share your 6-digit code with anyone — not even someone claiming to be from Circlet."
+msgstr ""
+
+#: patterns/download-social.php:60 patterns/landing-social.php:120
+msgid "21 Oct 2026"
+msgstr ""
+
+#: patterns/download-social.php:61 patterns/file-details.php:19 patterns/hero-headline.php:53 patterns/hero-mockup.php:23 patterns/landing-game.php:27 patterns/landing-social.php:27
+msgid "Android 8.0+"
+msgstr ""
+
+#: patterns/download-social.php:63 patterns/landing-social.php:28
+msgid "Ages"
+msgstr ""
+
+#: patterns/download-social.php:63 patterns/landing-social.php:28 patterns/landing-social.php:122
+msgid "13 and up"
+msgstr ""
+
+#: patterns/download-social.php:64 patterns/landing-social.php:119
+msgid "Circlet Inc."
+msgstr ""
+
+#: patterns/download-social.php:72
+msgid "Verification code not arriving"
+msgstr ""
+
+#: patterns/download-social.php:73
+msgid "Privacy and permissions"
+msgstr ""
+
+#: patterns/download-social.php:74
+msgid "Move chats to a new phone"
+msgstr ""
+
+#: patterns/download-utility.php
+msgctxt "Pattern title"
+msgid "Download page: Utility (Kitebox)"
+msgstr ""
+
+#: patterns/download-utility.php
+msgctxt "Pattern description"
+msgid "The full download page: download card, after-download steps and checksum check, with file details and help links in a sidebar that stays in view on wide screens. Use it with the \"Download page\" template. Source: design/Download.dc.html."
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern title"
+msgid "FAQ"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern description"
+msgid "Frequently asked questions as an accordion (native details, works without JavaScript). Source: design/Main.dc.html section 11."
+msgstr ""
+
+#: patterns/faq.php:18 patterns/header.php:32 patterns/landing-game.php:207 patterns/landing-social.php:198
+msgid "FAQ"
+msgstr ""
+
+#: patterns/faq.php:19 patterns/landing-social.php:199
+msgid "Frequently asked questions"
+msgstr ""
+
+#: patterns/faq.php:21
+msgid "Is Kitebox free?"
+msgstr ""
+
+#: patterns/faq.php:21
+msgid "Yes. All features are free, with no account or subscription."
+msgstr ""
+
+#: patterns/faq.php:22
+msgid "Will it delete anything automatically?"
+msgstr ""
+
+#: patterns/faq.php:22
+msgid "No. Kitebox only suggests files. You choose what goes, and removed files stay in the bin for 30 days."
+msgstr ""
+
+#: patterns/faq.php:23
+msgid "How do I get updates?"
+msgstr ""
+
+#: patterns/faq.php:23
+msgid "The app tells you when a new version is out and links back to this page. Installing it over the old version keeps your settings."
+msgstr ""
+
+#: patterns/faq.php:24
+msgid "Does it collect my data?"
+msgstr ""
+
+#: patterns/faq.php:24
+msgid "No. Scans run on your phone and file names never leave it. See the"
+msgstr ""
+
+#: patterns/faq.php:24
+msgid "permissions list"
+msgstr ""
+
+#: patterns/faq.php:24
+msgid "for details."
+msgstr ""
+
+#: patterns/faq.php:25
+msgid "Can I use it on my iPhone or PC?"
+msgstr ""
+
+#: patterns/faq.php:25
+msgid "Not yet. Kitebox is Android only for now."
+msgstr ""
+
+#: patterns/faq.php:26
+msgid "How do I uninstall it?"
+msgstr ""
+
+#: patterns/faq.php:26
+msgid "Like any app: press and hold its icon and choose Uninstall. Empty the bin first if you want those files gone for good."
+msgstr ""
+
+#: patterns/features.php
+msgctxt "Pattern title"
+msgid "Features grid"
+msgstr ""
+
+#: patterns/features.php
+msgctxt "Pattern description"
+msgid "Numbered section with six feature cards (icon, title, text) in a 1/2/3-column grid. Source: design/Main.dc.html section 01."
+msgstr ""
+
+#: patterns/features.php:16 patterns/footer.php:52 patterns/header.php:28 patterns/landing-game.php:37 patterns/landing-social.php:37
+msgid "Features"
+msgstr ""
+
+#: patterns/features.php:17
+msgid "Everything you need to keep storage tidy"
+msgstr ""
+
+#: patterns/features.php:18
+msgid "Six focused tools in one small app. No account, no subscription, no clutter."
+msgstr ""
+
+#: patterns/features.php:20
+msgid "Duplicate finder"
+msgstr ""
+
+#: patterns/features.php:20
+msgid "Spots identical and near-identical photos, then suggests the best copy to keep."
+msgstr ""
+
+#: patterns/features.php:21
+msgid "Large file scanner"
+msgstr ""
+
+#: patterns/features.php:21
+msgid "Lists your biggest files by size so you can reclaim space with a few taps."
+msgstr ""
+
+#: patterns/features.php:22 patterns/tabs.php:19
+msgid "30-day safe bin"
+msgstr ""
+
+#: patterns/features.php:22
+msgid "Removed files wait in a bin for 30 days, so any mistake is one tap from undone."
+msgstr ""
+
+#: patterns/features.php:23 patterns/screenshots.php:23
+msgid "Folder browser"
+msgstr ""
+
+#: patterns/features.php:23
+msgid "A clean file manager for internal storage and SD cards, with search and sorting."
+msgstr ""
+
+#: patterns/features.php:24
+msgid "App cache cleaner"
+msgstr ""
+
+#: patterns/features.php:24
+msgid "Clears temporary files apps leave behind, without touching your logins or data."
+msgstr ""
+
+#: patterns/features.php:25 patterns/tabs.php:29
+msgid "Private by design"
+msgstr ""
+
+#: patterns/features.php:25
+msgid "Scans run on your phone. Works fully offline, and nothing is uploaded."
+msgstr ""
+
+#: patterns/file-details.php
+msgctxt "Pattern title"
+msgid "File details"
+msgstr ""
+
+#: patterns/file-details.php
+msgctxt "Pattern description"
+msgid "Sidebar card listing version, size, release date, requirements, architecture and publisher, then the SHA-256 code with a copy button. Source: design/Download.dc.html \"File details\"."
+msgstr ""
+
+#: patterns/file-details.php:21
+msgid "arm64, armv7"
+msgstr ""
+
+#: patterns/footer-simple.php
+msgctxt "Pattern title"
+msgid "Footer (simple)"
+msgstr ""
+
+#: patterns/footer-simple.php
+msgctxt "Pattern description"
+msgid "One-line footer for the download page. Source: design/Download.dc.html footer."
+msgstr ""
+
+#. translators: 1: year, 2: site name.
+#: patterns/footer-simple.php:15 patterns/footer.php:16
+#, php-format
+msgid "© %1$s %2$s. Android is a trademark of Google LLC."
+msgstr ""
+
+#: patterns/footer-simple.php:29
+msgid "Privacy"
+msgstr ""
+
+#: patterns/footer-simple.php:29
+msgid "Terms"
+msgstr ""
+
+#: patterns/footer-simple.php:29 patterns/footer.php:69
+msgid "Contact"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern description"
+msgid "Footer with app name, disclaimer, social links, \"On this page\" and \"Legal\" menus. Source: design/Main.dc.html footer."
+msgstr ""
+
+#: patterns/footer.php:30
+msgid "This is a fictional app used to demonstrate the AppCave theme. Replace this text with your app's disclaimer."
+msgstr ""
+
+#: patterns/footer.php:48
+msgid "On this page"
+msgstr ""
+
+#: patterns/footer.php:51
+msgctxt "navigation label"
+msgid "Page sections"
+msgstr ""
+
+#: patterns/footer.php:53 patterns/header.php:29 patterns/install-steps.php:16 patterns/landing-game.php:151 patterns/landing-social.php:168
+msgid "Install guide"
+msgstr ""
+
+#: patterns/footer.php:54 patterns/header.php:30 patterns/versions.php:16
+msgid "Versions"
+msgstr ""
+
+#: patterns/footer.php:55 patterns/troubleshooting.php:17
+msgid "Troubleshooting"
+msgstr ""
+
+#: patterns/footer.php:63
+msgid "Legal"
+msgstr ""
+
+#: patterns/footer.php:66
+msgctxt "navigation label"
+msgid "Legal"
+msgstr ""
+
+#: patterns/footer.php:67
+msgid "Privacy policy"
+msgstr ""
+
+#: patterns/footer.php:68
+msgid "Terms of use"
+msgstr ""
+
+#: patterns/footer.php:70
+msgid "Report a problem"
+msgstr ""
+
+#: patterns/header-simple.php
+msgctxt "Pattern title"
+msgid "Header (simple)"
+msgstr ""
+
+#: patterns/header-simple.php
+msgctxt "Pattern description"
+msgid "Download-page header with app name, a link back to the overview and the light/dark toggle. Source: design/Download.dc.html header."
+msgstr ""
+
+#: patterns/header-simple.php:28
+msgid "Back to overview"
+msgstr ""
+
+#: patterns/header-simple.php:32 patterns/header.php:39
+msgid "Light/dark"
+msgstr ""
+
+#: patterns/header.php
+msgctxt "Pattern title"
+msgid "Header"
+msgstr ""
+
+#: patterns/header.php
+msgctxt "Pattern description"
+msgid "Sticky header with app name, section links, light/dark toggle and download button. Source: design/Main.dc.html header."
+msgstr ""
+
+#: patterns/header.php:27
+msgctxt "navigation label"
+msgid "Main"
+msgstr ""
+
+#: patterns/header.php:31
+msgid "Safety"
+msgstr ""
+
+#: patterns/help-card.php
+msgctxt "Pattern title"
+msgid "Help links"
+msgstr ""
+
+#: patterns/help-card.php
+msgctxt "Pattern description"
+msgid "Sidebar card with arrow links to install help, permissions and the version history on the landing page. Source: design/Download.dc.html \"Need help?\"."
+msgstr ""
+
+#: patterns/help-card.php:16
+msgid "Install problems"
+msgstr ""
+
+#: patterns/help-card.php:17
+msgid "Permissions explained"
+msgstr ""
+
+#: patterns/help-card.php:18
+msgid "Full version history"
+msgstr ""
+
+#: patterns/hero-headline.php
+msgctxt "Pattern title"
+msgid "Big-headline hero"
+msgstr ""
+
+#: patterns/hero-headline.php
+msgctxt "Pattern description"
+msgid "Centred page heading without a mockup: release badge, very large headline, short pitch, download and tour buttons, and file-detail chips. Use instead of the phone-mockup hero (one h1 per page). Source: design/Sections.dc.html section A."
+msgstr ""
+
+#: patterns/hero-headline.php:20
+msgid "Version 2.4.1 is out"
+msgstr ""
+
+#: patterns/hero-headline.php:24
+msgid "A tidy phone, one tap away."
+msgstr ""
+
+#: patterns/hero-headline.php:28
+msgid "Kitebox finds the files you don't need and lets you clear them safely. Free, offline and under 20 MB."
+msgstr ""
+
+#: patterns/hero-headline.php:38
+msgid "Watch the 2-minute tour"
+msgstr ""
+
+#: patterns/hero-headline.php:57 patterns/hero-mockup.php:24 patterns/landing-game.php:170 patterns/landing-social.php:186 patterns/versions.php:21
+msgid "Oct 2026"
+msgstr ""
+
+#: patterns/hero-mockup.php
+msgctxt "Pattern title"
+msgid "Hero with phone mockup"
+msgstr ""
+
+#: patterns/hero-mockup.php
+msgctxt "Pattern description"
+msgid "Page heading, short pitch, download buttons, file facts and SHA-256 checksum with a copy button, next to a phone mockup. Source: design/Main.dc.html hero."
+msgstr ""
+
+#: patterns/hero-mockup.php:15
+msgid "New in 2.4: faster duplicate scan"
+msgstr ""
+
+#: patterns/hero-mockup.php:16
+msgid "Free up phone storage in minutes — without losing anything you care about."
+msgstr ""
+
+#: patterns/hero-mockup.php:17
+msgid "Kitebox finds duplicate photos, oversized videos and leftover app files, then shows you exactly what will go. Nothing is deleted until you say so."
+msgstr ""
+
+#: patterns/hero-mockup.php:19
+msgid "Previous versions"
+msgstr ""
+
+#: patterns/icon-list.php
+msgctxt "Pattern title"
+msgid "Icon and text list"
+msgstr ""
+
+#: patterns/icon-list.php
+msgctxt "Pattern description"
+msgid "Six short benefits, each with an icon, without cards, in a 1/2/3-column grid. Source: design/Main.dc.html section 05."
+msgstr ""
+
+#: patterns/icon-list.php:16
+msgid "Why Kitebox"
+msgstr ""
+
+#: patterns/icon-list.php:17
+msgid "Small app, careful by default"
+msgstr ""
+
+#: patterns/icon-list.php:19
+msgid "Light download"
+msgstr ""
+
+#: patterns/icon-list.php:19
+msgid "Under 20 MB, so it installs fast even on slow connections."
+msgstr ""
+
+#: patterns/icon-list.php:20
+msgid "Easy on battery"
+msgstr ""
+
+#: patterns/icon-list.php:20
+msgid "Scans only when you ask. Nothing runs in the background."
+msgstr ""
+
+#: patterns/icon-list.php:21
+msgid "No pop-up ads"
+msgstr ""
+
+#: patterns/icon-list.php:21
+msgid "No full-screen ads interrupting you while you clean."
+msgstr ""
+
+#: patterns/icon-list.php:22
+msgid "Works offline"
+msgstr ""
+
+#: patterns/icon-list.php:22
+msgid "Every tool works without an internet connection."
+msgstr ""
+
+#: patterns/icon-list.php:23
+msgid "Dark mode"
+msgstr ""
+
+#: patterns/icon-list.php:23
+msgid "Follows your phone's theme, or pick light or dark yourself."
+msgstr ""
+
+#: patterns/icon-list.php:24
+msgid "Regular updates"
+msgstr ""
+
+#: patterns/icon-list.php:24
+msgid "New releases are listed below with a clear change log."
+msgstr ""
+
+#: patterns/install-steps.php
+msgctxt "Pattern title"
+msgid "Install guide"
+msgstr ""
+
+#: patterns/install-steps.php
+msgctxt "Pattern description"
+msgid "Three numbered step cards and a warning note about \"Install unknown apps\". Source: design/Main.dc.html section 06."
+msgstr ""
+
+#: patterns/install-steps.php:17 patterns/landing-game.php:152 patterns/landing-social.php:169
+msgid "Install in three steps"
+msgstr ""
+
+#: patterns/install-steps.php:18
+msgid "Kitebox is installed directly from this site as an APK file. It takes about a minute."
+msgstr ""
+
+#: patterns/install-steps.php:20 patterns/landing-game.php:155 patterns/landing-social.php:171
+msgid "Download the APK"
+msgstr ""
+
+#: patterns/install-steps.php:20 patterns/landing-game.php:155 patterns/landing-social.php:171
+msgid "Tap"
+msgstr ""
+
+#: patterns/install-steps.php:20
+msgid "When it finishes, check the file is 18.6 MB and, if you like, match the SHA-256 code."
+msgstr ""
+
+#: patterns/install-steps.php:21 patterns/landing-game.php:156 patterns/landing-social.php:172
+msgid "Allow this one install"
+msgstr ""
+
+#: patterns/install-steps.php:21
+msgid "Android will ask you to allow installs from your browser. Go to"
+msgstr ""
+
+#: patterns/install-steps.php:21
+msgid "and switch it on for your browser."
+msgstr ""
+
+#: patterns/install-steps.php:22
+msgid "Open and set up"
+msgstr ""
+
+#: patterns/install-steps.php:22
+msgid "Open the downloaded file, tap"
+msgstr ""
+
+#: patterns/install-steps.php:22 patterns/landing-game.php:157
+msgid "Install"
+msgstr ""
+
+#: patterns/install-steps.php:22
+msgid "then grant storage access so Kitebox can scan your files."
+msgstr ""
+
+#: patterns/install-steps.php:24
+msgid "Before you switch on \"Install unknown apps\":"
+msgstr ""
+
+#: patterns/install-steps.php:24
+msgid "it lets that browser install any APK, not just this one. Only download APKs from the developer's own site, and switch the setting back off once Kitebox is installed."
+msgstr ""
+
+#: patterns/landing-game.php
+msgctxt "Pattern title"
+msgid "Landing page: Game (Cloudhop)"
+msgstr ""
+
+#: patterns/landing-game.php
+msgctxt "Pattern description"
+msgid "The full Game landing page with demo copy for a fictional game: hero, features, two splits, screenshots, game info, system requirements, install guide, versions, safety and fair play, FAQ, community and a final call to action. Looks its best with the Game style variation. Source: design/Game-Main.dc.html."
+msgstr ""
+
+#: patterns/landing-game.php:19
+msgid "Season 3: Lantern Festival is live"
+msgstr ""
+
+#: patterns/landing-game.php:20
+msgid "Hop, dash and glide across a world above the clouds."
+msgstr ""
+
+#: patterns/landing-game.php:21
+msgid "Cloudhop is a one-thumb endless runner. Leap between floating islands, grab lanterns, dodge storms and chase your best score — online or off."
+msgstr ""
+
+#: patterns/landing-game.php:22 patterns/landing-game.php:81 patterns/landing-game.php:155 patterns/landing-game.php:239
+msgid "Download free"
+msgstr ""
+
+#: patterns/landing-game.php:23
+msgid "See gameplay"
+msgstr ""
+
+#: patterns/landing-game.php:28
+msgid "Rated"
+msgstr ""
+
+#: patterns/landing-game.php:30
+msgid "Free to play. Optional in-app purchases for cosmetic items only."
+msgstr ""
+
+#: patterns/landing-game.php:38
+msgid "Easy to pick up, hard to put down"
+msgstr ""
+
+#: patterns/landing-game.php:39
+msgid "Short runs for the bus ride, long streaks for the weekend."
+msgstr ""
+
+#: patterns/landing-game.php:41 patterns/landing-game.php:94
+msgid "Endless runs"
+msgstr ""
+
+#: patterns/landing-game.php:41
+msgid "Every run builds a new route of islands, gaps and storms."
+msgstr ""
+
+#: patterns/landing-game.php:42 patterns/landing-game.php:96
+msgid "Daily missions"
+msgstr ""
+
+#: patterns/landing-game.php:42
+msgid "Three fresh goals each day, with rewards for keeping a streak."
+msgstr ""
+
+#: patterns/landing-game.php:43 patterns/landing-game.php:99
+msgid "Power-ups"
+msgstr ""
+
+#: patterns/landing-game.php:43
+msgid "Glide wings, lantern magnets and bubble shields change every run."
+msgstr ""
+
+#: patterns/landing-game.php:44
+msgid "Plays offline"
+msgstr ""
+
+#: patterns/landing-game.php:44
+msgid "No connection needed. Missions and progress sync when you're back online."
+msgstr ""
+
+#: patterns/landing-game.php:45
+msgid "Weekly leagues"
+msgstr ""
+
+#: patterns/landing-game.php:45
+msgid "Climb a league of 30 players near your level. Fresh start every Monday."
+msgstr ""
+
+#: patterns/landing-game.php:46
+msgid "Cloud save"
+msgstr ""
+
+#: patterns/landing-game.php:46
+msgid "Switch phones without losing outfits, coins or your high score."
+msgstr ""
+
+#: patterns/landing-game.php:55
+msgid "Seasons"
+msgstr ""
+
+#: patterns/landing-game.php:56
+msgid "A new world every season"
+msgstr ""
+
+#: patterns/landing-game.php:57
+msgid "Each season brings a new island theme, music, missions and a free reward track. Play at your own pace — nothing is time-gated behind payment."
+msgstr ""
+
+#: patterns/landing-game.php:59
+msgid "New island theme and soundtrack"
+msgstr ""
+
+#: patterns/landing-game.php:60
+msgid "Free 40-level reward track"
+msgstr ""
+
+#: patterns/landing-game.php:61
+msgid "Limited events every weekend"
+msgstr ""
+
+#: patterns/landing-game.php:63
+msgid "See the new season"
+msgstr ""
+
+#: patterns/landing-game.php:64
+msgid "Season key art · 1200 × 900"
+msgstr ""
+
+#: patterns/landing-game.php:74
+msgid "Style"
+msgstr ""
+
+#: patterns/landing-game.php:75
+msgid "Collect outfits, gliders and trails"
+msgstr ""
+
+#: patterns/landing-game.php:76
+msgid "Earn over 60 looks just by playing. Everything you can buy is cosmetic, so it never makes runs easier."
+msgstr ""
+
+#: patterns/landing-game.php:78
+msgid "Unlock most items with coins you earn"
+msgstr ""
+
+#: patterns/landing-game.php:79
+msgid "No pay-to-win upgrades"
+msgstr ""
+
+#: patterns/landing-game.php:82
+msgid "Outfit lineup art · 1200 × 900"
+msgstr ""
+
+#: patterns/landing-game.php:90 patterns/landing-social.php:90 patterns/screenshots.php:16
+msgid "Screenshots"
+msgstr ""
+
+#: patterns/landing-game.php:91
+msgid "Take a look inside"
+msgstr ""
+
+#: patterns/landing-game.php:93
+msgid "Main menu"
+msgstr ""
+
+#: patterns/landing-game.php:95
+msgid "Outfits and gliders"
+msgstr ""
+
+#: patterns/landing-game.php:97
+msgid "Lantern Festival"
+msgstr ""
+
+#: patterns/landing-game.php:98
+msgid "Weekly league"
+msgstr ""
+
+#: patterns/landing-game.php:108
+msgid "Game info"
+msgstr ""
+
+#: patterns/landing-game.php:110
+msgid "Cloudhop — Endless Sky Runner"
+msgstr ""
+
+#: patterns/landing-game.php:111
+msgid "Arcade · by Cloudhop Studio (fictional)"
+msgstr ""
+
+#: patterns/landing-game.php:112
+msgid "Download 186 MB"
+msgstr ""
+
+#: patterns/landing-game.php:114
+msgid "3.2.0 (build 320)"
+msgstr ""
+
+#: patterns/landing-game.php:115
+msgid "Download size"
+msgstr ""
+
+#: patterns/landing-game.php:115
+msgid "186 MB (no extra data)"
+msgstr ""
+
+#: patterns/landing-game.php:121
+msgid "Genre"
+msgstr ""
+
+#: patterns/landing-game.php:121
+msgid "Arcade · Endless runner"
+msgstr ""
+
+#: patterns/landing-game.php:123
+msgid "In-app purchases"
+msgstr ""
+
+#: patterns/landing-game.php:123
+msgid "Optional · cosmetic only"
+msgstr ""
+
+#: patterns/landing-game.php:124 patterns/landing-game.php:183 patterns/safety.php:21
+msgid "Internet"
+msgstr ""
+
+#: patterns/landing-game.php:124
+msgid "Not needed to play"
+msgstr ""
+
+#: patterns/landing-game.php:125
+msgid "English, Urdu, Spanish +14"
+msgstr ""
+
+#: patterns/landing-game.php:127
+msgid "Sample figures for a fictional game. Replace them with your release data."
+msgstr ""
+
+#: patterns/landing-game.php:134 patterns/requirements.php:16
+msgid "Requirements"
+msgstr ""
+
+#: patterns/landing-game.php:136 patterns/requirements.php:18
+msgid "Most phones from the last five years run it smoothly. Recommended specs unlock 60 fps and high effects."
+msgstr ""
+
+#: patterns/landing-game.php:138 patterns/requirements.php:20
+msgid "Android"
+msgstr ""
+
+#: patterns/landing-game.php:138 patterns/requirements.php:20
+msgid "12 or newer"
+msgstr ""
+
+#: patterns/landing-game.php:139 patterns/requirements.php:21
+msgid "Memory (RAM)"
+msgstr ""
+
+#: patterns/landing-game.php:139 patterns/requirements.php:21
+msgid "3 GB"
+msgstr ""
+
+#: patterns/landing-game.php:139 patterns/requirements.php:21
+msgid "6 GB"
+msgstr ""
+
+#: patterns/landing-game.php:140 patterns/requirements.php:22
+msgid "Free storage"
+msgstr ""
+
+#: patterns/landing-game.php:140 patterns/requirements.php:22
+msgid "400 MB"
+msgstr ""
+
+#: patterns/landing-game.php:140 patterns/requirements.php:22
+msgid "1 GB"
+msgstr ""
+
+#: patterns/landing-game.php:141 patterns/requirements.php:23
+msgid "Graphics"
+msgstr ""
+
+#: patterns/landing-game.php:142 patterns/requirements.php:24
+msgid "Frame rate"
+msgstr ""
+
+#: patterns/landing-game.php:142 patterns/requirements.php:24
+msgid "30 fps"
+msgstr ""
+
+#: patterns/landing-game.php:142 patterns/requirements.php:24
+msgid "60 fps"
+msgstr ""
+
+#: patterns/landing-game.php:153
+msgid "The game is a single 186 MB APK. Use Wi-Fi if you can."
+msgstr ""
+
+#: patterns/landing-game.php:155
+msgid "and wait for the 186 MB file to finish."
+msgstr ""
+
+#: patterns/landing-game.php:157
+msgid "Open the file, tap"
+msgstr ""
+
+#: patterns/landing-game.php:157
+msgid "then"
+msgstr ""
+
+#: patterns/landing-game.php:157
+msgid "Play"
+msgstr ""
+
+#: patterns/landing-game.php:157
+msgid "No account needed to start."
+msgstr ""
+
+#: patterns/landing-game.php:159
+msgid "Only download Cloudhop from this site."
+msgstr ""
+
+#: patterns/landing-game.php:159
+msgid "\"Modded\" versions promising free coins often carry malware. Switch \"Install unknown apps\" back off after installing."
+msgstr ""
+
+#: patterns/landing-game.php:166 patterns/landing-social.php:182 patterns/newsletter.php:21
+msgid "Updates"
+msgstr ""
+
+#: patterns/landing-game.php:167 patterns/landing-social.php:183 patterns/versions.php:17
+msgid "Version history"
+msgstr ""
+
+#: patterns/landing-game.php:170
+msgid "Season 3: Lantern Festival, new glider"
+msgstr ""
+
+#: patterns/landing-game.php:171 patterns/landing-social.php:187 patterns/versions.php:22
+msgid "Sep 2026"
+msgstr ""
+
+#: patterns/landing-game.php:171
+msgid "181 MB"
+msgstr ""
+
+#: patterns/landing-game.php:171
+msgid "Smoother frame rate on older phones"
+msgstr ""
+
+#: patterns/landing-game.php:172 patterns/landing-social.php:188 patterns/versions.php:23
+msgid "Aug 2026"
+msgstr ""
+
+#: patterns/landing-game.php:172
+msgid "179 MB"
+msgstr ""
+
+#: patterns/landing-game.php:172
+msgid "Weekly leagues, cloud save"
+msgstr ""
+
+#: patterns/landing-game.php:180 patterns/landing-game.php:214
+msgid "Safety and fair play"
+msgstr ""
+
+#: patterns/landing-game.php:181
+msgid "Fun for the whole family"
+msgstr ""
+
+#: patterns/landing-game.php:183 patterns/landing-game.php:184 patterns/landing-game.php:185 patterns/landing-social.php:148 patterns/landing-social.php:149 patterns/privacy.php:30 patterns/privacy.php:31 patterns/safety.php:20 patterns/safety.php:21
+msgid "Optional"
+msgstr ""
+
+#: patterns/landing-game.php:183
+msgid "For leagues and cloud save. The game plays fully offline."
+msgstr ""
+
+#: patterns/landing-game.php:184
+msgid "Vibration"
+msgstr ""
+
+#: patterns/landing-game.php:184
+msgid "Light haptics when you land a jump. Turn off in settings."
+msgstr ""
+
+#: patterns/landing-game.php:185 patterns/safety.php:20
+msgid "Notifications"
+msgstr ""
+
+#: patterns/landing-game.php:185
+msgid "Mission reminders only. Off by default."
+msgstr ""
+
+#: patterns/landing-game.php:187 patterns/landing-social.php:148 patterns/privacy.php:30 patterns/safety.php:23
+msgid "Contacts"
+msgstr ""
+
+#: patterns/landing-game.php:187 patterns/safety.php:23
+msgid "Location"
+msgstr ""
+
+#: patterns/landing-game.php:187 patterns/safety.php:23
+msgid "Camera"
+msgstr ""
+
+#: patterns/landing-game.php:187 patterns/safety.php:23
+msgid "Microphone"
+msgstr ""
+
+#: patterns/landing-game.php:187 patterns/landing-social.php:152 patterns/privacy.php:34 patterns/safety.php:23
+msgid "SMS"
+msgstr ""
+
+#: patterns/landing-game.php:190
+msgid "Parent-friendly purchases"
+msgstr ""
+
+#: patterns/landing-game.php:192
+msgid "Every purchase asks for confirmation, and you can turn purchases off completely with a PIN in"
+msgstr ""
+
+#: patterns/landing-game.php:192
+msgid "Settings › Family"
+msgstr ""
+
+#: patterns/landing-game.php:195
+msgid "No loot boxes or random paid rewards"
+msgstr ""
+
+#: patterns/landing-game.php:196
+msgid "No chat with strangers"
+msgstr ""
+
+#: patterns/landing-game.php:197
+msgid "Optional rewarded ads only — never forced"
+msgstr ""
+
+#: patterns/landing-game.php:208
+msgid "Questions players ask"
+msgstr ""
+
+#: patterns/landing-game.php:210
+msgid "Is Cloudhop free?"
+msgstr ""
+
+#: patterns/landing-game.php:210
+msgid "Yes. You can play everything for free. Optional purchases are cosmetic and never affect gameplay."
+msgstr ""
+
+#: patterns/landing-game.php:211
+msgid "Will I lose my progress if I update?"
+msgstr ""
+
+#: patterns/landing-game.php:211
+msgid "No. Install the new version over the old one and your progress stays. Turn on cloud save to keep it across phones."
+msgstr ""
+
+#: patterns/landing-game.php:212
+msgid "The game lags on my phone. What can I do?"
+msgstr ""
+
+#: patterns/landing-game.php:212
+msgid "Open"
+msgstr ""
+
+#: patterns/landing-game.php:212
+msgid "Settings › Graphics"
+msgstr ""
+
+#: patterns/landing-game.php:212
+msgid "and choose Battery saver. Closing other apps and turning off battery saver mode on your phone also helps."
+msgstr ""
+
+#: patterns/landing-game.php:213 patterns/troubleshooting.php:20
+msgid "\"App not installed\" error"
+msgstr ""
+
+#: patterns/landing-game.php:213
+msgid "Make sure you have at least 400 MB free and that the download finished (186 MB). If an older copy came from another site, uninstall it first."
+msgstr ""
+
+#: patterns/landing-game.php:214
+msgid "Is it safe for kids?"
+msgstr ""
+
+#: patterns/landing-game.php:214
+msgid "It's rated for everyone, has no open chat, and purchases can be locked with a PIN. See"
+msgstr ""
+
+#: patterns/landing-game.php:215
+msgid "Can I play on PC or iPhone?"
+msgstr ""
+
+#: patterns/landing-game.php:215
+msgid "Not yet. Cloudhop is on Android phones and tablets for now."
+msgstr ""
+
+#: patterns/landing-game.php:225
+msgid "Join other players"
+msgstr ""
+
+#: patterns/landing-game.php:226
+msgid "Share high scores, get event news and vote on the next season."
+msgstr ""
+
+#: patterns/landing-game.php:228
+msgid "Player community"
+msgstr ""
+
+#: patterns/landing-game.php:229
+msgid "Trailers and tips"
+msgstr ""
+
+#: patterns/landing-game.php:230
+msgid "Fan art and events"
+msgstr ""
+
+#: patterns/landing-game.php:237
+msgid "Ready for your first run?"
+msgstr ""
+
+#: patterns/landing-game.php:238
+msgid "Version 3.2.0 · 186 MB · Android 8.0+ · Rated Everyone"
+msgstr ""
+
+#: patterns/landing-social.php
+msgctxt "Pattern title"
+msgid "Landing page: Social (Circlet)"
+msgstr ""
+
+#: patterns/landing-social.php
+msgctxt "Pattern description"
+msgid "The full Social landing page with demo copy for a fictional chat app: hero, features, two splits, screenshots, app information, privacy and safety, install guide, versions, FAQ, follow links and a final call to action. Looks its best with the Social style variation. Source: design/Social-Main.dc.html."
+msgstr ""
+
+#: patterns/landing-social.php:19
+msgid "New in 5.0: shared photo albums"
+msgstr ""
+
+#: patterns/landing-social.php:20
+msgid "Group chats for the people who actually matter."
+msgstr ""
+
+#: patterns/landing-social.php:21
+msgid "Circlet keeps your close friends and family in small private circles. No public feed, no follower counts — just conversations, plans and photos with your people."
+msgstr ""
+
+#: patterns/landing-social.php:23
+msgid "How we protect you"
+msgstr ""
+
+#: patterns/landing-social.php:30
+msgid "Free forever · no ads in chats"
+msgstr ""
+
+#: patterns/landing-social.php:38
+msgid "Everything a close group needs"
+msgstr ""
+
+#: patterns/landing-social.php:39
+msgid "Built for small groups of people who know each other, not for going viral."
+msgstr ""
+
+#: patterns/landing-social.php:41
+msgid "Private circles"
+msgstr ""
+
+#: patterns/landing-social.php:41
+msgid "Invite-only groups of up to 50 people. Nobody can find a circle unless you share the link."
+msgstr ""
+
+#: patterns/landing-social.php:42
+msgid "Voice notes"
+msgstr ""
+
+#: patterns/landing-social.php:42
+msgid "Hold to record, swipe to cancel, and play back at 1.5× speed."
+msgstr ""
+
+#: patterns/landing-social.php:43 patterns/landing-social.php:96
+msgid "Shared albums"
+msgstr ""
+
+#: patterns/landing-social.php:43
+msgid "Everyone adds photos from the trip to one album, in full quality."
+msgstr ""
+
+#: patterns/landing-social.php:44
+msgid "Plans and polls"
+msgstr ""
+
+#: patterns/landing-social.php:44
+msgid "Pick a time with a quick poll, then turn it into an event with reminders."
+msgstr ""
+
+#: patterns/landing-social.php:45 patterns/landing-social.php:99
+msgid "Calm notifications"
+msgstr ""
+
+#: patterns/landing-social.php:45
+msgid "Get a quiet daily summary for busy circles, and real alerts only for mentions."
+msgstr ""
+
+#: patterns/landing-social.php:46
+msgid "Works on slow networks"
+msgstr ""
+
+#: patterns/landing-social.php:46
+msgid "Data saver mode keeps chats smooth on 2G and patchy connections."
+msgstr ""
+
+#: patterns/landing-social.php:55
+msgid "Less noise"
+msgstr ""
+
+#: patterns/landing-social.php:56
+msgid "Social, without the scrolling"
+msgstr ""
+
+#: patterns/landing-social.php:57
+msgid "There's no endless feed to get lost in. Open Circlet, catch up with your people, and get on with your day."
+msgstr ""
+
+#: patterns/landing-social.php:59
+msgid "No public profiles or follower counts"
+msgstr ""
+
+#: patterns/landing-social.php:60
+msgid "No ads inside your conversations"
+msgstr ""
+
+#: patterns/landing-social.php:61
+msgid "\"Caught up\" screen when you've seen everything"
+msgstr ""
+
+#: patterns/landing-social.php:63 patterns/split.php:25
+msgid "See all features"
+msgstr ""
+
+#: patterns/landing-social.php:64
+msgid "Lifestyle photo · 1200 × 900"
+msgstr ""
+
+#: patterns/landing-social.php:74
+msgid "Plan together"
+msgstr ""
+
+#: patterns/landing-social.php:75
+msgid "From \"we should meet up\" to actually meeting"
+msgstr ""
+
+#: patterns/landing-social.php:76
+msgid "Polls settle the time, events send reminders, and the shared album collects the photos afterwards."
+msgstr ""
+
+#: patterns/landing-social.php:78
+msgid "One-tap RSVP: going, maybe, can't"
+msgstr ""
+
+#: patterns/landing-social.php:79
+msgid "Adds to your phone's calendar"
+msgstr ""
+
+#: patterns/landing-social.php:82
+msgid "Event screen render · 1200 × 900"
+msgstr ""
+
+#: patterns/landing-social.php:91
+msgid "A closer look"
+msgstr ""
+
+#: patterns/landing-social.php:93
+msgid "All your circles"
+msgstr ""
+
+#: patterns/landing-social.php:94
+msgid "Group chat"
+msgstr ""
+
+#: patterns/landing-social.php:95
+msgid "Events and polls"
+msgstr ""
+
+#: patterns/landing-social.php:97
+msgid "Voice notes and replies"
+msgstr ""
+
+#: patterns/landing-social.php:98
+msgid "Privacy controls"
+msgstr ""
+
+#: patterns/landing-social.php:110
+msgid "Circlet — Private Group Chat"
+msgstr ""
+
+#: patterns/landing-social.php:111
+msgid "Social · by Circlet Inc. (fictional)"
+msgstr ""
+
+#: patterns/landing-social.php:112
+msgid "Download 42 MB"
+msgstr ""
+
+#: patterns/landing-social.php:114
+msgid "5.0.2 (build 502)"
+msgstr ""
+
+#: patterns/landing-social.php:121
+msgid "Social · Messaging"
+msgstr ""
+
+#: patterns/landing-social.php:122
+msgid "Age requirement"
+msgstr ""
+
+#: patterns/landing-social.php:123
+msgid "Encryption"
+msgstr ""
+
+#: patterns/landing-social.php:123
+msgid "End-to-end for chats"
+msgstr ""
+
+#: patterns/landing-social.php:124
+msgid "Ads"
+msgstr ""
+
+#: patterns/landing-social.php:124
+msgid "None inside chats"
+msgstr ""
+
+#: patterns/landing-social.php:125
+msgid "English, Urdu, Hindi, Arabic +20"
+msgstr ""
+
+#: patterns/landing-social.php:136 patterns/privacy.php:18
+msgid "Privacy and safety"
+msgstr ""
+
+#: patterns/landing-social.php:137 patterns/privacy.php:19
+msgid "You're in control of who sees what"
+msgstr ""
+
+#: patterns/landing-social.php:139 patterns/privacy.php:21
+msgid "Encrypted chats"
+msgstr ""
+
+#: patterns/landing-social.php:139 patterns/privacy.php:21
+msgid "Messages, voice notes and photos are end-to-end encrypted. Not even we can read them."
+msgstr ""
+
+#: patterns/landing-social.php:140 patterns/privacy.php:22
+msgid "Not searchable"
+msgstr ""
+
+#: patterns/landing-social.php:140 patterns/privacy.php:22
+msgid "People can only reach you through an invite or a username you share."
+msgstr ""
+
+#: patterns/landing-social.php:141 patterns/privacy.php:23
+msgid "Block and report"
+msgstr ""
+
+#: patterns/landing-social.php:141 patterns/privacy.php:23
+msgid "Two taps from any message. Reports go to a human review team."
+msgstr ""
+
+#: patterns/landing-social.php:142 patterns/privacy.php:24
+msgid "Your data, your call"
+msgstr ""
+
+#: patterns/landing-social.php:142 patterns/privacy.php:24
+msgid "Export everything or delete your account from settings, any time."
+msgstr ""
+
+#: patterns/landing-social.php:143 patterns/privacy.php:25
+msgid "Teen protections"
+msgstr ""
+
+#: patterns/landing-social.php:143 patterns/privacy.php:25
+msgid "Accounts under 18 start private, with stricter invite rules by default."
+msgstr ""
+
+#: patterns/landing-social.php:144 patterns/privacy.php:26
+msgid "Kind by design"
+msgstr ""
+
+#: patterns/landing-social.php:144 patterns/privacy.php:26
+msgid "No likes or public counts, so there's nothing to compete over."
+msgstr ""
+
+#: patterns/landing-social.php:146 patterns/privacy.php:28
+msgid "Permissions, and why"
+msgstr ""
+
+#: patterns/landing-social.php:148 patterns/privacy.php:30
+msgid "Only if you choose \"Find friends\". Numbers are matched as anonymous codes."
+msgstr ""
+
+#: patterns/landing-social.php:149 patterns/privacy.php:31
+msgid "Microphone and camera"
+msgstr ""
+
+#: patterns/landing-social.php:149 patterns/privacy.php:31
+msgid "Only while you record a voice note or take a photo."
+msgstr ""
+
+#: patterns/landing-social.php:150 patterns/privacy.php:32
+msgid "Photos"
+msgstr ""
+
+#: patterns/landing-social.php:150 patterns/privacy.php:32
+msgid "Selected only"
+msgstr ""
+
+#: patterns/landing-social.php:150 patterns/privacy.php:32
+msgid "You pick which photos to share. The app never scans your gallery."
+msgstr ""
+
+#: patterns/landing-social.php:152 patterns/privacy.php:34
+msgid "Background location"
+msgstr ""
+
+#: patterns/landing-social.php:152 patterns/privacy.php:34
+msgid "Call logs"
+msgstr ""
+
+#: patterns/landing-social.php:155 patterns/privacy.php:37
+msgid "Get Circlet only from here"
+msgstr ""
+
+#: patterns/landing-social.php:157 patterns/privacy.php:39
+msgid "Copies on other sites can be changed to read your messages. Check the file's SHA-256 code on the download page before installing."
+msgstr ""
+
+#: patterns/landing-social.php:159 patterns/privacy.php:41
+msgid "Go to download page"
+msgstr ""
+
+#: patterns/landing-social.php:171
+msgid "The file is 42 MB."
+msgstr ""
+
+#: patterns/landing-social.php:173
+msgid "Sign up with your number"
+msgstr ""
+
+#: patterns/landing-social.php:173
+msgid "Open Circlet, verify your phone number, then create or join a circle."
+msgstr ""
+
+#: patterns/landing-social.php:175
+msgid "We'll never ask for your verification code."
+msgstr ""
+
+#: patterns/landing-social.php:175
+msgid "Anyone who messages you asking for it is trying to take over your account. Switch \"Install unknown apps\" back off after installing."
+msgstr ""
+
+#: patterns/landing-social.php:186
+msgid "Shared albums, faster photo uploads"
+msgstr ""
+
+#: patterns/landing-social.php:187
+msgid "40 MB"
+msgstr ""
+
+#: patterns/landing-social.php:187
+msgid "Events with RSVP and reminders"
+msgstr ""
+
+#: patterns/landing-social.php:188
+msgid "39 MB"
+msgstr ""
+
+#: patterns/landing-social.php:188
+msgid "Data saver mode for slow networks"
+msgstr ""
+
+#: patterns/landing-social.php:201
+msgid "Is Circlet free?"
+msgstr ""
+
+#: patterns/landing-social.php:201
+msgid "Yes, and there are no ads in your chats. An optional supporter plan adds extra storage for albums."
+msgstr ""
+
+#: patterns/landing-social.php:202
+msgid "Do my friends need Circlet too?"
+msgstr ""
+
+#: patterns/landing-social.php:202
+msgid "Yes. Send them an invite link from any circle; it opens this page so they can install safely."
+msgstr ""
+
+#: patterns/landing-social.php:203
+msgid "Can I move my chats to a new phone?"
+msgstr ""
+
+#: patterns/landing-social.php:203
+msgid "Turn on encrypted backup in"
+msgstr ""
+
+#: patterns/landing-social.php:203
+msgid "Settings › Chats › Backup"
+msgstr ""
+
+#: patterns/landing-social.php:203
+msgid "then sign in on the new phone and restore."
+msgstr ""
+
+#: patterns/landing-social.php:204
+msgid "I'm not getting the verification code"
+msgstr ""
+
+#: patterns/landing-social.php:204
+msgid "Check the number and country code, wait two minutes, then tap \"Call me instead\". Signal-blocking apps can also stop the message."
+msgstr ""
+
+#: patterns/landing-social.php:205
+msgid "How do I report someone?"
+msgstr ""
+
+#: patterns/landing-social.php:205
+msgid "Press and hold any message, then tap Report. You can block the person at the same time."
+msgstr ""
+
+#: patterns/landing-social.php:206
+msgid "How do I delete my account?"
+msgstr ""
+
+#: patterns/landing-social.php:206
+msgid "Go to"
+msgstr ""
+
+#: patterns/landing-social.php:206
+msgid "Settings › Account › Delete account"
+msgstr ""
+
+#: patterns/landing-social.php:206
+msgid "Your data is removed within 30 days."
+msgstr ""
+
+#: patterns/landing-social.php:214
+msgid "Stay in touch"
+msgstr ""
+
+#: patterns/landing-social.php:215
+msgid "Follow Circlet"
+msgstr ""
+
+#: patterns/landing-social.php:217
+msgid "Tips and stories"
+msgstr ""
+
+#: patterns/landing-social.php:218
+msgid "Product news"
+msgstr ""
+
+#: patterns/landing-social.php:219
+msgid "Help center"
+msgstr ""
+
+#: patterns/landing-social.php:219
+msgid "Guides and support"
+msgstr ""
+
+#: patterns/landing-social.php:226
+msgid "Start your first circle"
+msgstr ""
+
+#: patterns/landing-social.php:227
+msgid "Version 5.0.2 · 42 MB · Android 8.0+ · Ages 13+"
+msgstr ""
+
+#: patterns/landing-utility.php
+msgctxt "Pattern title"
+msgid "Landing page: Utility (Kitebox)"
+msgstr ""
+
+#: patterns/landing-utility.php
+msgctxt "Pattern description"
+msgid "The full Utility landing page: hero, features, two splits, screenshots, benefits, install guide, compatibility, versions, safety, troubleshooting, FAQ, community and a final call to action. Source: design/Main.dc.html."
+msgstr ""
+
+#: patterns/logos.php
+msgctxt "Pattern title"
+msgid "Logo strip"
+msgstr ""
+
+#: patterns/logos.php
+msgctxt "Pattern description"
+msgid "Small \"Featured in\" heading over six dashed logo slots (2/3/6 columns). Replace each slot's text with an Image block of a logo you have permission to use. Source: design/Sections.dc.html section E."
+msgstr ""
+
+#: patterns/logos.php:17
+msgid "Featured in"
+msgstr ""
+
+#. translators: %s: two-digit slot number.
+#: patterns/logos.php:26
+#, php-format
+msgid "Logo %s"
+msgstr ""
+
+#: patterns/newsletter.php
+msgctxt "Pattern title"
+msgid "Newsletter sign-up"
+msgstr ""
+
+#: patterns/newsletter.php
+msgctxt "Pattern description"
+msgid "Card with a heading and text next to a form slot. The theme does not send email or store addresses: replace the slot's text with the sign-up form block of your newsletter service's plugin. Email fields, buttons, hints and error messages placed in the slot are styled to match the design. Source: design/Sections.dc.html section J."
+msgstr ""
+
+#: patterns/newsletter.php:25
+msgid "Get notified about new versions"
+msgstr ""
+
+#: patterns/newsletter.php:29
+msgid "One short email per release. Unsubscribe any time."
+msgstr ""
+
+#: patterns/newsletter.php:37
+msgid "Sign-up form goes here"
+msgstr ""
+
+#: patterns/newsletter.php:37
+msgid "Replace this box with the form block from your newsletter plugin. Ask for the email address only, and say what you will send."
+msgstr ""
+
+#: patterns/posts-loop.php
+msgctxt "Pattern title"
+msgid "Posts loop"
+msgstr ""
+
+#: patterns/posts-loop.php
+msgctxt "Pattern description"
+msgid "Post list used by the index, archive and search templates."
+msgstr ""
+
+#: patterns/posts-loop.php:19
+msgid "Read more"
+msgstr ""
+
+#: patterns/posts-loop.php:32
+msgid "Nothing matched. Try a different search, or go back to the home page."
+msgstr ""
+
+#: patterns/privacy.php
+msgctxt "Pattern title"
+msgid "Privacy and safety"
+msgstr ""
+
+#: patterns/privacy.php
+msgctxt "Pattern description"
+msgid "Six privacy points with icons, then a permissions card (Optional badges and a \"Never requested\" list) next to a card that sends people to the download page. Source: design/Social-Main.dc.html section 06."
+msgstr ""
+
+#: patterns/requirements.php
+msgctxt "Pattern title"
+msgid "System requirements"
+msgstr ""
+
+#: patterns/requirements.php
+msgctxt "Pattern description"
+msgid "Table of minimum and recommended specs (Android version, memory, storage, graphics, frame rate), with the recommended column in bold. Source: design/Game-Main.dc.html section 06."
+msgstr ""
+
+#: patterns/reviews.php
+msgctxt "Pattern title"
+msgid "Reviews with rating summary"
+msgstr ""
+
+#: patterns/reviews.php
+msgctxt "Pattern description"
+msgid "Rating summary card (average, stars, count and a 5-to-1 star breakdown) next to two review cards. Ships with placeholders only: publish real reviews, with permission. Stars: add the class appcave-stars-1 to appcave-stars-5 to the stars paragraph. Source: design/Sections.dc.html section H."
+msgstr ""
+
+#: patterns/reviews.php:23
+msgid "[Sample review] Short quote about the main benefit goes here, in the reviewer's own words."
+msgstr ""
+
+#: patterns/reviews.php:24
+msgid "[Sample review] A longer quote can wrap onto several lines. Keep it real: only publish reviews people actually wrote, with their permission."
+msgstr ""
+
+#: patterns/reviews.php:32
+msgid "Reviews"
+msgstr ""
+
+#: patterns/reviews.php:36
+msgid "What people say"
+msgstr ""
+
+#: patterns/reviews.php:50
+msgid "Average [4.6] out of 5 stars"
+msgstr ""
+
+#: patterns/reviews.php:54
+msgid "Based on [2,480] ratings"
+msgstr ""
+
+#. translators: %d: star rating from 1 to 5.
+#: patterns/reviews.php:75
+#, php-format
+msgid "%d out of 5 stars"
+msgid_plural "%d out of 5 stars"
+msgstr[0] ""
+msgstr[1] ""
+
+#: patterns/reviews.php:93
+msgid "[Reviewer name]"
+msgstr ""
+
+#: patterns/reviews.php:97
+msgid "[Source] · [Date]"
+msgstr ""
+
+#: patterns/reviews.php:112
+msgid "Sample layout. Replace with real, verifiable reviews."
+msgstr ""
+
+#: patterns/safety.php
+msgctxt "Pattern title"
+msgid "Safety and permissions"
+msgstr ""
+
+#: patterns/safety.php
+msgctxt "Pattern description"
+msgid "What the app can access and why (with Required/Optional badges and a \"Never requested\" list), next to a card on checking the download's SHA-256 code. Source: design/Main.dc.html section 09."
+msgstr ""
+
+#: patterns/safety.php:16
+msgid "Safety and permissions"
+msgstr ""
+
+#: patterns/safety.php:17
+msgid "What the app can access, and why"
+msgstr ""
+
+#: patterns/safety.php:19
+msgid "Storage access"
+msgstr ""
+
+#: patterns/safety.php:19
+msgid "Required"
+msgstr ""
+
+#: patterns/safety.php:19
+msgid "To scan for duplicates and large files, and move the ones you pick to the bin."
+msgstr ""
+
+#: patterns/safety.php:20
+msgid "For a weekly reminder to review new clutter. Off by default."
+msgstr ""
+
+#: patterns/safety.php:21
+msgid "Only to check for updates. You can turn this off in settings."
+msgstr ""
+
+#: patterns/safety.php:27
+msgid "Check your download is genuine"
+msgstr ""
+
+#: patterns/safety.php:29
+msgid "Every release has a SHA-256 code. If the code of your file matches the one shown at the top of this page, the file hasn't been changed."
+msgstr ""
+
+#: patterns/safety.php:30
+msgid "On a computer, run:"
+msgstr ""
+
+#: patterns/safety.php:31
+msgid "On Android, a free hash-checker app can do the same. If the codes don't match, delete the file and download it again from this page."
+msgstr ""
+
+#: patterns/screenshots.php
+msgctxt "Pattern title"
+msgid "Screenshots carousel"
+msgstr ""
+
+#: patterns/screenshots.php
+msgctxt "Pattern description"
+msgid "Gallery with the \"Carousel\" style: screenshots in phone frames with captions, play/pause, previous/next and dots. Without JavaScript it is a scrolling row. Source: design/Main.dc.html section 04."
+msgstr ""
+
+#: patterns/screenshots.php:17
+msgid "See it before you install"
+msgstr ""
+
+#: patterns/screenshots.php:19
+msgid "Storage overview"
+msgstr ""
+
+#: patterns/screenshots.php:20
+msgid "Duplicate photos"
+msgstr ""
+
+#: patterns/screenshots.php:21
+msgid "Largest files"
+msgstr ""
+
+#: patterns/screenshots.php:22 patterns/split-reversed.php:19
+msgid "Safe bin"
+msgstr ""
+
+#: patterns/screenshots.php:24
+msgid "Cache cleaner"
+msgstr ""
+
+#: patterns/screenshots.php:25
+msgid "Settings and themes"
+msgstr ""
+
+#: patterns/sections-extra.php
+msgctxt "Pattern title"
+msgid "All extra sections (A to K)"
+msgstr ""
+
+#: patterns/sections-extra.php
+msgctxt "Pattern description"
+msgid "Every extra section in one page, in design order: big-headline hero, download banner, app information, stats, logo strip, tabs, video, reviews, changelog, newsletter and alerts. Use it to browse the sections, then keep the ones you need. Source: design/Sections.dc.html."
+msgstr ""
+
+#: patterns/split-reversed.php
+msgctxt "Pattern title"
+msgid "Split reversed: image and text"
+msgstr ""
+
+#: patterns/split-reversed.php
+msgctxt "Pattern description"
+msgid "Image on the left and text on the right on wide screens; text stays first for screen readers and on phones. Source: design/Main.dc.html section 03."
+msgstr ""
+
+#: patterns/split-reversed.php:20
+msgid "Changed your mind? Restore it in one tap"
+msgstr ""
+
+#: patterns/split-reversed.php:21
+msgid "Nothing you remove is gone straight away. Files wait in the bin for 30 days, and you can put any of them back exactly where they were."
+msgstr ""
+
+#: patterns/split-reversed.php:23
+msgid "Restores to the original folder"
+msgstr ""
+
+#: patterns/split-reversed.php:24
+msgid "Empty the bin early whenever you like"
+msgstr ""
+
+#: patterns/split-reversed.php:27 patterns/split.php:26
+msgid "Image placeholder · 1200 × 900"
+msgstr ""
+
+#: patterns/split.php
+msgctxt "Pattern title"
+msgid "Split: text and image"
+msgstr ""
+
+#: patterns/split.php
+msgctxt "Pattern description"
+msgid "Text with a check list and a button on one side, an image on the other (image on the right on wide screens). Source: design/Main.dc.html section 02."
+msgstr ""
+
+#: patterns/split.php:17
+msgid "How it works"
+msgstr ""
+
+#: patterns/split.php:18
+msgid "One scan shows you what's taking up space"
+msgstr ""
+
+#: patterns/split.php:19
+msgid "Kitebox sorts everything it finds into clear groups, so you can review a whole category at once instead of digging through folders."
+msgstr ""
+
+#: patterns/split.php:21
+msgid "Groups duplicates, large files and cache separately"
+msgstr ""
+
+#: patterns/split.php:22
+msgid "Shows how much space each group will free"
+msgstr ""
+
+#: patterns/split.php:23
+msgid "Previews every file before you remove it"
+msgstr ""
+
+#: patterns/stats.php
+msgctxt "Pattern title"
+msgid "Stats row"
+msgstr ""
+
+#: patterns/stats.php
+msgctxt "Pattern description"
+msgid "Four large figures with labels in a 2/4-column grid. Ships with bracketed placeholder figures: enter only numbers you can back up. Source: design/Sections.dc.html section D."
+msgstr ""
+
+#: patterns/stats.php:16
+msgid "Average rating"
+msgstr ""
+
+#: patterns/stats.php:17
+msgid " GB"
+msgstr ""
+
+#: patterns/stats.php:17
+msgid "Typical space freed"
+msgstr ""
+
+#: patterns/stats.php:26
+msgid "By the numbers"
+msgstr ""
+
+#: patterns/stats.php:30
+msgid "Trusted on phones everywhere"
+msgstr ""
+
+#: patterns/stats.php:62
+msgid "Placeholder figures. Replace them with numbers you can verify."
+msgstr ""
+
+#: patterns/tabs.php
+msgctxt "Pattern title"
+msgid "Category tabs"
+msgstr ""
+
+#: patterns/tabs.php
+msgctxt "Pattern description"
+msgid "Core Tabs block with the \"Pill tabs\" style: three tabs, each with a heading, text, check list and image. Arrow keys, Home and End move between tabs; without JavaScript the panels are shown one after another. Source: design/Sections.dc.html section F."
+msgstr ""
+
+#: patterns/tabs.php:16
+msgid "Clean"
+msgstr ""
+
+#: patterns/tabs.php:17
+msgid "Clear clutter safely"
+msgstr ""
+
+#: patterns/tabs.php:18
+msgid "Find duplicates, big files and leftover cache, and review everything before it goes."
+msgstr ""
+
+#: patterns/tabs.php:19
+msgid "Grouped by type and size"
+msgstr ""
+
+#: patterns/tabs.php:19
+msgid "Preview before removing"
+msgstr ""
+
+#: patterns/tabs.php:22
+msgid "Organise"
+msgstr ""
+
+#: patterns/tabs.php:23
+msgid "Find any file fast"
+msgstr ""
+
+#: patterns/tabs.php:24
+msgid "A clean file manager for internal storage and SD cards."
+msgstr ""
+
+#: patterns/tabs.php:25
+msgid "Search across all folders"
+msgstr ""
+
+#: patterns/tabs.php:25
+msgid "Sort by size, date or type"
+msgstr ""
+
+#: patterns/tabs.php:25
+msgid "Move and rename in bulk"
+msgstr ""
+
+#: patterns/tabs.php:28
+msgid "Protect"
+msgstr ""
+
+#: patterns/tabs.php:30
+msgid "Every scan runs on your phone. Nothing is uploaded."
+msgstr ""
+
+#: patterns/tabs.php:31
+msgid "Works fully offline"
+msgstr ""
+
+#: patterns/tabs.php:31
+msgid "No account needed"
+msgstr ""
+
+#: patterns/tabs.php:31
+msgid "Minimal permissions"
+msgstr ""
+
+#: patterns/tabs.php:45
+msgid "Explore"
+msgstr ""
+
+#: patterns/tabs.php:49
+msgid "Three tools, one app"
+msgstr ""
+
+#: patterns/tabs.php:55 patterns/tabs.php:56
+msgid "App modes"
+msgstr ""
+
+#. translators: %s: tab name.
+#: patterns/tabs.php:86
+#, php-format
+msgid "%s · image 1200 × 900"
+msgstr ""
+
+#: patterns/template-404.php
+msgctxt "Pattern title"
+msgid "Page not found content"
+msgstr ""
+
+#: patterns/template-404.php
+msgctxt "Pattern description"
+msgid "Message, search form and link home for the 404 template."
+msgstr ""
+
+#: patterns/template-404.php:13
+msgid "Page not found"
+msgstr ""
+
+#: patterns/template-404.php:17
+msgid "The page you were looking for has moved or no longer exists. Search the site or go back to the home page."
+msgstr ""
+
+#: patterns/template-404.php:20 patterns/template-search.php:14
+msgid "Search"
+msgstr ""
+
+#: patterns/template-404.php:20 patterns/template-search.php:14
+msgid "Search this site"
+msgstr ""
+
+#: patterns/template-404.php:25
+msgid "Go to the home page"
+msgstr ""
+
+#: patterns/template-archive.php
+msgctxt "Pattern title"
+msgid "Archive content"
+msgstr ""
+
+#: patterns/template-archive.php
+msgctxt "Pattern description"
+msgid "Archive title, description and post list."
+msgstr ""
+
+#: patterns/template-index.php
+msgctxt "Pattern title"
+msgid "Blog index content"
+msgstr ""
+
+#: patterns/template-index.php
+msgctxt "Pattern description"
+msgid "Heading and post list for the blog index."
+msgstr ""
+
+#: patterns/template-index.php:13
+msgid "Latest posts"
+msgstr ""
+
+#: patterns/template-search.php
+msgctxt "Pattern title"
+msgid "Search results content"
+msgstr ""
+
+#: patterns/template-search.php
+msgctxt "Pattern description"
+msgid "Search title, search form and results."
+msgstr ""
+
+#: patterns/troubleshooting.php
+msgctxt "Pattern title"
+msgid "Troubleshooting"
+msgstr ""
+
+#: patterns/troubleshooting.php
+msgctxt "Pattern description"
+msgid "Common install problems as an accordion (native details, works without JavaScript). Source: design/Main.dc.html section 10."
+msgstr ""
+
+#: patterns/troubleshooting.php:18
+msgid "Fix common install problems"
+msgstr ""
+
+#: patterns/troubleshooting.php:20
+msgid "An older copy is usually in the way. Uninstall any previous Kitebox version, make sure you have at least 100 MB free, then open the APK again."
+msgstr ""
+
+#: patterns/troubleshooting.php:21
+msgid "\"There was a problem parsing the package\""
+msgstr ""
+
+#: patterns/troubleshooting.php:21
+msgid "The download was probably cut short. Delete the file, download it again, and check it is 18.6 MB. Also confirm your phone runs Android 8.0 or newer."
+msgstr ""
+
+#: patterns/troubleshooting.php:22
+msgid "The Install button is greyed out"
+msgstr ""
+
+#: patterns/troubleshooting.php:22
+msgid "A screen overlay (like a blue-light filter or chat bubble) can block it. Turn those off for a moment and try again."
+msgstr ""
+
+#: patterns/troubleshooting.php:23
+#, php-format
+msgid "The scan stays at 0%"
+msgstr ""
+
+#: patterns/troubleshooting.php:23
+msgid "Storage access wasn't granted. Go to"
+msgstr ""
+
+#: patterns/troubleshooting.php:23
+msgid "Settings › Apps › Kitebox › Permissions"
+msgstr ""
+
+#: patterns/troubleshooting.php:23
+msgid "and allow access to files."
+msgstr ""
+
+#: patterns/troubleshooting.php:24
+msgid "Files on my SD card don't show up"
+msgstr ""
+
+#: patterns/troubleshooting.php:24
+msgid "Open Kitebox, tap the storage picker at the top, choose your SD card and approve the one-time access prompt."
+msgstr ""
+
+#: patterns/versions.php
+msgctxt "Pattern title"
+msgid "Version history"
+msgstr ""
+
+#: patterns/versions.php
+msgctxt "Pattern description"
+msgid "Table of releases with date, size, changes and a download link; scrolls inside its own box on small screens. Source: design/Main.dc.html section 08."
+msgstr ""
+
+#: patterns/versions.php:18
+msgid "Use the latest version unless a newer one doesn't work on your phone."
+msgstr ""
+
+#: patterns/versions.php:21
+msgid "Faster duplicate scan, bin filters"
+msgstr ""
+
+#: patterns/versions.php:22
+msgid "18.2 MB"
+msgstr ""
+
+#: patterns/versions.php:22
+msgid "SD card support, new home screen"
+msgstr ""
+
+#: patterns/versions.php:23
+msgid "17.5 MB"
+msgstr ""
+
+#: patterns/versions.php:23
+msgid "Fixes for Android 15 permissions"
+msgstr ""
+
+#: patterns/versions.php:24
+msgid "Jun 2026"
+msgstr ""
+
+#: patterns/versions.php:24
+msgid "17.1 MB"
+msgstr ""
+
+#: patterns/versions.php:24
+msgid "Added 30-day safe bin"
+msgstr ""
+
+#: patterns/video.php
+msgctxt "Pattern title"
+msgid "Video with transcript"
+msgstr ""
+
+#: patterns/video.php
+msgctxt "Pattern description"
+msgid "16:9 video area with a transcript below in a native details element. Ships with a poster image: replace it with a Video block (set Preload to None and add a poster) or a YouTube/Vimeo embed. Never autoplays. Source: design/Sections.dc.html section G."
+msgstr ""
+
+#: patterns/video.php:19
+msgid "Video tour"
+msgstr ""
+
+#: patterns/video.php:23
+msgid "See Kitebox in two minutes"
+msgstr ""
+
+#: patterns/video.php:31
+msgid "Free up 6 GB in two minutes"
+msgstr ""
+
+#: patterns/video.php:31
+msgid "1:42 · Video placeholder: replace this image with your video"
+msgstr ""
+
+#: patterns/video.php:35
+msgid "Read the transcript"
+msgstr ""
+
+#: patterns/video.php:36
+msgid "Open Kitebox and tap Scan. In a few seconds you'll see your storage split into duplicates, large files and app cache. Tap a group to review it, untick anything you want to keep, then tap Move to bin. Files stay in the bin for 30 days in case you change your mind."
+msgstr ""
+
+#: styles/colors/game-orange.json
+msgctxt "Style variation name"
+msgid "Game: Orange"
+msgstr ""
+
+#: styles/colors/game-red.json
+msgctxt "Style variation name"
+msgid "Game: Red"
+msgstr ""
+
+#: styles/colors/game-teal.json
+msgctxt "Style variation name"
+msgid "Game: Teal"
+msgstr ""
+
+#: styles/colors/game-violet.json
+msgctxt "Style variation name"
+msgid "Game: Violet"
+msgstr ""
+
+#: styles/colors/social-indigo.json
+msgctxt "Style variation name"
+msgid "Social: Indigo"
+msgstr ""
+
+#: styles/colors/social-orange.json
+msgctxt "Style variation name"
+msgid "Social: Orange"
+msgstr ""
+
+#: styles/colors/social-rose.json
+msgctxt "Style variation name"
+msgid "Social: Rose"
+msgstr ""
+
+#: styles/colors/social-teal.json
+msgctxt "Style variation name"
+msgid "Social: Teal"
+msgstr ""
+
+#: styles/colors/utility-indigo.json
+msgctxt "Style variation name"
+msgid "Utility: Indigo"
+msgstr ""
+
+#: styles/colors/utility-orange.json
+msgctxt "Style variation name"
+msgid "Utility: Orange"
+msgstr ""
+
+#: styles/colors/utility-rose.json
+msgctxt "Style variation name"
+msgid "Utility: Rose"
+msgstr ""
+
+#: styles/colors/utility-teal.json
+msgctxt "Style variation name"
+msgid "Utility: Teal"
+msgstr ""
+
+#: styles/game.json
+msgctxt "Style variation name"
+msgid "Game"
+msgstr ""
+
+#: styles/social.json
+msgctxt "Style variation name"
+msgid "Social"
+msgstr ""
+
+#: styles/typography/game.json
+msgctxt "Style variation name"
+msgid "Baloo 2 and Nunito"
+msgstr ""
+
+#: styles/typography/social.json
+msgctxt "Style variation name"
+msgid "Outfit and DM Sans"
+msgstr ""
+
+#: styles/typography/utility.json
+msgctxt "Style variation name"
+msgid "Plus Jakarta Sans and Inter"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header (simple)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer (simple)"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page without title"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Download page"
+msgstr ""

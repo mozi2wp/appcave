@@ -7,7 +7,11 @@
     "test:report": "playwright show-report",
     "fonts": "node tools/copy-fonts.js",
     "contrast": "node tools/contrast.js",
-    "styles": "node tools/build-styles.js"
+    "styles": "node tools/build-styles.js",
+    "minify": "node tools/minify.js",
+    "pot": "php tools/make-pot.php . appcave languages/appcave.pot \"AppCave\" && php tools/make-pot.php ../../plugins/appcave-kit appcave-kit ../../plugins/appcave-kit/languages/appcave-kit.pot \"AppCave Kit\"",
+    "zip": "node tools/minify.js --check && node tools/build-zip.js",
+    "screenshot": "playwright test tests/screenshot.spec.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4",

@@ -34,7 +34,7 @@
 /* Chip: small outlined button (design .chip-btn), used for "Copy". */
 .wp-block-button.is-style-chip > .wp-block-button__link {
 	gap: 6px;
-	min-height: 40px;
+	min-height: 44px;
 	padding: 0 14px;
 	background: transparent;
 	color: var(--wp--preset--color--contrast);

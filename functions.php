@@ -18,6 +18,9 @@
  * Phase 7 (plugin): the patterns use the AppCave Kit plugin's blocks and
  * bindings when it is active (inc/sections.php); dismissible notice that
  * recommends the plugin.
+ * Phase 8 (hardening): minified assets (.min files, SCRIPT_DEBUG loads the
+ * sources); extra-section and download styles split out of group.css and
+ * loaded only where used.
  *
  * @package AppCave
  */
@@ -42,11 +45,34 @@ function appcave_version() {
 }
 
 /**
+ * Theme-relative path of the file to load: the .min copy (written by
+ * `npm run minify`) unless SCRIPT_DEBUG is on or the copy is missing.
+ *
+ * @param string $file Theme-relative path of the source file, e.g. assets/css/base.css.
+ * @return string
+ */
+function appcave_asset( $file ) {
+	if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
+		return $file;
+	}
+	$min = preg_replace( '/\.(css|js)$/', '.min.$1', $file );
+	return file_exists( get_theme_file_path( $min ) ) ? $min : $file;
+}
+
+/**
  * Theme supports and editor styles.
  */
 function appcave_setup() {
 	load_theme_textdomain( 'appcave', get_template_directory() . '/languages' );
-	add_editor_style( array( 'assets/css/base.css', 'assets/css/frame.css' ) );
+	add_editor_style(
+		array(
+			'assets/css/base.css',
+			'assets/css/frame.css',
+			// Section styles that load on demand on the front end (see appcave_enqueue_section_styles()).
+			'assets/css/blocks/group-extra.css',
+			'assets/css/blocks/download.css',
+		)
+	);
 
 	// The theme prints its own skip link (works without JavaScript, matches the design).
 	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_block_template_skip_link' );
@@ -140,15 +166,20 @@ add_action( 'wp_head', 'appcave_head_early', 1 );
  * Front-end styles and scripts.
  */
 function appcave_enqueue_assets() {
-	$uri = get_template_directory_uri();
+	wp_enqueue_style( 'appcave-base', get_theme_file_uri( appcave_asset( 'assets/css/base.css' ) ), array(), appcave_version() );
+	wp_enqueue_style( 'appcave-dark', get_theme_file_uri( appcave_asset( 'assets/css/dark.css' ) ), array( 'appcave-base' ), appcave_version() );
+	wp_enqueue_style( 'appcave-frame', get_theme_file_uri( appcave_asset( 'assets/css/frame.css' ) ), array( 'appcave-base' ), appcave_version() );
 
-	wp_enqueue_style( 'appcave-base', $uri . '/assets/css/base.css', array(), appcave_version() );
-	wp_enqueue_style( 'appcave-dark', $uri . '/assets/css/dark.css', array( 'appcave-base' ), appcave_version() );
-	wp_enqueue_style( 'appcave-frame', $uri . '/assets/css/frame.css', array( 'appcave-base' ), appcave_version() );
+	// Section styles, enqueued by appcave_enqueue_section_styles() when their sections are on the page.
+	// They build on group.css. Its handle is normally registered when a Group block renders;
+	// registering it here too keeps the dependency whole on a page without one.
+	wp_register_style( 'appcave-block-group', get_theme_file_uri( appcave_asset( 'assets/css/blocks/group.css' ) ), array(), appcave_version() );
+	wp_register_style( 'appcave-group-extra', get_theme_file_uri( appcave_asset( 'assets/css/blocks/group-extra.css' ) ), array( 'appcave-block-group' ), appcave_version() );
+	wp_register_style( 'appcave-download', get_theme_file_uri( appcave_asset( 'assets/css/blocks/download.css' ) ), array( 'appcave-block-group' ), appcave_version() );
 
 	wp_register_script(
 		'appcave-theme-toggle',
-		$uri . '/assets/js/theme-toggle.js',
+		get_theme_file_uri( appcave_asset( 'assets/js/theme-toggle.js' ) ),
 		array(),
 		appcave_version(),
 		array(
@@ -158,7 +189,7 @@ function appcave_enqueue_assets() {
 	);
 	wp_register_script(
 		'appcave-carousel',
-		$uri . '/assets/js/carousel.js',
+		get_theme_file_uri( appcave_asset( 'assets/js/carousel.js' ) ),
 		array(),
 		appcave_version(),
 		array(
@@ -192,7 +223,7 @@ function appcave_enqueue_assets() {
 
 	wp_register_script(
 		'appcave-copy',
-		$uri . '/assets/js/copy.js',
+		get_theme_file_uri( appcave_asset( 'assets/js/copy.js' ) ),
 		array(),
 		appcave_version(),
 		array(
@@ -355,14 +386,66 @@ function appcave_enqueue_block_styles() {
 			'core/' . $block,
 			array(
 				'handle' => 'appcave-block-' . $block,
-				'src'    => get_theme_file_uri( 'assets/css/blocks/' . $block . '.css' ),
-				'path'   => get_theme_file_path( 'assets/css/blocks/' . $block . '.css' ),
+				'src'    => get_theme_file_uri( appcave_asset( 'assets/css/blocks/' . $block . '.css' ) ),
+				'path'   => get_theme_file_path( appcave_asset( 'assets/css/blocks/' . $block . '.css' ) ),
 				'ver'    => appcave_version(),
 			)
 		);
 	}
 }
 add_action( 'init', 'appcave_enqueue_block_styles' );
+
+/**
+ * Load the extra-section and download-page styles only on pages that use them.
+ *
+ * The landing-page sections live in group.css. The extra sections A to K
+ * (group-extra.css) and the download page (download.css) are separate files,
+ * enqueued here when a block carries one of their class names. Block themes
+ * render the page before wp_head, so the styles still print in <head>.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_enqueue_section_styles( $block_content, $block ) {
+	static $done = array();
+
+	$markers = array(
+		'appcave-group-extra' => array( 'appcave-bighero', 'appcave-strip', 'appcave-info', 'appcave-stat', 'appcave-logo', 'appcave-video', 'appcave-review', 'appcave-rating', 'appcave-news', 'appcave-sample-note', 'appcave-section--banner', 'appcave-section--bighero', 'appcave-chips--facts', 'appcave-alert__', 'appcave-release__', 'is-style-timeline' ),
+		'appcave-download'    => array( 'appcave-dl-', 'appcave-checksum', 'appcave-note', 'appcave-panel', 'appcave-version-pick', 'appcave-checks--inline', 'is-style-panel', 'is-style-step-list' ),
+	);
+
+	if ( count( $done ) === count( $markers ) ) {
+		return $block_content;
+	}
+
+	if ( isset( $block['blockName'] ) && 0 === strpos( (string) $block['blockName'], 'appcave-kit/' ) && empty( $done['appcave-download'] ) ) {
+		wp_enqueue_style( 'appcave-download' );
+		$done['appcave-download'] = true;
+	}
+
+	$classes = isset( $block['attrs']['className'] ) ? preg_split( '/\s+/', (string) $block['attrs']['className'] ) : array();
+	if ( ! $classes ) {
+		return $block_content;
+	}
+
+	foreach ( $markers as $handle => $prefixes ) {
+		if ( ! empty( $done[ $handle ] ) ) {
+			continue;
+		}
+		foreach ( $classes as $class_name ) {
+			foreach ( $prefixes as $prefix ) {
+				if ( 0 === strpos( $class_name, $prefix ) ) {
+					wp_enqueue_style( $handle );
+					$done[ $handle ] = true;
+					continue 3;
+				}
+			}
+		}
+	}
+	return $block_content;
+}
+add_filter( 'render_block', 'appcave_enqueue_section_styles', 10, 2 );
 
 /**
  * Pattern categories.
@@ -586,6 +669,65 @@ function appcave_inline_feature_icon( $block_content, $block ) {
 	);
 }
 add_filter( 'render_block_core/image', 'appcave_inline_feature_icon', 10, 2 );
+
+/**
+ * Width and height of a theme SVG (assets/images or assets/icons), from its own
+ * width and height attributes.
+ *
+ * @param string $file Theme-relative path.
+ * @return int[]|null Array of width and height, or null.
+ */
+function appcave_svg_size( $file ) {
+	static $cache = array();
+	if ( array_key_exists( $file, $cache ) ) {
+		return $cache[ $file ];
+	}
+	$cache[ $file ] = null;
+	$path           = get_theme_file_path( $file );
+	if ( ! is_readable( $path ) ) {
+		return null;
+	}
+	$head = (string) file_get_contents( $path, false, null, 0, 512 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
+	if ( preg_match( '/<svg\b[^>]*\bwidth="(\d+)"[^>]*\bheight="(\d+)"/', $head, $m ) ) {
+		$cache[ $file ] = array( (int) $m[1], (int) $m[2] );
+	}
+	return $cache[ $file ];
+}
+
+/**
+ * Theme images in patterns: add width and height so the browser reserves their
+ * space (no layout shift) and WordPress can choose lazy loading and fetch
+ * priority for them, as it does for Media Library images.
+ *
+ * The attributes are added when the page is rendered, not saved in the
+ * patterns, so the blocks stay valid in the editor. Images that already have
+ * a width, or that are not theme files, are left alone.
+ *
+ * @param string $block_content Rendered block.
+ * @return string
+ */
+function appcave_theme_image_size( $block_content ) {
+	if ( false === strpos( $block_content, '/assets/' ) ) {
+		return $block_content;
+	}
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	if ( ! $tags->next_tag( 'img' ) || null !== $tags->get_attribute( 'width' ) ) {
+		return $block_content;
+	}
+	$src     = (string) $tags->get_attribute( 'src' );
+	$pattern = '#/' . preg_quote( get_template(), '#' ) . '/(assets/(?:images|icons)/[a-z0-9-]+\.svg)(?:\?[^"\']*)?$#';
+	if ( ! preg_match( $pattern, $src, $match ) ) {
+		return $block_content;
+	}
+	$size = appcave_svg_size( $match[1] );
+	if ( ! $size ) {
+		return $block_content;
+	}
+	$tags->set_attribute( 'width', (string) $size[0] );
+	$tags->set_attribute( 'height', (string) $size[1] );
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'appcave_theme_image_size', 9 );
 
 /**
  * Carousel (Gallery block, "Carousel" style): label it as a carousel region,

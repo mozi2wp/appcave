@@ -126,16 +126,18 @@
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
-	gap: 4px;
-	margin-top: 8px;
+	gap: 0;
+	margin-top: 2px;
 }
 
+/* 36 x 44px hit area (44px touch-target bar), same 36px pitch as the design's
+   32px dots with a 4px gap; the visible dot is the span. */
 .appcave-carousel__dot {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 32px;
-	height: 32px;
+	width: 36px;
+	height: 44px;
 	padding: 0;
 	border: 0;
 	border-radius: 999px;

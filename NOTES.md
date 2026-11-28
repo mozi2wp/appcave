@@ -1,12 +1,14 @@
 # Progress notes
 
 ## Current state
-- Phase: 7 (Plugin "AppCave Kit") — built and checked in the browser 2026-11-28. First run: theme lint clean; plugin lint 6 errors / 16 warnings (formatting, a closure in add_action, *.asset.php file name) and 8 failing older tests (they expected the static download card) — all fixed 2026-11-28. Waiting for the user's second plugin lint, npm test, and the two git commits (theme repo, new plugin repo).
-- Next task: if lint and tests are clean, commit Phase 7, then Phase 8.
+- Phase: 8 (Hardening). 2026-11-28: user reports composer lint, npm test, npm run screenshot and npm run zip all finished without errors (dist\appcave.1.0.0.zip and dist\appcave-kit.1.0.0.zip built).
+- Still open: Theme Check and Plugin Check results, the size-budget decision (see Phase 8 notes), the two git commits. Lighthouse, Rich Results Test, theme unit test data and the RTL language switch are manual checks listed in "How to run the Phase 8 checks".
+- Next task: record those results, then submit.
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
 - Plugin name / slug / text domain: AppCave Kit / appcave-kit / appcave-kit (decided 2026-11-27). Folder: D:\XAMPP\htdocs\dev\wp-content\plugins\appcave-kit
+- WordPress.org username (readme Contributors): mozi2wp (2026-11-28). Theme URI / Author URI / Plugin URI: left out for 1.0.0 (2026-11-28).
 - Parent theme: none — standalone block theme, no GeneratePress (confirmed 2026-11-27, matches PLAN.md).
 - Requires at least: WordPress 7.1 (decided 2026-11-27) → use core Tabs and core Accordion blocks.
 - Theme folder: D:\XAMPP\htdocs\dev\wp-content\themes\appcave (renamed from gp-child, 2026-11-27).
@@ -286,12 +288,67 @@ Plugin folder: D:\XAMPP\htdocs\dev\wp-content\plugins\appcave-kit (its own git r
 - Plugin readme.txt, screenshots and Plugin Check are still to do. Plugin URI and Author URI are placeholders.
 - Plugin CSS is one file (assets/css/blocks.css, about 9 KB unminified), loaded only on pages with a plugin block.
 
+## Phase 8 notes (2026-11-28)
+Theme 1.0.0, plugin 1.0.0. Done in a chat session without a shell on the user's computer, so PHPCS, Playwright, Theme Check and Plugin Check were not run here (PHP syntax of every file was checked with php -l).
+
+### Requirements checked (2026-11-28)
+- Theme review requirements (make.wordpress.org/themes/handbook/review/required/): readme.txt with Contributors (one username), Requires at least, Tested up to, Requires PHP, License, License URI; short description up to 150 characters; a Resources list with licence, copyright and source of every bundled file, in one file; screenshot.png at most 1200 x 900 and 4:3, not an advert; prefixes of at least four letters; no custom post types, blocks, MIME types or shortcodes in the theme; dismissible admin notices; no remote assets (Google Fonts excepted); minified files must ship with their sources; no hidden files, zips or .git in the zip. Theme URI and Author URI are optional and must point to the theme or author.
+- Plugin guidelines (developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/, last modified 2026-03-11): 18 guidelines. Nothing about APK or file hosting specifically; relevant are #2 (developer responsible for contents), #7 (no tracking without consent), #8 (no third-party executable code, no CDNs except fonts), #11 (notices limited and dismissible), #12 (at most 5 readme tags), #17 (slug must not start with another product's term). Readme: "Tested up to" is the major version only; Stable tag must match the plugin version.
+- No rule found against a plugin that lets administrators upload APK files. Both readmes say that site owners are responsible for the files they host (PLAN.md asked for this).
+
+### What changed
+- style.css and appcave-kit.php: version 1.0.0; Theme URI, Author URI and Plugin URI removed (were example.com placeholders; user's choice 2026-11-28). Tag rtl-language-support added.
+- readme.txt (theme): description, AppCave Kit note, hosted-files note, privacy (only localStorage "appcave-color-mode"), installation, FAQ, changelog, Resources (six OFL fonts with copyright lines from their OFL.txt; icons credited to Lucide ISC / Feather MIT because several icon paths match Lucide; own images GPL). Contributors: mozi2wp.
+- readme.txt (plugin): 5 tags, Stable tag 1.0.0, description, hosted-files and privacy sections, FAQ (filters, no aggregateRating), screenshots list (the images go in the SVN assets folder after approval, not in the zip).
+- uninstall.php (plugin): deletes the appcave_kit option and the _appcave_kit_sha256 meta; uploaded files stay.
+- Plugin: removed load_plugin_textdomain() (WordPress.org language packs load on their own since 4.6; Plugin Check flags the call). editor.asset.php version 1.0.0.
+- SVG metadata: the embedded c2pa block is stripped from all 59 icons and images (489 KB -> 31 KB). All 59 had it, not only the Phase 1-3 ones.
+- Minified assets: tools/minify.js (`npm run minify`, no dependencies) writes .min.css / .min.js next to every file in assets/css, assets/css/blocks and assets/js. functions.php appcave_asset() loads the .min file unless SCRIPT_DEBUG is on. Checked here: every .min.css gives the same CSSOM as its source in Chromium (whitespace-normalised), every .min.js the same tokens and AST (espree). Run `npm run minify` after every CSS or JS change; `npm run zip` refuses out-of-date .min files.
+- group.css split in three: group.css (landing sections + Phase 6 landing pieces), group-extra.css (sections A-K), download.css (download page + Phase 6 download banner). appcave_enqueue_section_styles() (render_block filter) enqueues the last two only when a block carries one of their class names (or an AppCave Kit block is on the page). Both depend on appcave-block-group, so they print after it as before. All three are in add_editor_style(). Checked: the rules are unchanged (35,808 characters before, 35,806 after, the difference is two blank lines); the class-name trigger tested with a PHP harness.
+- Translation templates: languages/appcave.pot (792 strings) and ..\..\plugins\appcave-kit\languages\appcave-kit.pot (150), written by tools/make-pot.php (no WP-CLI needed; covers PHP calls with translators comments, wp.i18n calls in JS, pattern titles and descriptions, theme.json part and template titles, style variation titles, block.json). `npm run pot` rebuilds both.
+- tools/build-zip.js (`npm run zip`): builds dist\appcave.1.0.0.zip and dist\appcave-kit.1.0.0.zip from .distignore, refuses hidden files, zips, OS junk, XML other than phpcs.xml, mixed line endings, a missing readme.txt or screenshot.png, a screenshot that is not 4:3 up to 1200x900, and out-of-date .min files. Tested here on copies: both zips valid, top level holds only shipped files.
+- .distignore: theme also leaves out lint.txt, dist, .claude, .vscode, .DS_Store; plugin also dist, .claude, .vscode, *.md. .gitignore: dist/.
+- tests/hardening.spec.js: on all seven demo pages: axe with wcag2a/2aa/21a/21aa/22aa + best-practice tags in light and dark; no horizontal scroll at 320/390/768/1024/1280/1920; title, one h1, heading outline, img alt + width + height, no vague link text, no theme meta description, controls at least 44px tall (24px wide), no request to another host, RTL (dir="rtl") without horizontal scroll (+ screenshots rtl-front-*.png, rtl-download-*.png). Also: skip link is the first Tab stop with a 3px ring and moves to #main; reduced motion keeps the carousel still; size report of theme CSS and JS on the front page (printed, not asserted).
+- tests/screenshot.spec.js (`npm run screenshot`): writes screenshot.png, 1200 x 900, front page, Utility look, light mode. playwright.config.js skips it in a plain `npm test`.
+
+### Fixes after the first Phase 8 run (2026-11-28)
+User's run: theme lint 2 errors, plugin lint clean, npm test 75 passed, 7 failed (all in "structure, SEO basics and touch targets"), 1 skipped. Size report: theme CSS 88.5 KB incl. 18.9 KB inline, JS 14.7 KB, all unminified files (see below).
+- Lint: two doc comments started with a lower-case word (functions.php appcave_enqueue_section_styles, tools/make-pot.php usage line). Reworded.
+- Theme images had no width and height (WordPress adds them only for Media Library images). New render filter appcave_theme_image_size() adds the SVG's own width and height to Image blocks that show a theme file from assets/images or assets/icons, at render time, so the saved blocks stay valid. WordPress then also sets fetchpriority/lazy loading on them.
+- Copy buttons were 40px tall (design value). Chip buttons (theme is-style-chip and the plugin's appcave-kit-chip) are now at least 44px, the touch-target bar.
+- The extra-sections page prints a meta description built from its text. It is not from the theme or AppCave Kit (no such output in either); WordPress or another active plugin adds it on pages with expanded content. The test now checks that the theme's own files print none.
+- The size report listed .css/.js, not .min files: the theme was still loading the sources. Most likely SCRIPT_DEBUG is true in wp-config.php on the local site (appcave_asset() then loads the sources on purpose). Re-measure with SCRIPT_DEBUG off.
+
+- Second run (2026-11-28): lint clean, 78 passed, 4 failed (touch targets only). Carousel dots were 32 x 32px and footer menu links 36px tall (design values; both pass WCAG 2.5.8 at 24px, but not the plan's 44px bar). Dots are now 36 x 44px hit areas with no gap (same 36px pitch, same row width, visible dot unchanged); footer links are 44px tall (the footer columns grow by 8px per link).
+- Size report still showed the unminified files: SCRIPT_DEBUG is probably still true in wp-config.php.
+
+### RTL
+- CSS already uses logical properties throughout; the only physical left/right values are the decorative clouds in the Game download banner. Arrows that point a direction (back button, link-card arrow, carousel buttons, rating bars, link lists, stars) are flipped under [dir="rtl"]; carousel.js handles RTL scrolling and arrow keys. hardening.spec.js checks layout with dir="rtl"; a real check with an RTL site language (Settings > General > Site Language: العربية or עברית) is still to do by hand, because it also loads core's RTL styles.
+
+### Size budget (open decision)
+- Front page after minifying (estimate from file sizes): theme CSS about 65 KB (was about 107 KB unminified), JS about 11 KB (toggle 1.2 + carousel 7.9 + copy 2.1). Budgets are 40 KB and 8 KB uncompressed, so both are still missed. Gzipped, the CSS is roughly 12-15 KB. Options: (a) accept and restate the budget as compressed size, (b) a further pass that splits list.css, paragraph.css and image.css by look and section the way group.css is now split, and trims carousel.js. hardening.spec.js prints the real numbers.
+
+### How to run the Phase 8 checks (CMD, from the theme folder)
+1. cd /d D:\XAMPP\htdocs\dev\wp-content\themes\appcave
+2. composer lint
+3. vendor\bin\phpcs --standard=..\..\plugins\appcave-kit\phpcs.xml.dist ..\..\plugins\appcave-kit
+4. npm run minify   (already run in this session; repeat after any CSS/JS change)
+5. npm test   (needs the seven demo pages, AppCave Kit active, Styles at Default)
+6. npm run screenshot   (writes screenshot.png; open it and check it looks right)
+7. In WP admin: Tools > Theme Check (AppCave) and Tools > Plugin Check (AppCave Kit). Turn on WP_DEBUG first. Expect: none of the earlier REQUIRED items (readme.txt, screenshot.png) remain.
+8. Lighthouse in Edge DevTools (mobile, logged out, http://localhost/dev/): Performance 95+, SEO 100, LCP < 2.0 s, CLS < 0.05, TBT < 100 ms. XAMPP is not a production server; note the numbers.
+9. Rich Results Test: paste the page HTML (View source of /dev/ and /dev/download/) into https://search.google.com/test/rich-results (Code tab). Expect a warning about the missing rating only.
+10. Theme unit test data: Tools > Import > WordPress, file from https://github.com/WordPress/theme-test-data (themeunittestdata.wordpress.xml), on a copy of the site or a fresh one; look at posts, archives, search and 404.
+11. RTL by hand: Settings > General > Site Language: Arabic, look at the front and download pages at 390 and 1280px, switch back.
+12. npm run zip   (writes dist\appcave.1.0.0.zip and dist\appcave-kit.1.0.0.zip)
+13. Commit both repos (commands in the chat reply).
+
 ## Open issues
 - Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.
-- Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ by hand before Phase 8.
+- Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ and https://wordpress.org/plugins/appcave-kit/ by hand before submitting (a 404 means the name is free).
 - `npm test` passes with Edge (2026-11-27, Phase 0 smoke test).
 - Phase 1 verified 2026-11-27: fonts copied and loading, `composer lint` clean (phpcs.xml.dist array syntax updated), `npm test` 6/6, screenshots at 390/1280 in light and dark reviewed against Main.dc.html.
 - Fixed after the screenshot review: removed the zero paragraph margins from theme.json (they cancelled block-gap spacing, so text touched headings); Buttons block gap set to 12px as in the design.
 - Front page: Settings > Reading must use a static page. front-page.html renders post content, so "Your latest posts" on the front page shows the wrong thing.
 - For Phase 3: the 3-column card grid in the design (.grid-3: 2 columns from 640px, 3 from 1024px) needs its own pattern layout; the fixture's auto-fill grid is only a stand-in.
-- Theme URI and Author URI are placeholders (https://example.com/). Replace before Phase 8.
+- (Done in Phase 8) Theme URI and Author URI placeholders removed; add real URLs in a later release.

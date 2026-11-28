@@ -359,7 +359,7 @@ html {
 .appcave-footer .appcave-footer-nav .wp-block-navigation-item__content {
 	display: inline-flex;
 	align-items: center;
-	min-height: 36px;
+	min-height: 44px; /* design 36px; 44px is the touch-target bar */
 	color: var(--wp--preset--color--muted);
 	text-decoration: none;
 }
