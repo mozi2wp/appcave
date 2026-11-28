@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GTA VI PC release tracker</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+.r{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.d{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:700 15px/1 Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;box-sizing:border-box}
+.bp{background:var(--accent);color:var(--on)}.bp:hover{filter:brightness(1.1)}
+.bg{border-color:var(--line);color:var(--text);background:transparent}.bg:hover{border-color:var(--accent)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px}
+.eb{font:600 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--a2)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font:600 13px/1.2 Inter,sans-serif;background:var(--s2);color:var(--text)}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}.nav a:hover{color:var(--text)}
+.lk{color:var(--a3);font-weight:700;text-decoration:none}.lk:hover{text-decoration:underline}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+:focus-visible{outline:3px solid var(--a3);outline-offset:2px}
+@media(max-width:900px){.hide-m{display:none!important}.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:901px){.show-m{display:none!important}}
+</style>
+</helmet>
+
+<div class="r" style="--bg: {{t.bg}}; --s1: {{t.s1}}; --s2: {{t.s2}}; --line: {{t.line}}; --text: {{t.text}}; --muted: {{t.muted}}; --accent: {{t.accent}}; --a2: {{t.a2}}; --a3: {{t.a3}}; --on: {{t.on}}">
+<!-- Affiliate / fan notice bar -->
+<div style="background: var(--s2); border-bottom: 1px solid var(--line)">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; padding-top: 8px; padding-bottom: 8px; font-size: 13px; color: var(--muted); text-align: center">
+    <span>Independent fan site — not affiliated with Rockstar Games or Take-Two Interactive.</span>
+    <span>We may earn a commission from store links. <a class="lk" href="#site-footer">How we earn</a></span>
+  </div>
+</div>
+
+<!-- Header -->
+<header style="position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line)">
+  <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px">
+    <a href="Hub-Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" style="fill: var(--accent)"></circle><rect x="2" y="18" width="30" height="2.5" style="fill: var(--bg)"></rect><rect x="2" y="23" width="30" height="2.5" style="fill: var(--bg)"></rect><rect x="2" y="27.5" width="30" height="2.5" style="fill: var(--bg)"></rect></svg>
+      <span class="d" style="font-size: 24px">{{siteName}}</span>
+    </a>
+    <nav class="nav hide-m" aria-label="Main" style="display: flex; gap: 26px">
+      <a href="Hub-Buy.dc.html">Where to buy</a>
+      <a href="Hub-PC.dc.html">PC tracker</a>
+      <a href="Hub-Guide.dc.html">Guides</a>
+      <a href="Hub-Similar.dc.html">Games like GTA VI</a>
+    </nav>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <a class="btn bp hide-m" href="Hub-Buy.dc.html" style="min-height: 44px">Compare prices</a>
+      <details class="show-m" style="position: relative">
+        <summary class="btn bg" aria-label="Open menu" style="min-height: 44px; padding: 0 12px">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </summary>
+        <nav class="nav card" aria-label="Mobile" style="position: absolute; right: 0; top: 52px; width: 240px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+          <a href="Hub-Buy.dc.html">Where to buy</a>
+          <a href="Hub-PC.dc.html">PC tracker</a>
+          <a href="Hub-Guide.dc.html">Guides</a>
+          <a href="Hub-Similar.dc.html">Games like GTA VI</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+
+<main>
+<!-- Hero -->
+<section style="padding: 48px 0 64px; border-bottom: 1px solid var(--line)">
+  <div class="wrap g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <nav aria-label="Breadcrumb" style="font-size: 14px; color: var(--muted)"><a class="lk" href="Hub-Main.dc.html">Home</a> / <span>GTA VI</span> / <span aria-current="page">PC release</span></nav>
+      <h1 class="d" style="font-size: clamp(48px, 6.5vw, 84px)">GTA VI <span style="color: var(--a3)">PC</span> release date</h1>
+      <p style="margin: 0; color: var(--muted); font-size: 18px">Everything confirmed so far about GTA VI on PC — date, stores, price and system requirements. We update this page the moment Rockstar announces anything.</p>
+      <p style="margin: 0; font: 600 12px/1.4 'JetBrains Mono', monospace; color: var(--muted)">LAST CHECKED [DATE] · BY [AUTHOR]</p>
+    </div>
+    <div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 20px; border-color: var(--a3)">
+      <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 12px; border: 3px solid var(--a2); box-sizing: border-box"></span><span class="eb" style="color: var(--a2)">Status</span></div>
+      <p class="d" style="font-size: 56px">Not announced</p>
+      <dl class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0">
+        <div><dt class="eb" style="color: var(--muted)">Console launch</dt><dd style="margin: 6px 0 0; font-weight: 800; font-size: 20px">Nov 19, 2026</dd></div>
+        <div><dt class="eb" style="color: var(--muted)">Days since</dt><dd style="margin: 6px 0 0; font-weight: 800; font-size: 20px">{{daysSince}}</dd></div>
+      </dl>
+      <form action="#" aria-label="PC release alert" style="display: flex; flex-wrap: wrap; gap: 10px">
+        <label for="pc2-email" style="flex-basis: 100%; font-weight: 700">Get one email when the date drops</label>
+        <input id="pc2-email" type="email" placeholder="you@email.com" required style="flex: 1 1 200px; min-height: 52px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--text); padding: 0 16px; font: 500 16px Inter, sans-serif; box-sizing: border-box">
+        <button class="btn bp" type="submit" style="min-height: 52px">Alert me</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Confirmed vs not -->
+<section style="padding: 72px 0">
+  <div class="wrap">
+    <span class="eb">What we know</span>
+    <h2 class="d" style="font-size: clamp(36px, 4.5vw, 54px); margin: 12px 0 24px">Confirmed vs still unknown</h2>
+    <div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+      <div class="card" style="padding: 26px">
+        <h3 style="margin: 0 0 14px; display: flex; gap: 10px; align-items: center; font-size: 20px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color: var(--a3)"><path d="m5 12 5 5 9-10"></path></svg>Confirmed</h3>
+        <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--muted)">
+          <li>A PC version is planned for after the console launch.</li>
+          <li>Rockstar put consoles first because most of its players are there.</li>
+          <li>Console launch: November 19, 2026 on PS5 and Xbox Series X|S.</li>
+        </ul>
+      </div>
+      <div class="card" style="padding: 26px">
+        <h3 style="margin: 0 0 14px; display: flex; gap: 10px; align-items: center; font-size: 20px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="color: var(--a2)"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>Not announced yet</h3>
+        <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--muted)">
+          <li>Release date or window</li>
+          <li>PC price and editions</li>
+          <li>Stores (Steam, Epic Games Store, Rockstar Store)</li>
+          <li>Minimum and recommended system requirements</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- History -->
+<section style="padding: 72px 0; background: var(--s1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+  <div class="wrap">
+    <span class="eb">The pattern</span>
+    <h2 class="d" style="font-size: clamp(36px, 4.5vw, 54px); margin: 12px 0 8px">How long PC usually waits</h2>
+    <p style="margin: 0 0 28px; color: var(--muted)">Months between console and PC launch for Rockstar's last big releases. Not a prediction — just history.</p>
+    <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
+      <sc-for list="{{history}}" as="h" hint-placeholder-count="3">
+        <li style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center">
+          <span><b>{{h.game}}</b><br><span style="font-size: 13px; color: var(--muted)">{{h.dates}}</span></span>
+          <span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="{{h.bar}}"></span><span class="d" style="font-size: 24px; color: var(--a2); white-space: nowrap">{{h.months}}</span></span>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+</section>
+
+<!-- Requirements -->
+<section style="padding: 72px 0">
+  <div class="wrap" style="max-width: 960px">
+    <span class="eb">PC specs</span>
+    <h2 class="d" style="font-size: clamp(36px, 4.5vw, 54px); margin: 12px 0 8px">System requirements</h2>
+    <p style="margin: 0 0 24px; color: var(--muted)">Rockstar hasn't published PC requirements. We'll fill this table from the official store page — no guesses.</p>
+    <div class="card" style="overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; min-width: 560px">
+        <thead><tr style="text-align: left; font: 600 12px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted)"><th scope="col" style="padding: 16px 22px">Part</th><th scope="col" style="padding: 16px 12px">Minimum</th><th scope="col" style="padding: 16px 22px">Recommended</th></tr></thead>
+        <tbody>
+          <sc-for list="{{reqs}}" as="q" hint-placeholder-count="6">
+            <tr style="border-top: 1px solid var(--line)"><th scope="row" style="padding: 16px 22px; text-align: left">{{q}}</th><td style="padding: 16px 12px; font-family: 'JetBrains Mono', monospace; color: var(--a2)">TBA</td><td style="padding: 16px 22px; font-family: 'JetBrains Mono', monospace; color: var(--a2)">TBA</td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Stores -->
+<section style="padding: 0 0 72px">
+  <div class="wrap">
+    <span class="eb">PC stores</span>
+    <h2 class="d" style="font-size: clamp(36px, 4.5vw, 54px); margin: 12px 0 24px">Where it'll be sold</h2>
+    <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{pcStores}}" as="p" hint-placeholder-count="3">
+        <article class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px; border-style: dashed">
+          <h3 style="margin: 0; font-size: 20px">{{p}}</h3>
+          <p style="margin: 0; color: var(--muted)">No store page yet. [Swap in the affiliate link once listed.]</p>
+          <span class="btn bg" aria-disabled="true" style="margin-top: auto; opacity: .6; cursor: default">Not listed yet</span>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- Updates log + play now -->
+<section style="padding: 72px 0; background: var(--s1); border-top: 1px solid var(--line)">
+  <div class="wrap g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+    <div>
+      <span class="eb">Update log</span>
+      <h2 class="d" style="font-size: 40px; margin: 12px 0 20px">What changed</h2>
+      <ol style="list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 18px">
+        <li style="padding-left: 18px"><span class="eb" style="color: var(--muted)">[DATE]</span><p style="margin: 4px 0 0">[What changed — e.g. "Store listing spotted on Steam."]</p></li>
+        <li style="padding-left: 18px"><span class="eb" style="color: var(--muted)">Nov 19, 2026</span><p style="margin: 4px 0 0">Console launch. No PC date given.</p></li>
+      </ol>
+    </div>
+    <div class="card" style="padding: 28px; background: var(--bg); display: flex; flex-direction: column; gap: 14px">
+      <span class="eb" style="color: var(--a3)">Play on PC today</span>
+      <h2 class="d" style="font-size: 40px">Can't wait?</h2>
+      <p style="margin: 0; color: var(--muted)">GTA V, Red Dead Redemption 2, Cyberpunk 2077 and more open-world games are on PC right now.</p>
+      <a class="btn bp" href="Hub-Similar.dc.html" style="align-self: flex-start">Games like GTA VI on PC</a>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer id="site-footer" style="border-top: 1px solid var(--line); background: var(--s1); padding: 56px 0 40px">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+    <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span class="d" style="font-size: 26px">{{siteName}}</span>
+        <p style="margin: 0; color: var(--muted); font-size: 15px">Prices, guides and release news for GTA VI and open-world games.</p>
+      </div>
+      <nav class="nav" aria-label="Footer" style="display: flex; flex-direction: column; gap: 10px">
+        <a href="Hub-Buy.dc.html">Where to buy</a><a href="Hub-PC.dc.html">PC tracker</a><a href="Hub-Guide.dc.html">Guides</a><a href="Hub-Similar.dc.html">Games like GTA VI</a>
+      </nav>
+      <nav class="nav" aria-label="Site" style="display: flex; flex-direction: column; gap: 10px">
+        <a href="#[ABOUT]">About</a><a href="#[CONTACT]">Contact</a><a href="#[PRIVACY]">Privacy policy</a><a href="#[AFFILIATE-POLICY]">Affiliate disclosure</a>
+      </nav>
+    </div>
+    <div style="border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">
+      <p style="margin: 0"><b style="color: var(--text)">Affiliate disclosure:</b> some links are affiliate links. If you buy through them we may earn a commission, at no extra cost to you. It never changes which games we cover.</p>
+      <p style="margin: 0">{{siteName}} is an independent fan site and is not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto and all game names are trademarks of their respective owners.</p>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preset":{"editor":"enum","options":["sunset","nightcity","frontier"],"default":"sunset","section":"Look"},"siteName":{"editor":"text","default":"Sunset Wire","section":"Brand"},"$preview":{"width":1280,"height":3400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      sunset: { bg: '#0E0B1F', s1: '#18132D', s2: '#241C42', line: '#3A2F5E', text: '#FFF5F8', muted: '#C9BEDD', accent: '#FF4D97', a2: '#FFA34D', a3: '#2EE6D6', on: '#1A0612' },
+      nightcity: { bg: '#0A0D12', s1: '#121821', s2: '#1B2431', line: '#2C3A4C', text: '#F2F7FA', muted: '#A9B6C4', accent: '#F5E642', a2: '#36E0FF', a3: '#FF6B8F', on: '#0A0D12' },
+      frontier: { bg: '#17110C', s1: '#221912', s2: '#2E2219', line: '#4A3828', text: '#F8EFE4', muted: '#CDBBA6', accent: '#E8A24A', a2: '#EE8458', a3: '#A9C995', on: '#1A0F05' }
+    };
+    const launch = Date.UTC(2026, 10, 19);
+    const days = Math.max(0, Math.floor((Date.now() - launch) / 86400000));
+    const H = [['GTA IV', 'Apr 2008 → Dec 2008', 8, '~8 months'], ['Red Dead Redemption 2', 'Oct 2018 → Nov 2019', 13, '13 months'], ['GTA V', 'Sep 2013 → Apr 2015', 19, '19 months']];
+    return {
+      t: P[this.props.preset] || P.sunset,
+      siteName: this.props.siteName ?? 'Sunset Wire',
+      daysSince: String(days),
+      history: H.map((h) => ({ game: h[0], dates: h[1], months: h[3], bar: 'display: block; height: 18px; border-radius: 6px; background: var(--accent); width: ' + Math.round(h[2] / 20 * 100) + '%' })),
+      reqs: ['Operating system', 'Processor', 'Graphics card', 'Memory', 'Storage', 'DirectX'],
+      pcStores: ['Steam', 'Epic Games Store', 'Rockstar Store']
+    };
+  }
+}
+</script>
+</body>
+</html>

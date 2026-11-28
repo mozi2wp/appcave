@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide article template</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+.r{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.d{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:700 15px/1 Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;box-sizing:border-box}
+.bp{background:var(--accent);color:var(--on)}.bp:hover{filter:brightness(1.1)}
+.bg{border-color:var(--line);color:var(--text);background:transparent}.bg:hover{border-color:var(--accent)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px}
+.eb{font:600 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--a2)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font:600 13px/1.2 Inter,sans-serif;background:var(--s2);color:var(--text)}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}.nav a:hover{color:var(--text)}
+.lk{color:var(--a3);font-weight:700;text-decoration:none}.lk:hover{text-decoration:underline}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+:focus-visible{outline:3px solid var(--a3);outline-offset:2px}
+@media(max-width:900px){.hide-m{display:none!important}.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:901px){.show-m{display:none!important}}
+</style>
+</helmet>
+
+<div class="r" style="--bg: {{t.bg}}; --s1: {{t.s1}}; --s2: {{t.s2}}; --line: {{t.line}}; --text: {{t.text}}; --muted: {{t.muted}}; --accent: {{t.accent}}; --a2: {{t.a2}}; --a3: {{t.a3}}; --on: {{t.on}}">
+<!-- Affiliate / fan notice bar -->
+<div style="background: var(--s2); border-bottom: 1px solid var(--line)">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; padding-top: 8px; padding-bottom: 8px; font-size: 13px; color: var(--muted); text-align: center">
+    <span>Independent fan site — not affiliated with Rockstar Games or Take-Two Interactive.</span>
+    <span>We may earn a commission from store links. <a class="lk" href="#site-footer">How we earn</a></span>
+  </div>
+</div>
+
+<!-- Header -->
+<header style="position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line)">
+  <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px">
+    <a href="Hub-Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" style="fill: var(--accent)"></circle><rect x="2" y="18" width="30" height="2.5" style="fill: var(--bg)"></rect><rect x="2" y="23" width="30" height="2.5" style="fill: var(--bg)"></rect><rect x="2" y="27.5" width="30" height="2.5" style="fill: var(--bg)"></rect></svg>
+      <span class="d" style="font-size: 24px">{{siteName}}</span>
+    </a>
+    <nav class="nav hide-m" aria-label="Main" style="display: flex; gap: 26px">
+      <a href="Hub-Buy.dc.html">Where to buy</a>
+      <a href="Hub-PC.dc.html">PC tracker</a>
+      <a href="Hub-Guide.dc.html">Guides</a>
+      <a href="Hub-Similar.dc.html">Games like GTA VI</a>
+    </nav>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <a class="btn bp hide-m" href="Hub-Buy.dc.html" style="min-height: 44px">Compare prices</a>
+      <details class="show-m" style="position: relative">
+        <summary class="btn bg" aria-label="Open menu" style="min-height: 44px; padding: 0 12px">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </summary>
+        <nav class="nav card" aria-label="Mobile" style="position: absolute; right: 0; top: 52px; width: 240px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+          <a href="Hub-Buy.dc.html">Where to buy</a>
+          <a href="Hub-PC.dc.html">PC tracker</a>
+          <a href="Hub-Guide.dc.html">Guides</a>
+          <a href="Hub-Similar.dc.html">Games like GTA VI</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+
+<main>
+<article>
+  <header style="padding: 40px 0 36px; border-bottom: 1px solid var(--line)">
+    <div class="wrap" style="max-width: 1040px; display: flex; flex-direction: column; gap: 16px">
+      <nav aria-label="Breadcrumb" style="font-size: 14px; color: var(--muted)"><a class="lk" href="Hub-Main.dc.html">Home</a> / <a class="lk" href="#">Guides</a> / <span aria-current="page">[Guide title]</span></nav>
+      <span class="eb" style="color: var(--a3)">[Category] · GTA VI</span>
+      <h1 class="d" style="font-size: clamp(42px, 5.5vw, 68px)">[Guide title — the exact search phrase]</h1>
+      <p style="margin: 0; color: var(--muted); font-size: 19px; max-width: 64ch">[One-sentence answer to the search question, right up top.]</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; color: var(--muted)">
+        <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 36px; background: var(--s2); border: 1px solid var(--line)"></span>
+        <span>By <b style="color: var(--text)">[Author]</b></span><span aria-hidden="true">·</span><span>Updated [Date]</span><span aria-hidden="true">·</span><span>[N] min read</span>
+      </div>
+      <div aria-hidden="true" style="margin-top: 12px; aspect-ratio: 21 / 9; border-radius: 22px; background: var(--s2); border: 1px solid var(--line); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box"><span style="font: 600 11px/1 'JetBrains Mono', monospace; color: var(--muted); letter-spacing: .08em">[FEATURED IMAGE — YOUR OWN SCREENSHOT]</span></div>
+    </div>
+  </header>
+
+  <div class="wrap" style="max-width: 1040px; padding-top: 40px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+    <!-- TOC -->
+    <nav aria-label="On this page" class="card" style="flex: 1 1 220px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+      <span class="eb">On this page</span>
+      <a class="lk" href="#s1" style="font-weight: 600">[Section one]</a>
+      <a class="lk" href="#s2" style="font-weight: 600">[Section two]</a>
+      <a class="lk" href="#s3" style="font-weight: 600">[Section three]</a>
+      <a class="lk" href="#faq-g" style="font-weight: 600">FAQ</a>
+    </nav>
+
+    <!-- Body -->
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; font-size: 18px; line-height: 1.75">
+      <aside class="card" aria-label="Key points" style="padding: 22px 24px; border-color: var(--a3)">
+        <p class="eb" style="margin: 0 0 10px; color: var(--a3)">Quick answer</p>
+        <ul style="margin: 0; padding-left: 20px; color: var(--muted)"><li>[Key point]</li><li>[Key point]</li><li>[Key point]</li></ul>
+      </aside>
+
+      <h2 id="s1" class="d" style="font-size: 38px">[Section one heading]</h2>
+      <p style="margin: 0; color: var(--muted)">[Body copy. Short paragraphs, the answer first, then detail. Use your own screenshots.]</p>
+
+      <!-- Inline affiliate box -->
+      <aside aria-label="Where to buy" class="card" style="padding: 22px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; background: var(--s2)">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span class="eb">Don't have it yet?</span>
+          <span style="font-weight: 800; font-size: 20px; line-height: 1.3">GTA VI — from $79.99 list price</span>
+          <span style="font-size: 14px; color: var(--muted)">PS5 · Xbox Series X|S · PC not announced</span>
+        </div>
+        <a class="btn bp" href="Hub-Buy.dc.html">Compare prices</a>
+      </aside>
+
+      <h2 id="s2" class="d" style="font-size: 38px">[Section two heading]</h2>
+      <p style="margin: 0; color: var(--muted)">[Body copy.]</p>
+      <ol style="margin: 0; padding-left: 24px; color: var(--muted); display: flex; flex-direction: column; gap: 8px"><li>[Step]</li><li>[Step]</li><li>[Step]</li></ol>
+
+      <h2 id="s3" class="d" style="font-size: 38px">[Section three heading]</h2>
+      <div class="card" style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; min-width: 480px; font-size: 16px">
+          <thead><tr style="text-align: left; font: 600 12px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted)"><th scope="col" style="padding: 14px 18px">[Column]</th><th scope="col" style="padding: 14px 18px">[Column]</th><th scope="col" style="padding: 14px 18px">[Column]</th></tr></thead>
+          <tbody><tr style="border-top: 1px solid var(--line)"><td style="padding: 14px 18px">[Cell]</td><td style="padding: 14px 18px">[Cell]</td><td style="padding: 14px 18px">[Cell]</td></tr><tr style="border-top: 1px solid var(--line)"><td style="padding: 14px 18px">[Cell]</td><td style="padding: 14px 18px">[Cell]</td><td style="padding: 14px 18px">[Cell]</td></tr></tbody>
+        </table>
+      </div>
+
+      <section id="faq-g" aria-labelledby="faq-g-t" style="display: flex; flex-direction: column; gap: 12px">
+        <h2 id="faq-g-t" class="d" style="font-size: 38px">FAQ</h2>
+        <details class="card" style="padding: 0 20px"><summary style="padding: 18px 0; font-weight: 700">[Question people search]</summary><p style="margin: 0 0 18px; color: var(--muted)">[Two-sentence answer.]</p></details>
+        <details class="card" style="padding: 0 20px"><summary style="padding: 18px 0; font-weight: 700">[Question people search]</summary><p style="margin: 0 0 18px; color: var(--muted)">[Two-sentence answer.]</p></details>
+      </section>
+
+      <aside aria-label="About the author" class="card" style="padding: 22px; display: flex; gap: 16px; align-items: flex-start">
+        <span aria-hidden="true" style="flex: none; width: 56px; height: 56px; border-radius: 56px; background: var(--s2); border: 1px solid var(--line)"></span>
+        <div><p style="margin: 0; font-weight: 800">[Author name]</p><p style="margin: 4px 0 0; font-size: 15px; color: var(--muted)">[Short bio — hours played, what they cover. Builds trust for SEO.]</p></div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<section style="padding: 64px 0; background: var(--s1); border-top: 1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="d" style="font-size: 40px; margin-bottom: 24px">Related guides</h2>
+    <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <a class="card" href="#" style="padding: 22px; text-decoration: none"><span class="eb" style="color: var(--a3)">[Category]</span><h3 style="margin: 8px 0 0; font-size: 19px">[Related guide title]</h3></a>
+      <a class="card" href="#" style="padding: 22px; text-decoration: none"><span class="eb" style="color: var(--a3)">[Category]</span><h3 style="margin: 8px 0 0; font-size: 19px">[Related guide title]</h3></a>
+      <a class="card" href="Hub-PC.dc.html" style="padding: 22px; text-decoration: none"><span class="eb" style="color: var(--a3)">PC</span><h3 style="margin: 8px 0 0; font-size: 19px">GTA VI PC release tracker</h3></a>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer id="site-footer" style="border-top: 1px solid var(--line); background: var(--s1); padding: 56px 0 40px">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+    <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span class="d" style="font-size: 26px">{{siteName}}</span>
+        <p style="margin: 0; color: var(--muted); font-size: 15px">Prices, guides and release news for GTA VI and open-world games.</p>
+      </div>
+      <nav class="nav" aria-label="Footer" style="display: flex; flex-direction: column; gap: 10px">
+        <a href="Hub-Buy.dc.html">Where to buy</a><a href="Hub-PC.dc.html">PC tracker</a><a href="Hub-Guide.dc.html">Guides</a><a href="Hub-Similar.dc.html">Games like GTA VI</a>
+      </nav>
+      <nav class="nav" aria-label="Site" style="display: flex; flex-direction: column; gap: 10px">
+        <a href="#[ABOUT]">About</a><a href="#[CONTACT]">Contact</a><a href="#[PRIVACY]">Privacy policy</a><a href="#[AFFILIATE-POLICY]">Affiliate disclosure</a>
+      </nav>
+    </div>
+    <div style="border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">
+      <p style="margin: 0"><b style="color: var(--text)">Affiliate disclosure:</b> some links are affiliate links. If you buy through them we may earn a commission, at no extra cost to you. It never changes which games we cover.</p>
+      <p style="margin: 0">{{siteName}} is an independent fan site and is not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto and all game names are trademarks of their respective owners.</p>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preset":{"editor":"enum","options":["sunset","nightcity","frontier"],"default":"sunset","section":"Look"},"siteName":{"editor":"text","default":"Sunset Wire","section":"Brand"},"$preview":{"width":1280,"height":3600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      sunset: { bg: '#0E0B1F', s1: '#18132D', s2: '#241C42', line: '#3A2F5E', text: '#FFF5F8', muted: '#C9BEDD', accent: '#FF4D97', a2: '#FFA34D', a3: '#2EE6D6', on: '#1A0612' },
+      nightcity: { bg: '#0A0D12', s1: '#121821', s2: '#1B2431', line: '#2C3A4C', text: '#F2F7FA', muted: '#A9B6C4', accent: '#F5E642', a2: '#36E0FF', a3: '#FF6B8F', on: '#0A0D12' },
+      frontier: { bg: '#17110C', s1: '#221912', s2: '#2E2219', line: '#4A3828', text: '#F8EFE4', muted: '#CDBBA6', accent: '#E8A24A', a2: '#EE8458', a3: '#A9C995', on: '#1A0F05' }
+    };
+    return { t: P[this.props.preset] || P.sunset, siteName: this.props.siteName ?? 'Sunset Wire' };
+  }
+}
+</script>
+</body>
+</html>

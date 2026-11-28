@@ -1,5 +1,4 @@
 {
-  "v": 3,
   "attachments": {},
   "boards": {
     "Download.dc.html": {
@@ -27,9 +26,59 @@
       "h": 8000,
       "is_interactive": true,
       "page": "game",
-      "title": "Game landing — Cloudhop",
+      "title": "Game landing \u2014 Cloudhop",
       "w": 1280,
       "x": 0,
+      "y": 0
+    },
+    "Hub-Buy.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "page": "hub",
+      "title": "Game page \u2014 where to buy (PS5 / Xbox / PC tabs)",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Hub-Guide.dc.html": {
+      "expand": "fill",
+      "h": 3600,
+      "is_interactive": true,
+      "page": "hub",
+      "title": "Guide / article template (SEO)",
+      "w": 1280,
+      "x": 5440,
+      "y": 0
+    },
+    "Hub-Main.dc.html": {
+      "expand": "fill",
+      "h": 5000,
+      "is_interactive": true,
+      "page": "hub",
+      "title": "Home \u2014 GTA VI hub",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Hub-PC.dc.html": {
+      "expand": "fill",
+      "h": 3400,
+      "is_interactive": true,
+      "page": "hub",
+      "title": "GTA VI PC release tracker",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "Hub-Similar.dc.html": {
+      "expand": "fill",
+      "h": 3400,
+      "is_interactive": true,
+      "page": "hub",
+      "title": "Games like GTA VI \u2014 filterable list",
+      "w": 1280,
+      "x": 4080,
       "y": 0
     },
     "Main.dc.html": {
@@ -37,7 +86,7 @@
       "h": 8000,
       "is_interactive": true,
       "page": "utility",
-      "title": "Landing page — Kitebox (demo app)",
+      "title": "Landing page \u2014 Kitebox (demo app)",
       "w": 1280,
       "x": 0,
       "y": 0
@@ -47,7 +96,7 @@
       "h": 8000,
       "is_interactive": true,
       "page": "utility",
-      "title": "Extra sections — mix and match",
+      "title": "Extra sections \u2014 mix and match",
       "w": 1280,
       "x": 1360,
       "y": 0
@@ -67,7 +116,7 @@
       "h": 8000,
       "is_interactive": true,
       "page": "social",
-      "title": "Social landing — Circlet",
+      "title": "Social landing \u2014 Circlet",
       "w": 1280,
       "x": 0,
       "y": 0
@@ -89,21 +138,31 @@
     "Social-Download.dc.html",
     "Main.dc.html",
     "Sections.dc.html",
-    "Download.dc.html"
+    "Download.dc.html",
+    "Hub-Main.dc.html",
+    "Hub-Buy.dc.html",
+    "Hub-PC.dc.html",
+    "Hub-Similar.dc.html",
+    "Hub-Guide.dc.html"
   ],
   "pages": [
     {
       "id": "utility",
-      "name": "Utility · Kitebox"
+      "name": "Utility \u00b7 Kitebox"
     },
     {
       "id": "game",
-      "name": "Game · Cloudhop"
+      "name": "Game \u00b7 Cloudhop"
     },
     {
       "id": "social",
-      "name": "Social · Circlet"
+      "name": "Social \u00b7 Circlet"
+    },
+    {
+      "id": "hub",
+      "name": "Hub \u00b7 GTA VI (Sunset Wire)"
     }
   ],
-  "title": "App Landing Page Template"
+  "title": "App Landing Page Template",
+  "v": 3
 }

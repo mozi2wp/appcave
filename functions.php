@@ -623,6 +623,8 @@ function appcave_icon_svg( $name ) {
 	}
 
 	$svg = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
+	// Leave out embedded metadata (for example a C2PA provenance record) so it is not copied into every page.
+	$svg = (string) preg_replace( array( '#<metadata>.*?</metadata>#s', '/ xmlns:c2pa="[^"]*"/' ), '', $svg );
 	$svg = preg_replace( '/^<svg\b/', '<svg aria-hidden="true" focusable="false"', trim( $svg ) );
 
 	$cache[ $name ] = (string) $svg;

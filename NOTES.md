@@ -1,9 +1,9 @@
 # Progress notes
 
 ## Current state
-- Phase: 8 (Hardening). 2026-11-28: composer lint, npm test, npm run screenshot and npm run zip clean (user). Theme Check and Plugin Check run in the browser by Claude: only development files flagged, all left out of the zips (see Phase 8 notes).
-- Still open (user): the size-budget decision (A: compressed size, B: another split), the two git commits, optional site title "Kitebox" + new screenshot, and the manual checks (Lighthouse, Rich Results Test, theme unit test data, Arabic RTL, name check on wordpress.org).
-- Next task: after the size decision, commit and submit.
+- Phase: H0 (Hub setup) done 2026-11-28 — Hub artboards in design/, canvas.json updated. Next: H1 (Hub tokens), waits for the user's OK.
+- 1.0.0 submission is on hold until the Hub look (H0–H5) is finished; the release becomes 1.1.0 (user decision 2026-11-28). The Phase 8 manual checks below still apply and get redone in H5.
+- Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -15,6 +15,9 @@
 - Local site: XAMPP at D:\XAMPP\htdocs\dev (assumed URL http://localhost/dev), used instead of wp-env/Docker from the runbook.
 - Repo root: this folder (D:\XAMPP\htdocs\dev\wp-content\themes\appcave). Git initialised locally, no remote yet. The plugin will get its own folder under wp-content\plugins in Phase 7.
 - Shell: Windows CMD only (no PowerShell). The runbook's PowerShell commands do not apply.
+- Fourth look "Hub" (game hub / affiliate site, design "Sunset Wire") added before the first submission; ships in 1.1.0 (user, 2026-11-28).
+- Hub demo copy keeps the real "GTA VI" text, not a made-up game name (user's choice, 2026-11-28; review risk noted under Open issues).
+- Hub gets light values too, so light/dark/auto and the header toggle work as in the other looks (user, 2026-11-28). The Hub artboards are dark only; light values are designed in H1.
 
 ## Findings (checked 2026-11-27)
 - Current WordPress: 7.1.5 (released 2026-11-18). Local XAMPP site confirmed on 7.1.5 (2026-11-27). 7.2 is in beta, planned for 2026-12-10.
@@ -329,6 +332,14 @@ User's run: theme lint 2 errors, plugin lint clean, npm test 75 passed, 7 failed
 - JSON-LD: AppCave Kit's graph (MobileApplication + FAQPage, 6 questions) is valid JSON. The page also has a second graph in <head> (Person, WebSite, WebPage) that comes from neither the theme nor AppCave Kit; it contains "sameAs":["https://Array"], a bug in whatever prints it (probably the same source as the meta description). Worth finding before going live; it is not part of the release.
 - Name check: wordpress.org could not be opened from this session (the browser pane needs your approval for that site); a web search found no theme or plugin called AppCave. Still check by hand.
 
+### Size budget decided (2026-11-28)
+- The user left it to Claude: option A. The budget is read as compressed transfer size. Front page: CSS about 63 KB minified (about 13-15 KB gzipped), JS 11.2 KB minified (about 4 KB gzipped); both within 40 KB / 8 KB compressed. No further splitting for 1.0.0; the list/paragraph/image split by look stays an idea for a later release.
+
+### SVG provenance records (important for later edits)
+- SVG files that Claude writes into the theme folder through the desktop connection come back with an embedded C2PA provenance record (<metadata><c2pa:manifest>…, about 8 KB each). Stripping them on disk does not stick: the write adds the record again. That is also why every icon had one.
+- So the record is removed where it matters instead: tools/build-zip.js leaves <metadata> out of every SVG in the zip, and appcave_icon_svg() leaves it out when an icon is printed inline. The files on disk keep it. Checked: a zip built from the files as they are on disk has 0 SVGs with c2pa and every SVG parses.
+- npm run zip from the user's CMD failed on 2026-11-28 10:3x (error text not captured); the zips in dist\ were then built by Claude with the same script from the same files.
+
 ### RTL
 - CSS already uses logical properties throughout; the only physical left/right values are the decorative clouds in the Game download banner. Arrows that point a direction (back button, link-card arrow, carousel buttons, rating bars, link lists, stars) are flipped under [dir="rtl"]; carousel.js handles RTL scrolling and arrow keys. hardening.spec.js checks layout with dir="rtl"; a real check with an RTL site language (Settings > General > Site Language: العربية or עברית) is still to do by hand, because it also loads core's RTL styles.
 
@@ -350,6 +361,24 @@ User's run: theme lint 2 errors, plugin lint clean, npm test 75 passed, 7 failed
 12. npm run zip   (writes dist\appcave.1.0.0.zip and dist\appcave-kit.1.0.0.zip)
 13. Commit both repos (commands in the chat reply).
 
+## Hub look notes (H0, 2026-11-28)
+Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub"). Copied into design/ with links renamed:
+- Hub-Main.dc.html (home), Hub-Buy.dc.html (where to buy, PS5/Xbox/PC tabs), Hub-PC.dc.html (PC release tracker), Hub-Similar.dc.html (games like GTA VI, platform + setting filters), Hub-Guide.dc.html (guide/article template).
+- design/canvas.json: new page "hub", five boards added after the existing seven.
+- Look: dark ground, Anton (display, uppercase) / Inter (body) / JetBrains Mono (labels, specs). Three palettes as the artboards' "preset" tweak: sunset (default) #FF4D97 / #FFA34D / #2EE6D6, nightcity #F5E642 / #36E0FF / #FF6B8F, frontier #E8A24A / #EE8458 / #A9C995. Full values in each artboard's script.
+- Hub sites are multi-game and affiliate-driven, unlike the one-app-per-site looks: buy buttons are affiliate slots (rel="sponsored nofollow"), store prices are [PRICE] placeholders, no download card.
+- Facts in the demo copy (checked 2026-11-28): console launch 19 Nov 2026 on PS5 and Xbox Series X|S; PC announced for later with no date; list price $79.99 Standard / $99.99 Ultimate. Past console→PC gaps: GTA IV ~8 months, RDR2 13, GTA V 19.
+
+### Hub phases (each waits for the user's OK)
+| # | Phase | Work |
+| --- | --- | --- |
+| H0 | Setup | Artboards into design/, canvas.json, these notes. Done. |
+| H1 | Tokens | Hub look in the build-styles spec → styles/hub.json; palettes styles/colors (Hub: Sunset, Night City, Frontier); typography pair Anton + Inter (+ JetBrains Mono as mono); light partners; npm run contrast over all new combinations. |
+| H2 | Frame | Notice bar pattern (fan + affiliate), Hub header nav, footer with disclosure and "not affiliated" notice. |
+| H3 | Sections | Hero with platform status, quick facts, edition cards, store table with platform tabs (core Tabs), release tracker parts, similar-games grid, guides grid, quick-answer box, inline buy box, author box. |
+| H4 | Full pages | landing-hub, where-to-buy, release-tracker, games-like patterns; single-post (guide) styling. |
+| H5 | Hardening | composer lint, npm test, axe, .pot, readme changelog, screenshots, version 1.1.0, zips. |
+
 ## Open issues
 - Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.
 - Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ and https://wordpress.org/plugins/appcave-kit/ by hand before submitting (a 404 means the name is free).
@@ -359,3 +388,5 @@ User's run: theme lint 2 errors, plugin lint clean, npm test 75 passed, 7 failed
 - Front page: Settings > Reading must use a static page. front-page.html renders post content, so "Your latest posts" on the front page shows the wrong thing.
 - For Phase 3: the 3-column card grid in the design (.grid-3: 2 columns from 640px, 3 from 1024px) needs its own pattern layout; the fixture's auto-fill grid is only a stand-in.
 - (Done in Phase 8) Theme URI and Author URI placeholders removed; add real URLs in a later release.
+- Hub demo copy names GTA VI, Rockstar and Take-Two (user's choice). WordPress.org review may flag third-party trademarks or demo content that reads as real; if it does, swap the demo name in the Hub patterns only.
+- Hub similar-games filter: the artboard filters with script state; the theme needs a no-JS fallback (all cards shown) and a small view script, or core Tabs. Decide in H3.

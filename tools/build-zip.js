@@ -8,7 +8,8 @@
  * Each folder's .distignore lists what stays out (one pattern per line:
  * a name, a path, or *.ext). The script also refuses files the theme review
  * does not allow (hidden files, zips, OS junk), warns about mixed line endings,
- * and checks that every .min file is up to date with its source.
+ * checks that every .min file is up to date with its source, and leaves
+ * embedded <metadata> blocks out of SVG files.
  *
  * No dependencies: the zip is written with Node's zlib.
  */
@@ -24,6 +25,15 @@ const distDir = path.join( themeDir, 'dist' );
 
 const FORBIDDEN = /(^|\/)(thumbs\.db|desktop\.ini|project\.properties|project\.xml|php\.ini|dwsync\.xml|error_log|web\.config|favicon\.ico|__MACOSX)$|\.(kpf|sql|lubith|wie|dat|sh|zip|log)$/i;
 const ALLOWED_XML = /(^|\/)(wpml-config|loco|phpcs)\.xml$/;
+
+/**
+ * SVG files can pick up an embedded provenance record (C2PA, about 8 KB) when
+ * they are written by some tools. It is not needed in the release, so the zip
+ * gets the drawing only. The files on disk are left as they are.
+ */
+function stripSvgMetadata( svg ) {
+	return svg.replace( /<metadata>[\s\S]*?<\/metadata>/g, '' ).replace( / xmlns:c2pa="[^"]*"/g, '' );
+}
 
 function readIgnore( dir ) {
 	const file = path.join( dir, '.distignore' );
@@ -239,7 +249,11 @@ function build( dir ) {
 				entries.push( { name: slug + '/' + d, data: Buffer.alloc( 0 ) } );
 			}
 		}
-		entries.push( { name: slug + '/' + rel, data: fs.readFileSync( path.join( dir, rel ) ) } );
+		let data = fs.readFileSync( path.join( dir, rel ) );
+		if ( rel.endsWith( '.svg' ) ) {
+			data = Buffer.from( stripSvgMetadata( data.toString( 'utf8' ) ), 'utf8' );
+		}
+		entries.push( { name: slug + '/' + rel, data } );
 	}
 	writeZip( target, [ { name: slug + '/', data: Buffer.alloc( 0 ) }, ...entries ] );
 	const size = fs.statSync( target ).size;
