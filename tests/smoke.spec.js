@@ -1,14 +1,14 @@
-// Phase 0 smoke test: proves Playwright and axe-core run against the local site.
-// Later phases add screenshot and accessibility checks per demo page.
+// Smoke test: the front page of the local site loads with no axe violations.
+// The path is relative ('' and not '/'): '/' would resolve to the server root
+// (the XAMPP welcome page) instead of the site at baseURL.
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 test('front page loads and axe runs', async ({ page }) => {
-	const response = await page.goto('/');
+	const response = await page.goto('');
 	expect(response.status()).toBeLessThan(400);
 
 	const results = await new AxeBuilder({ page }).analyze();
-	// Phase 0 only checks that axe runs. Phase 3+ will require zero violations.
-	console.log(`axe violations on current front page: ${results.violations.length}`);
-	expect(Array.isArray(results.violations)).toBe(true);
+	const summary = results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`).join('\n');
+	expect(results.violations, summary).toEqual([]);
 });

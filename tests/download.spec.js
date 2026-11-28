@@ -21,6 +21,12 @@ async function open( page, mode, width ) {
 	return res;
 }
 
+// With the AppCave Kit plugin active the card holds the plugin's picker and
+// the sidebar its details block (tests/kit.spec.js covers their behaviour).
+async function hasKit( page ) {
+	return ( await page.locator( '.wp-block-appcave-kit-download-card' ).count() ) > 0;
+}
+
 async function expectNoAxeViolations( page ) {
 	const axe = await new AxeBuilder( { page } ).analyze();
 	const summary = axe.violations.map( ( v ) => `${ v.id }: ${ v.nodes.length } node(s) — ${ v.nodes.slice( 0, 3 ).map( ( n ) => n.target.join( ' ' ) ).join( ' | ' ) }` ).join( '\n' );
@@ -59,17 +65,22 @@ test.describe( 'Download page', () => {
 			}
 
 			// The download is a plain link (no simulated progress), 64px tall, full width.
-			const dl = page.locator( '.is-style-xl a.wp-block-button__link' );
-			await expect( dl ).toHaveText( /Download version 2\.4\.1/ );
-			expect( await dl.getAttribute( 'href' ) ).toMatch( /\.apk$/ );
+			// With the plugin it is the picker's submit button.
+			const kit = await hasKit( page );
+			const dl = kit ? page.locator( '.appcave-kit-dl__button' ) : page.locator( '.is-style-xl a.wp-block-button__link' );
+			await expect( dl ).toHaveText( kit ? /Download Version \S+/ : /Download version 2\.4\.1/ );
+			if ( ! kit ) {
+				expect( await dl.getAttribute( 'href' ) ).toMatch( /\.apk$/ );
+			}
 			const dlBox = await dl.boundingBox();
 			expect( dlBox.height ).toBeGreaterThanOrEqual( 64 );
 			await expect( page.locator( '[role="progressbar"]' ) ).toHaveCount( 0 );
 
 			// File details table and the official checksum.
-			await expect( page.locator( '.is-style-details tbody tr' ) ).toHaveCount( 7 );
-			await expect( page.locator( '.is-style-details th[scope="row"]' ) ).toHaveCount( 7 );
-			await expect( page.locator( '.appcave-checksum__code code' ).first() ).toHaveText( SHA );
+			const details = kit ? '.appcave-kit-details' : '.is-style-details';
+			await expect( page.locator( `${ details } tbody tr` ) ).toHaveCount( 7 );
+			await expect( page.locator( `${ details } th[scope="row"]` ) ).toHaveCount( 7 );
+			await expect( page.locator( kit ? '.appcave-kit-sha__code code' : '.appcave-checksum__code code' ).first() ).toHaveText( kit ? /^[0-9a-f]{64}$/ : SHA );
 
 			// Sidebar sits beside the content from 1000px and stays in view.
 			const main = await page.locator( '.appcave-dl-layout__main' ).boundingBox();
@@ -110,6 +121,7 @@ test.describe( 'Download page', () => {
 	test( 'copy button copies the code and announces success', async ( { page, context } ) => {
 		await context.grantPermissions( [ 'clipboard-read', 'clipboard-write' ] ).catch( () => {} );
 		await open( page, 'light', 1280 );
+		test.skip( await hasKit( page ), 'AppCave Kit active: its copy button is tested in kit.spec.js' );
 
 		const scope = page.locator( '.appcave-checksum--side' );
 		const btn = scope.locator( '.appcave-copy button' );
@@ -140,6 +152,12 @@ test.describe( 'Download page without JavaScript', () => {
 	test( 'download link and checksum still there, copy buttons hidden', async ( { page } ) => {
 		await page.setViewportSize( { width: 390, height: 900 } );
 		await page.goto( PAGE );
+		if ( await hasKit( page ) ) {
+			await expect( page.locator( '.appcave-kit-dl__button' ) ).toBeVisible();
+			await expect( page.locator( '.appcave-kit-sha__code code' ) ).toHaveText( /^[0-9a-f]{64}$/ );
+			await expect( page.locator( '.appcave-kit-chip' ) ).toBeHidden();
+			return;
+		}
 		await expect( page.locator( '.is-style-xl a.wp-block-button__link' ) ).toBeVisible();
 		await expect( page.locator( '.appcave-checksum__code code' ).first() ).toHaveText( SHA );
 		await expect( page.locator( '.appcave-copy' ).first() ).toBeHidden();

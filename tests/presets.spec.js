@@ -50,7 +50,9 @@ for ( const p of PAGES ) {
 				expect( res.status(), `${ p.path } exists (see NOTES.md, Phase 6)` ).toBeLessThan( 400 );
 
 				await expect( page.locator( 'h1' ) ).toHaveCount( 1 );
-				await expect( page.locator( 'h1' ) ).toHaveText( p.h1 );
+				// With AppCave Kit active the download heading comes from its settings (one app per site).
+				const kit = ( await page.locator( '.wp-block-appcave-kit-download-card' ).count() ) > 0;
+				await expect( page.locator( 'h1' ) ).toHaveText( kit ? /^Download \S/ : p.h1 );
 
 				// Every section is named by its heading.
 				const sections = page.locator( 'main section' );

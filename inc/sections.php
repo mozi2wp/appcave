@@ -42,6 +42,92 @@ function appcave_icon_url( $name ) {
 }
 
 /**
+ * Is the AppCave Kit plugin active and set up with at least one version?
+ *
+ * When it is, the patterns show the plugin's blocks (version picker, version
+ * history, checksum verifier, app details) and bind facts such as the version
+ * and file size to the plugin's data. Otherwise they keep their static demo
+ * copy, so the theme works on its own.
+ *
+ * @return bool
+ */
+function appcave_has_kit() {
+	return function_exists( 'appcave_kit_is_ready' ) && appcave_kit_is_ready();
+}
+
+/**
+ * Plugin data key for a fact label ("Version" => "latestVersion"), or ''.
+ *
+ * Labels are compared after translation, as the pattern files pass them.
+ *
+ * @param string $label Fact label.
+ * @return string
+ */
+function appcave_fact_key( $label ) {
+	static $map = null;
+	if ( null === $map ) {
+		$map = array(
+			__( 'Version', 'appcave' )      => 'latestVersion',
+			__( 'File size', 'appcave' )    => 'latestSize',
+			__( 'Size', 'appcave' )         => 'latestSize',
+			__( 'Requires', 'appcave' )     => 'minOs',
+			__( 'Updated', 'appcave' )      => 'latestMonth',
+			__( 'Released', 'appcave' )     => 'latestDate',
+			__( 'Last updated', 'appcave' ) => 'latestDate',
+			__( 'Tested up to', 'appcave' ) => 'testedUpTo',
+			__( 'Publisher', 'appcave' )    => 'developer',
+			__( 'Developer', 'appcave' )    => 'developer',
+			__( 'Architecture', 'appcave' ) => 'architecture',
+			__( 'Category', 'appcave' )     => 'category',
+			__( 'Price', 'appcave' )        => 'price',
+			__( 'Package name', 'appcave' ) => 'package',
+			__( 'Age rating', 'appcave' )   => 'ageRating',
+		);
+	}
+	return isset( $map[ $label ] ) ? $map[ $label ] : '';
+}
+
+/**
+ * Block comment attributes as JSON (with a leading space, or '' for none),
+ * plus a binding to the plugin's data when the plugin is ready.
+ *
+ * @param array  $attrs     Other block attributes.
+ * @param string $key       Plugin data key ('' for none).
+ * @param string $attribute Bound attribute: content (Paragraph, Heading), text or url (Button).
+ * @return string
+ */
+function appcave_block_attrs( $attrs, $key = '', $attribute = 'content' ) {
+	if ( '' !== $key && appcave_has_kit() ) {
+		$attrs['metadata']['bindings'][ $attribute ] = array(
+			'source' => 'appcave-kit/app',
+			'args'   => array( 'key' => $key ),
+		);
+	}
+	return $attrs ? ' ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) : '';
+}
+
+/**
+ * Field of the plugin's App details block for a file-details label, or ''.
+ *
+ * @param string $label Row label.
+ * @return string
+ */
+function appcave_detail_field( $label ) {
+	$map = array(
+		__( 'Version', 'appcave' )      => 'version',
+		__( 'Size', 'appcave' )         => 'size',
+		__( 'Released', 'appcave' )     => 'released',
+		__( 'Requires', 'appcave' )     => 'requires',
+		__( 'Tested up to', 'appcave' ) => 'tested',
+		__( 'Architecture', 'appcave' ) => 'architecture',
+		__( 'Publisher', 'appcave' )    => 'developer',
+		__( 'Developer', 'appcave' )    => 'developer',
+		__( 'Age rating', 'appcave' )   => 'ageRating',
+	);
+	return isset( $map[ $label ] ) ? $map[ $label ] : '';
+}
+
+/**
  * Opening markup of a full-width section Group.
  *
  * @param array $args Arguments, listed below.
@@ -233,7 +319,7 @@ function appcave_pattern_hero( $a ) {
 					<!-- wp:paragraph {"className":"appcave-fact__label"} -->
 					<p class="appcave-fact__label"><?php echo esc_html( $appcave_fact[0] ); ?></p>
 					<!-- /wp:paragraph -->
-					<!-- wp:paragraph {"className":"appcave-fact__value"} -->
+					<!-- wp:paragraph<?php echo appcave_block_attrs( array( 'className' => 'appcave-fact__value' ), appcave_fact_key( $appcave_fact[0] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON of fixed values. ?> -->
 					<p class="appcave-fact__value"><?php echo esc_html( $appcave_fact[1] ); ?></p>
 					<!-- /wp:paragraph -->
 				</div>
@@ -249,7 +335,7 @@ function appcave_pattern_hero( $a ) {
 				<p class="appcave-sha__label">SHA-256</p>
 				<!-- /wp:paragraph -->
 
-				<!-- wp:paragraph {"className":"appcave-sha__code"} -->
+				<!-- wp:paragraph<?php echo appcave_block_attrs( array( 'className' => 'appcave-sha__code' ), 'latestSha' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON of fixed values. ?> -->
 				<p class="appcave-sha__code"><code><?php echo esc_html( $a['sha'] ); ?></code></p>
 				<!-- /wp:paragraph -->
 
@@ -571,6 +657,13 @@ function appcave_pattern_versions( $a ) {
 		)
 	);
 	appcave_section_head( $a['num'], $a['eyebrow'], 'versions-title', $a['title'], $a['lede'] );
+
+	if ( appcave_has_kit() ) {
+		// The plugin's table lists every version entered in Settings › AppCave Kit.
+		echo "\n\t<!-- wp:appcave-kit/version-list /-->\n";
+		appcave_section_close();
+		return;
+	}
 	?>
 
 	<!-- wp:table {"hasFixedLayout":false,"className":"is-style-app-table"} -->
@@ -749,7 +842,7 @@ function appcave_pattern_app_info( $a ) {
 
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
-				<!-- wp:button -->
+				<!-- wp:button<?php echo appcave_block_attrs( array(), 'downloadLabel', 'text' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON of fixed values. ?> -->
 				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $a['button'][1] ); ?>"><?php echo esc_html( $a['button'][0] ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
@@ -772,7 +865,7 @@ function appcave_pattern_app_info( $a ) {
 					<p class="appcave-info__label"><?php echo esc_html( $appcave_fact[1] ); ?></p>
 					<!-- /wp:paragraph -->
 
-					<!-- wp:paragraph {"className":"appcave-info__value"} -->
+					<!-- wp:paragraph<?php echo appcave_block_attrs( array( 'className' => 'appcave-info__value' ), appcave_fact_key( $appcave_fact[1] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON of fixed values. ?> -->
 					<p class="appcave-info__value"><?php echo wp_kses( $appcave_fact[2], array( 'code' => array() ) ); ?></p>
 					<!-- /wp:paragraph -->
 				</div>
@@ -1039,7 +1132,7 @@ function appcave_pattern_download_card( $a ) {
 
 		<!-- wp:group {"className":"appcave-dl-card__title","layout":{"type":"default"}} -->
 		<div class="wp-block-group appcave-dl-card__title">
-			<!-- wp:heading {"level":1} -->
+			<!-- wp:heading<?php echo appcave_block_attrs( array( 'level' => 1 ), 'downloadTitle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON of fixed values. ?> -->
 			<h1 class="wp-block-heading" id="dl-title"><?php echo esc_html( $a['title'] ); ?></h1>
 			<!-- /wp:heading -->
 
@@ -1054,6 +1147,35 @@ function appcave_pattern_download_card( $a ) {
 	if ( ! empty( $a['callout'] ) && 'top' === $a['callout_position'] ) {
 		appcave_callout( $a['callout'] );
 	}
+
+	if ( appcave_has_kit() ) {
+		if ( ! empty( $a['callout'] ) && 'action' === $a['callout_position'] ) {
+			appcave_callout( $a['callout'] );
+		}
+		// The plugin's picker: every version, and a download button that follows the choice.
+		echo "\n\t<!-- wp:appcave-kit/download-card /-->\n";
+	} else {
+		appcave_download_card_static( $a );
+	}
+
+	appcave_check_list( $a['checks'], 'appcave-checks--inline' );
+	?>
+
+	<!-- wp:paragraph {"className":"appcave-dl-card__older"} -->
+	<p class="appcave-dl-card__older"><?php echo esc_html__( 'Need an older version?', 'appcave' ); ?> <a href="<?php echo esc_url( home_url( '/#versions' ) ); ?>"><?php echo esc_html__( 'See the version history', 'appcave' ); ?></a></p>
+	<!-- /wp:paragraph -->
+</section>
+<!-- /wp:group -->
+	<?php
+}
+
+/**
+ * Static middle of the download card (without the plugin): the latest version
+ * drawn as the selected option, and one download link.
+ *
+ * @param array $a Arguments of appcave_pattern_download_card().
+ */
+function appcave_download_card_static( $a ) {
 	?>
 
 	<!-- wp:paragraph {"className":"appcave-dl-card__label"} -->
@@ -1096,14 +1218,6 @@ function appcave_pattern_download_card( $a ) {
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->
-
-	<?php appcave_check_list( $a['checks'], 'appcave-checks--inline' ); ?>
-
-	<!-- wp:paragraph {"className":"appcave-dl-card__older"} -->
-	<p class="appcave-dl-card__older"><?php echo esc_html__( 'Need an older version?', 'appcave' ); ?> <a href="<?php echo esc_url( home_url( '/#versions' ) ); ?>"><?php echo esc_html__( 'See the version history', 'appcave' ); ?></a></p>
-	<!-- /wp:paragraph -->
-</section>
-<!-- /wp:group -->
 	<?php
 }
 
@@ -1188,6 +1302,15 @@ function appcave_pattern_checksum( $a ) {
 	<!-- wp:heading -->
 	<h2 class="wp-block-heading" id="verify-title"><?php echo esc_html__( 'Check your file is genuine', 'appcave' ); ?></h2>
 	<!-- /wp:heading -->
+	<?php if ( appcave_has_kit() ) : ?>
+
+	<!-- wp:appcave-kit/checksum-verifier /-->
+</section>
+<!-- /wp:group -->
+		<?php
+		return;
+	endif;
+	?>
 
 	<!-- wp:paragraph {"className":"appcave-panel__lede"} -->
 	<p class="appcave-panel__lede"><?php echo esc_html( $lede ); ?></p>
@@ -1238,6 +1361,32 @@ function appcave_pattern_file_details( $a ) {
 	<!-- wp:heading -->
 	<h2 class="wp-block-heading" id="file-title"><?php echo esc_html__( 'File details', 'appcave' ); ?></h2>
 	<!-- /wp:heading -->
+	<?php
+	if ( appcave_has_kit() ) :
+		// The plugin's details follow the version chosen in the picker; rows it
+		// has no field for keep their text.
+		$appcave_rows = array();
+		foreach ( $a['rows'] as $appcave_row ) {
+			$appcave_field  = appcave_detail_field( $appcave_row[0] );
+			$appcave_rows[] = '' !== $appcave_field
+				? array(
+					'label' => $appcave_row[0],
+					'field' => $appcave_field,
+				)
+				: array(
+					'label' => $appcave_row[0],
+					'value' => $appcave_row[1],
+				);
+		}
+		?>
+
+	<!-- wp:appcave-kit/app-info <?php echo wp_json_encode( array( 'rows' => $appcave_rows ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON in a block comment. ?> /-->
+</section>
+<!-- /wp:group -->
+		<?php
+		return;
+	endif;
+	?>
 
 	<!-- wp:table {"hasFixedLayout":false,"className":"is-style-details"} -->
 	<figure class="wp-block-table is-style-details"><table><tbody><?php echo wp_kses_post( $body ); ?></tbody></table></figure>

@@ -15,6 +15,9 @@
  * Phase 6 (presets): Game and Social style variations, colour palettes and
  * font pairs under styles/; shared section builders in inc/sections.php;
  * preload of the active look's heading font.
+ * Phase 7 (plugin): the patterns use the AppCave Kit plugin's blocks and
+ * bindings when it is active (inc/sections.php); dismissible notice that
+ * recommends the plugin.
  *
  * @package AppCave
  */
@@ -676,3 +679,47 @@ function appcave_tabs_server_state() {
 }
 // Block themes render the template before wp_head, so register this early.
 add_action( 'wp', 'appcave_tabs_server_state' );
+
+/**
+ * Recommend the AppCave Kit plugin: one dismissible notice on the Dashboard
+ * and Themes screens, for people who can install plugins. The theme works
+ * fully without it.
+ */
+function appcave_plugin_notice() {
+	if ( function_exists( 'appcave_kit_is_ready' ) || ! current_user_can( 'install_plugins' ) ) {
+		return;
+	}
+	$screen = get_current_screen();
+	if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'themes' ), true ) ) {
+		return;
+	}
+	if ( get_user_meta( get_current_user_id(), 'appcave_kit_notice_dismissed', true ) ) {
+		return;
+	}
+
+	$install = admin_url( 'plugin-install.php?s=' . rawurlencode( 'AppCave Kit' ) . '&tab=search&type=term' );
+	$dismiss = wp_nonce_url( add_query_arg( 'appcave-dismiss-kit-notice', '1' ), 'appcave-dismiss-kit-notice' );
+	printf(
+		'<div class="notice notice-info"><p>%1$s</p><p><a class="button button-primary" href="%2$s">%3$s</a> <a class="button-link" href="%4$s">%5$s</a></p></div>',
+		esc_html__( 'AppCave works on its own. The free AppCave Kit plugin adds a version picker, version history, a checksum checker and search engine data, all filled in from one settings screen.', 'appcave' ),
+		esc_url( $install ),
+		esc_html__( 'Get AppCave Kit', 'appcave' ),
+		esc_url( $dismiss ),
+		esc_html__( 'Dismiss this notice', 'appcave' )
+	);
+}
+add_action( 'admin_notices', 'appcave_plugin_notice' );
+
+/**
+ * Remember that the current user dismissed the plugin notice.
+ */
+function appcave_plugin_notice_dismiss() {
+	if ( ! isset( $_GET['appcave-dismiss-kit-notice'] ) ) {
+		return;
+	}
+	check_admin_referer( 'appcave-dismiss-kit-notice' );
+	update_user_meta( get_current_user_id(), 'appcave_kit_notice_dismissed', 1 );
+	wp_safe_redirect( remove_query_arg( array( 'appcave-dismiss-kit-notice', '_wpnonce' ) ) );
+	exit;
+}
+add_action( 'admin_init', 'appcave_plugin_notice_dismiss' );

@@ -1,8 +1,8 @@
 # Progress notes
 
 ## Current state
-- Phase: 6 (Presets) — built and checked in the browser 2026-11-27. User ran npm run contrast and npm test: all passed. composer lint found 7 errors and 1 warning in inc/sections.php (docblock format, a parameter named $never, an inline if); fixed 2026-11-27, rendered markup unchanged. Waiting for the user's second composer lint and the git commit.
-- Next task: if lint is clean, commit Phase 6, then Phase 7 (Plugin "AppCave Kit", slug appcave-kit).
+- Phase: 7 (Plugin "AppCave Kit") — built and checked in the browser 2026-11-28. First run: theme lint clean; plugin lint 6 errors / 16 warnings (formatting, a closure in add_action, *.asset.php file name) and 8 failing older tests (they expected the static download card) — all fixed 2026-11-28. Waiting for the user's second plugin lint, npm test, and the two git commits (theme repo, new plugin repo).
+- Next task: if lint and tests are clean, commit Phase 7, then Phase 8.
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -233,6 +233,58 @@
 ### Notes for Phase 8
 - The new icons are plain SVG; the older ones still carry the c2pa metadata noted in Phase 4.
 - CSS size grows by about 6 KB (group.css Phase 6 block); the Phase 3/5 size notes still apply.
+
+## Phase 7 notes (2026-11-28)
+Plugin folder: D:\XAMPP\htdocs\dev\wp-content\plugins\appcave-kit (its own git repo, not inside the theme repo).
+
+### What the plugin does
+- One option (appcave_kit) holds the app, the versions and the links. Settings › AppCave Kit edits it. Versions are repeatable rows; one is marked latest (else the highest number wins).
+- APK uploads: allowed for administrators only (filter appcave_kit_can_upload_apk). PHP reports APKs as ZIP or Java archives, so wp_check_filetype_and_ext accepts those types for .apk only. SHA-256 is computed on upload and stored with the file time (meta _appcave_kit_sha256), and the media picker fills size and SHA-256 at once. For an uploaded file, address, size and code always come from the file on save.
+- Block Bindings source appcave-kit/app with 25 keys (data.php, appcave_kit_value_keys()). An empty value keeps the block's saved text.
+- Blocks (render.php, no build step): download-card (radio picker + download button), version-list (table), checksum-verifier, app-info (details + SHA-256 + copy). One Interactivity store "appcave-kit" (assets/js/view.js) keeps them in step; the server renders the same derived state as closures, so nothing jumps when the script starts.
+- JSON-LD in the footer: MobileApplication (front page and pages with the picker), FAQPage (Details blocks inside section#faq or a Group with class appcave-faq), BreadcrumbList (pages with the picker). With Yoast, Rank Math, AIOSEO, SEOPress, The SEO Framework or Slim SEO active, only MobileApplication is printed. Filters: appcave_kit_schema_types, appcave_kit_schema, appcave_kit_seo_plugin_active.
+- Theme side (inc/sections.php): appcave_has_kit() checks function_exists( 'appcave_kit_is_ready' ) and at least one version. Then the versions, download card, checksum and file details builders print the plugin blocks, and hero facts, the hero SHA-256, app-info facts, the app-info button and the download h1 get bindings (appcave_fact_key() maps labels to keys). Without the plugin the patterns print what they printed before (checked with a local render: whitespace-only differences). Dismissible notice on Dashboard and Themes recommends the plugin (functions.php).
+
+### Deviations from the plan or design (and why)
+- The download button submits the picker form; includes/download.php redirects to the chosen file (302, noindex, only stored addresses). This works without JavaScript. Without JavaScript the selected option still highlights (CSS :has), but the button text stays on the latest version until the page reloads.
+- The verifier also works without JavaScript: the form is a GET request and the server shows the same messages.
+- Schema type MobileApplication (a SoftwareApplication type). No aggregateRating is printed because there are no real ratings; Google's rich result needs one, so the Rich Results Test will warn about it.
+- Download page heading: one setting for all looks, default "Download [app name] for Android". The Game and Social demo pages therefore also say "Download Kitebox for Android" (one app per site).
+- Changelog timeline (Extra I), compatibility and other copy that mentions version numbers stay static text.
+- Pages that hold an already expanded copy of a pattern keep static text. Only pattern references, or patterns inserted after the plugin is set up, use the blocks.
+
+### Bug found and fixed during the check
+- The verifier field was cleared after each check: the Interactivity re-render put back the empty value attribute the server sent. Fixed by keeping the field's value in state (data-wp-bind--value="state.hash").
+
+### Local site (2026-11-28)
+- AppCave Kit activated by the user. Demo data entered: Kitebox, versions 2.4.1 (latest), 2.4.0, 2.3.2, with the demo SHA-256 codes and placeholder file addresses (http://localhost/dev/kitebox-x.y.z.apk, which do not exist).
+- Front page (page 307, "Home") content set to <!-- wp:pattern {"slug":"appcave/landing-utility"} /--> so it uses the plugin. The earlier expanded content (about 57 KB) is in the page revisions.
+
+### Checks run in the browser (2026-11-28)
+- Settings save, version rows, latest marker.
+- Download, Game download and Social download pages: picker with 3 versions, no PHP errors. Picking 2.4.0 updates the button, file details, SHA-256 and verifier text.
+- Verifier: empty, invalid, wrong and right code (capitals and spaces) give the right messages; aria-invalid follows. No-JS GET: right and wrong codes.
+- Copy button: copies, shows "Copied", announces "Checksum copied to clipboard".
+- Download redirect: goes to the chosen version's file; an unknown version just shows the page.
+- Front page: version table with 3 rows. Changing Requires to Android 9.0+ changed the hero, the download details and the schema at once (set back to 8.0+).
+- JSON-LD: MobileApplication + BreadcrumbList on the download page, MobileApplication + FAQPage (6 questions) on the front page.
+- Editor previews: all four blocks render through the block-renderer REST route.
+- Game download in light and dark mode matches the design.
+- Not run here: phpcs (the coding-standard tools are on the user's machine), Playwright, axe.
+
+### Fixes after the first lint and test run (2026-11-28)
+- Plugin lint: assignments aligned, settings assets moved from a closure to appcave_kit_admin_assets(), version-list badge no longer inline PHP, phpcs.xml.dist excludes *.asset.php from the file-name rule (WordPress's own naming).
+- tests/download.spec.js and tests/presets.spec.js: with the plugin active they check the plugin's button, details and SHA-256 instead of the static ones, and accept the heading from the plugin settings. The theme's copy-button test skips itself (kit.spec.js covers the plugin's).
+- tests/smoke.spec.js opened '/', which resolves to http://localhost/ (the XAMPP welcome page), so its "3 axe violations" were never about the theme. It now opens '' (the site) and requires zero violations. The front page checked logged out at 1280 and 390px: 0 violations.
+
+### How to run the Phase 7 checks
+1. Theme: composer lint
+2. Plugin, from the theme folder: vendor\bin\phpcs --standard=..\..\plugins\appcave-kit\phpcs.xml.dist ..\..\plugins\appcave-kit
+3. npm test (tests/kit.spec.js needs the plugin active with at least two versions; it skips itself otherwise).
+
+### Notes for Phase 8
+- Plugin readme.txt, screenshots and Plugin Check are still to do. Plugin URI and Author URI are placeholders.
+- Plugin CSS is one file (assets/css/blocks.css, about 9 KB unminified), loaded only on pages with a plugin block.
 
 ## Open issues
 - Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.
