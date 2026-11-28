@@ -1,9 +1,9 @@
 # Progress notes
 
 ## Current state
-- Phase: 8 (Hardening). 2026-11-28: user reports composer lint, npm test, npm run screenshot and npm run zip all finished without errors (dist\appcave.1.0.0.zip and dist\appcave-kit.1.0.0.zip built).
-- Still open: Theme Check and Plugin Check results, the size-budget decision (see Phase 8 notes), the two git commits. Lighthouse, Rich Results Test, theme unit test data and the RTL language switch are manual checks listed in "How to run the Phase 8 checks".
-- Next task: record those results, then submit.
+- Phase: 8 (Hardening). 2026-11-28: composer lint, npm test, npm run screenshot and npm run zip clean (user). Theme Check and Plugin Check run in the browser by Claude: only development files flagged, all left out of the zips (see Phase 8 notes).
+- Still open (user): the size-budget decision (A: compressed size, B: another split), the two git commits, optional site title "Kitebox" + new screenshot, and the manual checks (Lighthouse, Rich Results Test, theme unit test data, Arabic RTL, name check on wordpress.org).
+- Next task: after the size decision, commit and submit.
 
 ## Decisions
 - Theme name / slug / text domain: AppCave / appcave / appcave (decided 2026-11-27). Function and handle prefix: appcave_ / appcave-
@@ -321,6 +321,13 @@ User's run: theme lint 2 errors, plugin lint clean, npm test 75 passed, 7 failed
 
 - Second run (2026-11-28): lint clean, 78 passed, 4 failed (touch targets only). Carousel dots were 32 x 32px and footer menu links 36px tall (design values; both pass WCAG 2.5.8 at 24px, but not the plan's 44px bar). Dots are now 36 x 44px hit areas with no gap (same 36px pitch, same row width, visible dot unchanged); footer links are 44px tall (the footer columns grow by 8px per link).
 - Size report still showed the unminified files: SCRIPT_DEBUG is probably still true in wp-config.php.
+
+### Checks run by Claude in the browser (2026-11-28)
+- Theme Check (AppCave, dev folder, WP_DEBUG off): REQUIRED only for phpcs.xml.dist and the zip files (design.zip, dist zips); WARNINGs only for tests/screenshots/*.png sizes and fwrite/file_put_contents in tools/make-pot.php. All of these are in .distignore, so none is in the release zip. No other findings; screenshot.png read as 1200x900.
+- Plugin Check 2.1.0 (AppCave Kit, all categories, errors + warnings, AI off): errors only for .distignore, .gitignore (hidden files) and phpcs.xml.dist, all left out of the zip. "Checks run successfully" with no other errors or warnings. Five admin-ajax calls during the run returned 400 "0" (background requests); the final check response was clean. Plugin Check was switched on for the run and off again afterwards.
+- Front page assets with the .min files (fetched directly, because SCRIPT_DEBUG still loads the sources): linked theme CSS 48.7 KB + inline block CSS 19.0 KB (unminified sources, about 15 KB minified) = about 63 KB; JS 11.2 KB. download.css no longer loads on the front page (it was enqueued for every AppCave Kit block; now only the download card's own classes load it).
+- JSON-LD: AppCave Kit's graph (MobileApplication + FAQPage, 6 questions) is valid JSON. The page also has a second graph in <head> (Person, WebSite, WebPage) that comes from neither the theme nor AppCave Kit; it contains "sameAs":["https://Array"], a bug in whatever prints it (probably the same source as the meta description). Worth finding before going live; it is not part of the release.
+- Name check: wordpress.org could not be opened from this session (the browser pane needs your approval for that site); a web search found no theme or plugin called AppCave. Still check by hand.
 
 ### RTL
 - CSS already uses logical properties throughout; the only physical left/right values are the decorative clouds in the Game download banner. Arrows that point a direction (back button, link-card arrow, carousel buttons, rating bars, link lists, stars) are flipped under [dir="rtl"]; carousel.js handles RTL scrolling and arrow keys. hardening.spec.js checks layout with dir="rtl"; a real check with an RTL site language (Settings > General > Site Language: العربية or עברית) is still to do by hand, because it also loads core's RTL styles.

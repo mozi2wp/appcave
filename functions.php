@@ -400,7 +400,9 @@ add_action( 'init', 'appcave_enqueue_block_styles' );
  *
  * The landing-page sections live in group.css. The extra sections A to K
  * (group-extra.css) and the download page (download.css) are separate files,
- * enqueued here when a block carries one of their class names. Block themes
+ * enqueued here when a block carries one of their class names. (AppCave Kit's
+ * blocks bring their own styles; inside the download card the card's own class
+ * loads download.css.) Block themes
  * render the page before wp_head, so the styles still print in <head>.
  *
  * @param string $block_content Rendered block.
@@ -417,11 +419,6 @@ function appcave_enqueue_section_styles( $block_content, $block ) {
 
 	if ( count( $done ) === count( $markers ) ) {
 		return $block_content;
-	}
-
-	if ( isset( $block['blockName'] ) && 0 === strpos( (string) $block['blockName'], 'appcave-kit/' ) && empty( $done['appcave-download'] ) ) {
-		wp_enqueue_style( 'appcave-download' );
-		$done['appcave-download'] = true;
 	}
 
 	$classes = isset( $block['attrs']['className'] ) ? preg_split( '/\s+/', (string) $block['attrs']['className'] ) : array();
