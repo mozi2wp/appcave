@@ -492,6 +492,9 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 3. npm test  (reset Site Editor Styles to Default first; tokens.spec.js expects Utility)
 4. Appearance > Editor > Styles > Hub, then in a draft page insert each pattern from the Hub category once: no "unexpected content" warning expected. Look at 390 and 1280px, light and dark. Try the store tabs with arrow keys and the games filters; turn JavaScript off once: all panels and all games show, filters hidden.
 5. Set Styles back to Default.
+### Test run 2026-12-01 (user)
+- composer lint: 1 error in inc/hub.php (associative array on one line, WordPress.Arrays.ArrayDeclarationSpacing); fixed the same night, rendered markup unchanged.
+- npm test: 80 passed, 1 skipped, 2 timeouts (frame.spec.js and landing.spec.js, light, front page, 6 workers). Same kind as the H2 run; the front page has no Hub section, and the size report shows hub.css is not loaded there. Re-run those two with --workers=1.
 - Not done in H3 (H5): Playwright tests for the Hub pages, npm run pot, readme changelog, contrast.js pair "accent on accent tint".
 - Size: hub.min.css is about 24 KB, loaded only on pages with Hub sections.
 

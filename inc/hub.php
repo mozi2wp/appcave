@@ -352,7 +352,13 @@ function appcave_hub_games( $a ) {
 		?>
 	<!-- wp:group {"className":"appcave-hub-filters","style":{"spacing":{"blockGap":"20px 32px"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"bottom"}} -->
 	<div class="wp-block-group appcave-hub-filters">
-		<?php foreach ( array( 'plat' => $plats, 'set' => $sets ) as $appcave_group => $appcave_values ) : ?>
+		<?php
+		$appcave_rows = array(
+			'plat' => $plats,
+			'set'  => $sets,
+		);
+		foreach ( $appcave_rows as $appcave_group => $appcave_values ) :
+			?>
 		<!-- wp:group {"className":"appcave-hub-filters__group","style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"default"}} -->
 		<div class="wp-block-group appcave-hub-filters__group">
 			<?php appcave_hub_eyebrow( 'plat' === $appcave_group ? __( 'Platform', 'appcave' ) : __( 'Setting', 'appcave' ), 'appcave-hub-filters__label' ); ?>
