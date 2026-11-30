@@ -336,6 +336,7 @@
 				"oneWidth": "0px",
 				"oneHeight": "0px"
 			},
+			"displayCase": "uppercase",
 			"dark": {
 				"base": "#0E0B1F",
 				"surface": "#18132D",

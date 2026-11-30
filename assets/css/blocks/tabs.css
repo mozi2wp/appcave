@@ -113,3 +113,62 @@ html:not(.appcave-js) body:not(.editor-styles-wrapper) .wp-block-tabs.is-style-p
 .appcave-tab__text > .wp-block-list {
 	margin-block-start: 20px;
 }
+
+/* ── "Platform tabs" style (Hub, design/Hub-Buy.dc.html) ────────
+   Separate 48px buttons; the selected one is filled with the accent.
+   The tab text carries the status ("PS5 · Available"). */
+.wp-block-tabs.is-style-platform-tabs > .wp-block-tab-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.wp-block-tabs.is-style-platform-tabs > .wp-block-tab-list button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 22px;
+	border: 2px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--button);
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--contrast);
+	font: var(--wp--custom--font-weight--button) 15px/1 var(--wp--preset--font-family--body);
+	cursor: pointer;
+	transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.wp-block-tabs.is-style-platform-tabs > .wp-block-tab-list button:hover {
+	border-color: var(--wp--preset--color--accent);
+}
+
+.wp-block-tabs.is-style-platform-tabs > .wp-block-tab-list button[aria-selected="true"] {
+	border-color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--on-accent);
+}
+
+.wp-block-tabs.is-style-platform-tabs > .wp-block-tab-list button::before {
+	display: none;
+}
+
+.wp-block-tabs.is-style-platform-tabs > .wp-block-tab-list button:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent-3);
+	outline-offset: 2px;
+}
+
+.wp-block-tabs.is-style-platform-tabs > .wp-block-tab-panels {
+	margin-block-start: 24px;
+}
+
+.wp-block-tabs.is-style-platform-tabs .wp-block-tab-panel > * {
+	margin-block: 0;
+}
+
+.wp-block-tabs.is-style-platform-tabs .wp-block-tab-panel:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent-3);
+	outline-offset: 2px;
+	border-radius: var(--wp--custom--radius--card);
+}

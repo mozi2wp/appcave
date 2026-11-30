@@ -21,6 +21,9 @@
  * Phase 8 (hardening): minified assets (.min files, SCRIPT_DEBUG loads the
  * sources); extra-section and download styles split out of group.css and
  * loaded only where used.
+ * Hub H3 (sections): Hub section builders in inc/hub.php, hub.css (loaded
+ * only where a Hub section is), "Platform tabs" style, games-grid filter
+ * script and the inline drawn hero scene.
  *
  * @package AppCave
  */
@@ -30,6 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_template_directory() . '/inc/sections.php';
+require_once get_template_directory() . '/inc/hub.php';
 
 /**
  * Theme version, used to bust asset caches.
@@ -71,6 +75,7 @@ function appcave_setup() {
 			// Section styles that load on demand on the front end (see appcave_enqueue_section_styles()).
 			'assets/css/blocks/group-extra.css',
 			'assets/css/blocks/download.css',
+			'assets/css/blocks/hub.css',
 		)
 	);
 
@@ -176,6 +181,31 @@ function appcave_enqueue_assets() {
 	wp_register_style( 'appcave-block-group', get_theme_file_uri( appcave_asset( 'assets/css/blocks/group.css' ) ), array(), appcave_version() );
 	wp_register_style( 'appcave-group-extra', get_theme_file_uri( appcave_asset( 'assets/css/blocks/group-extra.css' ) ), array( 'appcave-block-group' ), appcave_version() );
 	wp_register_style( 'appcave-download', get_theme_file_uri( appcave_asset( 'assets/css/blocks/download.css' ) ), array( 'appcave-block-group' ), appcave_version() );
+	// Hub sections override some base.css card rules, so they print after it.
+	wp_register_style( 'appcave-hub', get_theme_file_uri( appcave_asset( 'assets/css/blocks/hub.css' ) ), array( 'appcave-base', 'appcave-block-group' ), appcave_version() );
+
+	wp_register_script(
+		'appcave-hub-filter',
+		get_theme_file_uri( appcave_asset( 'assets/js/hub-filter.js' ) ),
+		array(),
+		appcave_version(),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	wp_add_inline_script(
+		'appcave-hub-filter',
+		'window.appcaveHubFilter = ' . wp_json_encode(
+			array(
+				/* translators: %d: number of games shown (always 1). */
+				'one'  => _n( '%d game', '%d games', 1, 'appcave' ),
+				/* translators: %d: number of games shown. */
+				'many' => _n( '%d game', '%d games', 2, 'appcave' ),
+			)
+		) . ';',
+		'before'
+	);
 
 	wp_register_script(
 		'appcave-theme-toggle',
@@ -358,7 +388,8 @@ function appcave_register_block_styles() {
 			'details'   => __( 'Details list', 'appcave' ),
 		),
 		'core/tabs'      => array(
-			'pills' => __( 'Pill tabs', 'appcave' ),
+			'pills'         => __( 'Pill tabs', 'appcave' ),
+			'platform-tabs' => __( 'Platform tabs', 'appcave' ),
 		),
 	);
 
@@ -415,7 +446,10 @@ function appcave_enqueue_section_styles( $block_content, $block ) {
 	$markers = array(
 		'appcave-group-extra' => array( 'appcave-bighero', 'appcave-strip', 'appcave-info', 'appcave-stat', 'appcave-logo', 'appcave-video', 'appcave-review', 'appcave-rating', 'appcave-news', 'appcave-sample-note', 'appcave-section--banner', 'appcave-section--bighero', 'appcave-chips--facts', 'appcave-alert__', 'appcave-release__', 'is-style-timeline' ),
 		'appcave-download'    => array( 'appcave-dl-', 'appcave-checksum', 'appcave-note', 'appcave-panel', 'appcave-version-pick', 'appcave-checks--inline', 'is-style-panel', 'is-style-step-list' ),
+		'appcave-hub'         => array( 'appcave-hub-' ),
 	);
+	// The Hub notice and disclosure are styled in frame.css; they alone do not need hub.css.
+	$skip = array( 'appcave-hub-notice', 'appcave-hub-disclosure' );
 
 	if ( count( $done ) === count( $markers ) ) {
 		return $block_content;
@@ -431,6 +465,9 @@ function appcave_enqueue_section_styles( $block_content, $block ) {
 			continue;
 		}
 		foreach ( $classes as $class_name ) {
+			if ( in_array( $class_name, $skip, true ) ) {
+				continue;
+			}
 			foreach ( $prefixes as $prefix ) {
 				if ( 0 === strpos( $class_name, $prefix ) ) {
 					wp_enqueue_style( $handle );
@@ -782,6 +819,61 @@ function appcave_render_copy_button( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block_core/button', 'appcave_render_copy_button', 10, 2 );
+
+/**
+ * Hub games grid with filters (pattern appcave/hub-games): load the filter script.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_render_hub_filter( $block_content, $block ) {
+	if ( appcave_block_has_class( $block, 'appcave-hub-games--full' ) ) {
+		wp_enqueue_script( 'appcave-hub-filter' );
+	}
+	return $block_content;
+}
+add_filter( 'render_block_core/group', 'appcave_render_hub_filter', 10, 2 );
+
+/**
+ * Hub hero scene: swap the theme's drawn scene (assets/images/hub-scene.svg)
+ * for inline SVG, so it takes the palette colours in light and dark mode.
+ *
+ * Only that file is swapped; a screenshot chosen in the editor is shown as it is.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_inline_hub_scene( $block_content, $block ) {
+	if ( ! appcave_block_has_class( $block, 'appcave-hub-scene' ) ) {
+		return $block_content;
+	}
+	$pattern = '#/' . preg_quote( get_template(), '#' ) . '/assets/images/hub-scene\.svg(?:\?[^"\']*)?$#';
+	$tags    = new WP_HTML_Tag_Processor( $block_content );
+	if ( ! $tags->next_tag( 'img' ) || ! preg_match( $pattern, (string) $tags->get_attribute( 'src' ) ) ) {
+		return $block_content;
+	}
+
+	static $svg = null;
+	if ( null === $svg ) {
+		$file = get_theme_file_path( 'assets/images/hub-scene.svg' );
+		$svg  = is_readable( $file ) ? trim( (string) file_get_contents( $file ) ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
+		$svg  = (string) preg_replace( '/^<svg\b/', '<svg aria-hidden="true" focusable="false"', $svg );
+	}
+	if ( '' === $svg ) {
+		return $block_content;
+	}
+	return (string) preg_replace_callback(
+		'/<img\b[^>]*>/i',
+		static function () use ( $svg ) {
+			return $svg;
+		},
+		$block_content,
+		1
+	);
+}
+add_filter( 'render_block_core/image', 'appcave_inline_hub_scene', 10, 2 );
 
 /**
  * Core Tabs: give WordPress the tabs' derived state on the server, so the page

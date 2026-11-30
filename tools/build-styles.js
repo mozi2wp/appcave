@@ -270,6 +270,8 @@ const LOOKS = {
 				largeSize: '17px',
 			},
 			heroGlow: { oneBackground: 'transparent', oneWidth: '0px', oneHeight: '0px' },
+			// Big figures set in the display face outside headings (Hub sections, hub.css).
+			displayCase: 'uppercase',
 		},
 	},
 };

@@ -1,7 +1,7 @@
 # Progress notes
 
 ## Current state
-- Phase: H2 (Hub frame) done 2026-12-01: user confirmed lint, contrast, npm test and the browser check. Next: H3 (Hub sections), waits for the user's OK.
+- Phase: H3 (Hub sections) built 2026-12-01 in a cloud session without the user's shell (no git, composer, npm test or WordPress). Pending, by the user: commit, composer lint, npm test, editor validity and browser check of the 22 Hub patterns (see "How to finish H3"). After that: H4 (Hub full pages), waits for the user's OK.
 - 1.0.0 submission is on hold until the Hub look (H0–H5) is finished; the release becomes 1.1.0 (user decision 2026-11-28). The Phase 8 manual checks below still apply and get redone in H5.
 - Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
 
@@ -455,6 +455,46 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 - Editor validity of the three patterns (open each once; no "unexpected content" warning expected), browser look at 390 and 1280px in light and dark, keyboard pass on the menu, composer lint, npm test, axe. No Playwright test covers the Hub header yet (add in H5 with a Hub demo page).
 - languages/appcave.pot is not regenerated (npm run pot, in H5).
 
+## H3 notes (2026-12-01)
+- Sources: design/Hub-Main, Hub-Buy, Hub-PC, Hub-Similar, Hub-Guide (.dc.html), read in full.
+- Done in a cloud session that could read and write the theme folder but not run the user's shell: no git, composer, npm test or WordPress. Checked here instead: php -l on every changed PHP file; every Hub pattern rendered with WordPress stubs and checked for balanced block comments, valid JSON attributes, well-formed HTML and block classNames matching the saved markup; npm run styles and npm run minify (both reproduced the existing files byte for byte before the change); a static preview of all sections in headless Chrome (Hub tokens from styles/hub.json, dark and light, 1280 and 390px, no horizontal scroll) and a click test of the games filter.
+
+### What was added
+- inc/hub.php: Hub builders (heading row with "see all" link, plain eyebrow, buttons with rel="sponsored nofollow", sign-up slot, store table, games grid, demo game list), required from functions.php.
+- 22 patterns, category Hub (appcave-hub): hub-hero, hub-facts, hub-editions, hub-stores, hub-compare, hub-tips, hub-pc-teaser, hub-page-title, hub-tracker-hero, hub-tracker-known, hub-tracker-history, hub-tracker-specs, hub-tracker-stores, hub-tracker-log, hub-games-teaser, hub-games, hub-guides, hub-faq, hub-cta, hub-answer, hub-buybox, hub-author.
+- assets/css/blocks/hub.css (+ .min): all Hub section styles, loaded only when a block has a class starting with appcave-hub- (appcave-hub-notice and appcave-hub-disclosure excluded; they stay in frame.css). Also an editor style. Depends on appcave-base so it prints after base.css (it overrides some card rules).
+- tabs.css (+ .min): new Tabs block style "Platform tabs" (is-style-platform-tabs), registered in functions.php.
+- assets/js/hub-filter.js (+ .min): games-grid filter, loaded only with the hub-games pattern (class appcave-hub-games--full). Strings passed from PHP (appcaveHubFilter).
+- assets/images/hub-scene.svg: the drawn sunset scene; functions.php (appcave_inline_hub_scene) inlines it so it takes the palette colours. Any other image chosen in the editor is shown as it is.
+- New token settings.custom.displayCase (Hub: uppercase; others fall back to none) in the build-styles spec → styles/hub.json. hub.css uses it for big figures set in the display face outside headings (facts, prices, status, gap months).
+
+### Decisions taken in H3
+- Similar-games filter (open issue from H2): small view script, not core Tabs (two filters combine). Without JavaScript the filter rows are hidden and all games show. Each card carries its facts as classes (appcave-plat-{pc|ps5|xbox-series|ps4|xbox-one}, appcave-set-{modern|period|future}); the buttons read appcave-filter-{plat|set}-{value}. A new game = duplicate a card and edit its classes.
+- Store table: core Tabs ("Platform tabs"), one core Table per console, PC panel with sign-up slot. Same no-JS fallback as the other Tabs.
+- Guides grid: a Query Loop of the latest 6 posts (featured image, category, title, excerpt; whole card clickable via the title link), not static cards. Pick a category in the block settings to show only guides.
+- Author box: post-author blocks (avatar, name, biography), meant for the single template (H4); inside post content it may have no author context.
+- Sign-up forms: the design's email forms are a dashed slot (as the Newsletter pattern): the theme sends no email. Newsletter service is still an open issue.
+
+### Deviations from the design (and why)
+- Design asides (quick answer, buy box, author) are div Groups: an aside inside main fails axe best-practice "landmark-complementary-is-top-level", which hardening.spec.js checks.
+- PC status card: "Days since" (counted by script in the artboard) is "Past PC gaps: 8–19 months". Patterns are cached and a server-side count would freeze.
+- History bars: length from the row class appcave-hub-months-N (1–24, scale 24 months; artboard used 20). The months are also in the text.
+- Store table: the last column header "Store link" is screen-reader text (as in the design); the link in that column is drawn as a button. Prices stay [PRICE].
+- PC stores: "Not listed yet" is a plain paragraph styled like a disabled button, not a fake button.
+- Games (full): setting chip sits at the card's top corner (artboard: bottom of the cover). Cover is media-placeholder.svg.
+- Edition price "MSRP" is an <em> (italic off in CSS) so it stays an editor format.
+- Stores section has a visually hidden h2 ("Stores by platform") so the h1 → h3 jump in the PC panel does not happen.
+- Contrast: the sections use accent-2 as text (as the Hub design). It passes in the Utility, Game and Hub palettes; Social's gold accent-2 is a tint colour and fails as text (same limit as H1). Hub patterns are made for the Hub look.
+
+### How to finish H3 (CMD, from the theme folder)
+1. git add -A && git commit -m "Hub H3: sections"
+2. composer lint
+3. npm test  (reset Site Editor Styles to Default first; tokens.spec.js expects Utility)
+4. Appearance > Editor > Styles > Hub, then in a draft page insert each pattern from the Hub category once: no "unexpected content" warning expected. Look at 390 and 1280px, light and dark. Try the store tabs with arrow keys and the games filters; turn JavaScript off once: all panels and all games show, filters hidden.
+5. Set Styles back to Default.
+- Not done in H3 (H5): Playwright tests for the Hub pages, npm run pot, readme changelog, contrast.js pair "accent on accent tint".
+- Size: hub.min.css is about 24 KB, loaded only on pages with Hub sections.
+
 ## Open issues
 - Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.
 - Name availability: no theme or plugin called AppCave turned up in a web search (2026-11-27), but the WordPress.org directory could not be opened from this session. Check https://wordpress.org/themes/appcave/ and https://wordpress.org/plugins/appcave-kit/ by hand before submitting (a 404 means the name is free).
@@ -465,4 +505,4 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 - For Phase 3: the 3-column card grid in the design (.grid-3: 2 columns from 640px, 3 from 1024px) needs its own pattern layout; the fixture's auto-fill grid is only a stand-in.
 - (Done in Phase 8) Theme URI and Author URI placeholders removed; add real URLs in a later release.
 - Hub demo copy names GTA VI, Rockstar and Take-Two (user's choice). WordPress.org review may flag third-party trademarks or demo content that reads as real; if it does, swap the demo name in the Hub patterns only.
-- Hub similar-games filter: the artboard filters with script state; the theme needs a no-JS fallback (all cards shown) and a small view script, or core Tabs. Decide in H3.
+- (Decided in H3) Hub similar-games filter: small view script with a no-JS fallback (see H3 notes).
