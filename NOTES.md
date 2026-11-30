@@ -1,7 +1,7 @@
 # Progress notes
 
 ## Current state
-- Phase: H2 (Hub frame) written 2026-11-30 from a cloud session (files synced into the theme folder; no shell, so nothing was run or committed). The user still has to: finish H1 fonts (npm install, npm run fonts), run composer lint and npm test, check the Hub header and footer in the browser, then commit H1 + H2. Next: H3 (Hub sections), waits for the user's OK.
+- Phase: H2 (Hub frame) done 2026-12-01: user confirmed lint, contrast, npm test and the browser check. Next: H3 (Hub sections), waits for the user's OK.
 - 1.0.0 submission is on hold until the Hub look (H0–H5) is finished; the release becomes 1.1.0 (user decision 2026-11-28). The Phase 8 manual checks below still apply and get redone in H5.
 - Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
 
@@ -445,7 +445,13 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 - Appearance > Editor > Templates > (front page, pages, single) > select the header > Replace with "Header (Hub)"; same for the footer with "Footer (Hub)". Or Patterns > Template parts.
 - The "How we earn" link points to #disclosure, which exists only where Footer (Hub) is used.
 
-### Not verified yet
+### Test run 2026-11-30
+- Full npm test: lint, contrast (840 checks) and 79/83 passed; 3 timeouts on the heaviest pages with 6 workers. Re-run with --workers=1: those passed.
+- With Styles left on Hub, the download pages failed axe colour-contrast on the AppCave Kit "Recommended" badge: accent text on its own 14% tint inside the 7% tint of the selected option (Hub Sunset 4.31 light / 4.40 dark; Night City light 4.42). Fixed in appcave-kit/assets/css/blocks.css: badge text is color-mix(accent 80%, text), lowest 5.28:1 across the Hub looks. tools/contrast.js does not check this pair; add "accent on accent tint" in H5.
+- tokens.spec.js expects the default look (Utility, mode auto). It fails while the site Styles are on Hub; reset Styles before running the suite.
+- H2 confirmed complete by the user 2026-12-01 (browser check done).
+
+### Checked by the user 2026-12-01 (was "not verified")
 - Editor validity of the three patterns (open each once; no "unexpected content" warning expected), browser look at 390 and 1280px in light and dark, keyboard pass on the menu, composer lint, npm test, axe. No Playwright test covers the Hub header yet (add in H5 with a Hub demo page).
 - languages/appcave.pot is not regenerated (npm run pot, in H5).
 
