@@ -16,13 +16,14 @@ html:root {
 	html:root {
 		--wp--custom--gutter: 32px;
 		--wp--preset--spacing--70: 96px;
-		--wp--preset--font-size--xx-large: 39px;
+		--wp--preset--font-size--xx-large: var(--wp--custom--section-heading--medium);
 		--wp--preset--font-size--xxx-large: var(--wp--custom--page-heading--medium);
 	}
 }
 
 @media (min-width: 1280px) {
 	html:root {
+		--wp--preset--font-size--xx-large: var(--wp--custom--section-heading--wide);
 		--wp--preset--font-size--xxx-large: var(--wp--custom--page-heading--wide);
 	}
 }

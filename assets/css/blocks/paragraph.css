@@ -9,9 +9,9 @@ p.is-style-eyebrow {
 	align-items: center;
 	gap: 10px;
 	width: fit-content;
-	color: var(--wp--preset--color--muted);
-	font: var(--wp--custom--font-weight--eyebrow) 13px/1 var(--wp--preset--font-family--body);
-	letter-spacing: 0.08em;
+	color: var(--wp--custom--eyebrow--color);
+	font: var(--wp--custom--font-weight--eyebrow) var(--wp--custom--eyebrow--size)/1 var(--wp--custom--eyebrow--font-family);
+	letter-spacing: var(--wp--custom--eyebrow--letter-spacing);
 	text-transform: uppercase;
 }
 

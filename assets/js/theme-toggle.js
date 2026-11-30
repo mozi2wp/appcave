@@ -59,4 +59,14 @@
 	}
 
 	sync();
+
+	// Hub header: tell the CSS how tall the notice bar is, so the notice
+	// scrolls away and the header bar below it stays at the top.
+	var notice = document.querySelector( '.appcave-header > .appcave-hub-notice' );
+	if ( notice && window.ResizeObserver ) {
+		var header = notice.parentNode;
+		new window.ResizeObserver( function () {
+			header.style.setProperty( '--appcave-notice-h', notice.offsetHeight + 'px' );
+		} ).observe( notice );
+	}
 }() );

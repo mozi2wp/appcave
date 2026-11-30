@@ -12,6 +12,9 @@ const families = [
 	{ pkg: '@fontsource-variable/nunito', id: 'nunito' },
 	{ pkg: '@fontsource-variable/outfit', id: 'outfit' },
 	{ pkg: '@fontsource-variable/dm-sans', id: 'dm-sans' },
+	// Hub look. Anton has one weight, so its package is the static one.
+	{ pkg: '@fontsource/anton', id: 'anton', variant: '400' },
+	{ pkg: '@fontsource-variable/jetbrains-mono', id: 'jetbrains-mono' },
 ];
 const subsets = [ 'latin', 'latin-ext' ];
 
@@ -28,7 +31,7 @@ for ( const fam of families ) {
 	fs.mkdirSync( outDir, { recursive: true } );
 
 	for ( const subset of subsets ) {
-		const name = `${ fam.id }-${ subset }-wght-normal.woff2`;
+		const name = `${ fam.id }-${ subset }-${ fam.variant || 'wght' }-normal.woff2`;
 		const src = path.join( pkgDir, 'files', name );
 		if ( ! fs.existsSync( src ) ) {
 			console.error( `Not found: ${ fam.pkg }/files/${ name }` );

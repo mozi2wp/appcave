@@ -462,6 +462,13 @@ function appcave_register_pattern_categories() {
 			'description' => __( 'Complete landing and download pages.', 'appcave' ),
 		)
 	);
+	register_block_pattern_category(
+		'appcave-hub',
+		array(
+			'label'       => __( 'Hub', 'appcave' ),
+			'description' => __( 'Sections for a game news, release tracker and deals site.', 'appcave' ),
+		)
+	);
 }
 add_action( 'init', 'appcave_register_pattern_categories' );
 

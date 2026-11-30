@@ -71,6 +71,16 @@
 					"name": "Accent 2 (dark mode)"
 				},
 				{
+					"slug": "accent-3",
+					"color": "#4338CA",
+					"name": "Accent 3"
+				},
+				{
+					"slug": "accent-3-dark",
+					"color": "#A5A0FF",
+					"name": "Accent 3 (dark mode)"
+				},
+				{
 					"slug": "success",
 					"color": "#157F3D",
 					"name": "Success"

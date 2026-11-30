@@ -34,6 +34,17 @@ const names = {
 	'accent-dark': 'Accent (dark mode)',
 	'on-accent-dark': 'On accent (dark mode)',
 	'accent-2-dark': 'Accent 2 (dark mode)',
+	'accent-3': 'Accent 3',
+	'accent-3-dark': 'Accent 3 (dark mode)',
+	// Dark neutrals in the palette: only looks whose palettes change the dark
+	// neutrals too (Hub). dark.css falls back to settings.custom.dark without them.
+	'base-dark': 'Base (dark mode)',
+	'surface-dark': 'Surface (dark mode)',
+	'surface-2-dark': 'Surface 2 (dark mode)',
+	'contrast-dark': 'Contrast (dark mode)',
+	'muted-dark': 'Muted (dark mode)',
+	'border-dark': 'Border (dark mode)',
+	'hairline-dark': 'Hairline (dark mode)',
 	success: 'Success',
 	warning: 'Warning',
 	error: 'Error',
@@ -60,20 +71,22 @@ const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+
 const LATIN_EXT = 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF';
 const STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
-const family = ( slug, name, id, weights ) => ( {
+// variant: "wght" for variable files, or a weight such as "400" for static ones.
+const family = ( slug, name, id, weights, variant = 'wght', stack = STACK ) => ( {
 	slug,
 	name,
-	fontFamily: `"${ name }", ${ STACK }`,
+	fontFamily: `"${ name }", ${ stack }`,
 	fontFace: [ [ 'latin', LATIN ], [ 'latin-ext', LATIN_EXT ] ].map( ( [ subset, range ] ) => ( {
 		fontFamily: name,
 		fontStyle: 'normal',
 		fontWeight: weights,
 		fontDisplay: 'swap',
-		src: [ `file:./assets/fonts/${ id }/${ id }-${ subset }-wght-normal.woff2` ],
+		src: [ `file:./assets/fonts/${ id }/${ id }-${ subset }-${ variant }-normal.woff2` ],
 		unicodeRange: range,
 	} ) ),
 } );
-const MONO = { slug: 'mono', name: 'Monospace', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
+const MONO_STACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+const MONO = { slug: 'mono', name: 'Monospace', fontFamily: MONO_STACK };
 
 // ── Looks ───────────────────────────────────────────────────────
 const LOOKS = {
@@ -179,41 +192,145 @@ const LOOKS = {
 			download: { title: '32px', panelTitle: '25px', sideTitle: '20px' },
 		},
 	},
+
+	// Hub: game hub / affiliate site ("Sunset Wire"), design/Hub-*.dc.html.
+	// Each palette changes the neutrals too, in both modes, so the presets carry
+	// their own light and dark neutrals and three accents. Dark values are the
+	// artboards' (border is new, see NOTES.md H1); light values are designed in H1.
+	hub: {
+		title: 'Hub',
+		presets: {
+			sunset: {
+				title: 'Sunset',
+				light: { base: '#FFF5F8', surface: '#FFFFFF', 'surface-2': '#F8E8F0', contrast: '#0E0B1F', muted: '#5F5577', border: '#9787A4', hairline: '#EEDCE6' },
+				dark: { base: '#0E0B1F', surface: '#18132D', 'surface-2': '#241C42', contrast: '#FFF5F8', muted: '#C9BEDD', border: '#726790', hairline: '#3A2F5E' },
+				accent: { light: '#C00050', dark: '#FF4D97' },
+				accent2: { light: '#9F4D00', dark: '#FFA34D' },
+				accent3: { light: '#0D7068', dark: '#2EE6D6' },
+				onAccentDark: '#1A0612',
+			},
+			nightcity: {
+				title: 'Night City',
+				light: { base: '#F2F7FA', surface: '#FFFFFF', 'surface-2': '#E3EAF1', contrast: '#0A0D12', muted: '#4F5D6C', border: '#7E8CA0', hairline: '#D5DEE8' },
+				dark: { base: '#0A0D12', surface: '#121821', 'surface-2': '#1B2431', contrast: '#F2F7FA', muted: '#A9B6C4', border: '#616E7E', hairline: '#2C3A4C' },
+				accent: { light: '#6F6606', dark: '#F5E642' },
+				accent2: { light: '#006C80', dark: '#36E0FF' },
+				accent3: { light: '#BF002E', dark: '#FF6B8F' },
+				onAccentDark: '#0A0D12',
+			},
+			frontier: {
+				title: 'Frontier',
+				light: { base: '#F8EFE4', surface: '#FFFFFF', 'surface-2': '#EFE3D3', contrast: '#17110C', muted: '#6B5640', border: '#9C856A', hairline: '#E3D3BF' },
+				dark: { base: '#17110C', surface: '#221912', 'surface-2': '#2E2219', contrast: '#F8EFE4', muted: '#CDBBA6', border: '#7D6B59', hairline: '#4A3828' },
+				accent: { light: '#885311', dark: '#E8A24A' },
+				accent2: { light: '#A63D11', dark: '#EE8458' },
+				accent3: { light: '#496936', dark: '#A9C995' },
+				onAccentDark: '#1A0F05',
+			},
+		},
+		dark: {
+			// Fallback dark neutrals (Sunset); each Hub palette carries its own.
+			base: '#0E0B1F', surface: '#18132D', 'surface-2': '#241C42', contrast: '#FFF5F8', muted: '#C9BEDD', border: '#726790', hairline: '#3A2F5E',
+			success: '#4ADE80', warning: '#FBBF24', error: '#F87171', 'success-bg': '#12291B', 'warning-bg': '#2B2210', 'error-bg': '#2E1517',
+			phone: '#000000', star: '#FBBF24',
+			'shadow-card': 'none',
+			'shadow-raised': 'none',
+		},
+		// Flat cards: the artboards use a 1px line and no shadow.
+		shadows: { card: 'none', raised: 'none' },
+		fonts: {
+			title: 'Anton and Inter',
+			display: [ 'Anton', 'anton', '400', '400', 'Impact, "Arial Narrow Bold", sans-serif' ],
+			body: [ 'Inter', 'inter', '100 900' ],
+			mono: [ 'JetBrains Mono', 'jetbrains-mono', '100 800', 'wght', MONO_STACK ],
+			heading: '400',
+			button: '700',
+			headingExtra: { textTransform: 'uppercase', letterSpacing: '0.01em', lineHeight: '0.95' },
+			h1LetterSpacing: '0.01em',
+		},
+		fontSizes: { 'xx-large': 'clamp(40px, 5vw, 60px)', 'xxx-large': 'clamp(52px, 7vw, 92px)' },
+		buttonFontSize: '15px',
+		custom: {
+			look: 'hub',
+			colorMode: 'dark',
+			fontWeight: { heading: '400', button: '700', eyebrow: '600' },
+			radius: { button: '12px', card: '18px', panel: '18px', media: '28px', cta: '18px', icon: '12px', iconLarge: '14px', featureIcon: '12px', featureIconSmall: '10px', mark: '999px' },
+			// The artboards size h1 and h2 fluidly; the steps in base.css reuse the same clamp().
+			pageHeading: { medium: 'clamp(52px, 7vw, 92px)', wide: 'clamp(52px, 7vw, 92px)' },
+			sectionHeading: { medium: 'clamp(40px, 5vw, 60px)', wide: 'clamp(40px, 5vw, 60px)' },
+			siteTitle: { size: '24px', weight: '400', markSize: '34px' },
+			eyebrow: { fontFamily: 'var(--wp--preset--font-family--mono)', size: '12px', letterSpacing: '0.14em', color: 'var(--wp--preset--color--accent-2)' },
+			button: {
+				shadow: 'none',
+				shadowActive: 'none',
+				pressed: 'none',
+				ghostBorder: '2px',
+				largeHeight: '56px',
+				largePadding: '28px',
+				largeSize: '17px',
+			},
+			heroGlow: { oneBackground: 'transparent', oneWidth: '0px', oneHeight: '0px' },
+		},
+	},
 };
 
 // ── Builders ────────────────────────────────────────────────────
 const palette = ( look, accentKey ) => {
-	const a = ACCENTS[ accentKey ];
-	const a2 = look.accent2 || { light: a.light, dark: a.dark };
-	const c = {
-		...look.light,
-		accent: a.light,
-		'on-accent': '#FFFFFF',
-		'accent-2': a2.light,
-		'accent-dark': a.dark,
-		'on-accent-dark': look.onAccentDark,
-		'accent-2-dark': a2.dark,
-		...status,
-	};
-	return Object.keys( names ).map( ( slug ) => ( { slug, color: c[ slug ], name: names[ slug ] } ) );
+	let c;
+	if ( look.presets ) {
+		const p = look.presets[ accentKey ];
+		c = {
+			...p.light,
+			accent: p.accent.light,
+			'on-accent': '#FFFFFF',
+			'accent-2': p.accent2.light,
+			'accent-3': p.accent3.light,
+			'accent-dark': p.accent.dark,
+			'on-accent-dark': p.onAccentDark,
+			'accent-2-dark': p.accent2.dark,
+			'accent-3-dark': p.accent3.dark,
+			...Object.fromEntries( Object.entries( p.dark ).map( ( [ k, v ] ) => [ `${ k }-dark`, v ] ) ),
+			...status,
+		};
+	} else {
+		const a = ACCENTS[ accentKey ];
+		const a2 = look.accent2 || { light: a.light, dark: a.dark };
+		c = {
+			...look.light,
+			accent: a.light,
+			'on-accent': '#FFFFFF',
+			'accent-2': a2.light,
+			'accent-3': a.light, // only the Hub look has a third accent
+			'accent-dark': a.dark,
+			'on-accent-dark': look.onAccentDark,
+			'accent-2-dark': a2.dark,
+			'accent-3-dark': a.dark,
+			...status,
+		};
+	}
+	return Object.keys( names )
+		.filter( ( slug ) => c[ slug ] )
+		.map( ( slug ) => ( { slug, color: c[ slug ], name: names[ slug ] } ) );
 };
 
 const typography = ( look ) => {
 	const f = look.fonts;
-	const h1 = {};
+	// Every font pair sets the heading case, tracking and leading in full, so
+	// switching from Anton (uppercase) to another pair does not keep the caps.
+	const headingDefaults = { textTransform: 'none', letterSpacing: '-0.01em', lineHeight: 'var(--wp--custom--line-height--heading)' };
+	const h1 = { letterSpacing: f.h1LetterSpacing || '-0.02em' };
 	if ( f.h1LineHeight ) h1.lineHeight = f.h1LineHeight;
-	if ( f.h1LetterSpacing ) h1.letterSpacing = f.h1LetterSpacing;
 	return {
 		settings: {
 			typography: {
-				fontFamilies: [ family( 'display', ...f.display ), family( 'body', ...f.body ), MONO ],
+				fontFamilies: [ family( 'display', ...f.display ), family( 'body', ...f.body ), f.mono ? family( 'mono', ...f.mono ) : MONO ],
 			},
 		},
 		styles: {
 			elements: {
-				heading: { typography: { fontWeight: f.heading } },
+				heading: { typography: { fontWeight: f.heading, ...headingDefaults, ...( f.headingExtra || {} ) } },
 				button: { typography: { fontWeight: f.button } },
-				...( Object.keys( h1 ).length ? { h1: { typography: h1 } } : {} ),
+				h1: { typography: h1 },
 			},
 		},
 	};
@@ -227,11 +344,13 @@ const write = ( rel, data ) => {
 };
 
 // Colour palettes: one per look and accent, so a palette never mixes looks.
+const accentKeys = ( look ) => ( look.presets ? Object.keys( look.presets ) : look.accents );
+const accentTitle = ( look, acc ) => ( look.presets ? look.presets[ acc ].title : ACCENTS[ acc ].title );
 for ( const [ key, look ] of Object.entries( LOOKS ) ) {
-	for ( const acc of look.accents ) {
+	for ( const acc of accentKeys( look ) ) {
 		const accName = acc.replace( '-game', '' );
 		write( `styles/colors/${ key }-${ accName }.json`, {
-			title: `${ look.title }: ${ ACCENTS[ acc ].title }`,
+			title: `${ look.title }: ${ accentTitle( look, acc ) }`,
 			settings: { color: { palette: palette( look, acc ) } },
 		} );
 	}
@@ -247,7 +366,7 @@ for ( const [ key, look ] of Object.entries( LOOKS ) ) {
 	if ( key === 'utility' ) continue;
 	const t = typography( look );
 	const settings = {
-		color: { palette: palette( look, look.accents[ 0 ] ) },
+		color: { palette: palette( look, accentKeys( look )[ 0 ] ) },
 		shadow: {
 			presets: [
 				{ slug: 'card', name: 'Card', shadow: look.shadows.card },
@@ -257,14 +376,19 @@ for ( const [ key, look ] of Object.entries( LOOKS ) ) {
 		typography: { ...t.settings.typography },
 		custom: { ...look.custom, dark: look.dark },
 	};
-	if ( look.fontSizeH1 ) {
+	const sizes = look.fontSizes || ( look.fontSizeH1 ? { 'xxx-large': look.fontSizeH1 } : null );
+	if ( sizes ) {
 		// Font size presets replace the whole list, so copy it from theme.json.
 		const base = JSON.parse( fs.readFileSync( path.join( root, 'theme.json' ), 'utf8' ) );
 		settings.typography.fontSizes = base.settings.typography.fontSizes.map( ( s ) =>
-			s.slug === 'xxx-large' ? { ...s, size: look.fontSizeH1 } : s
+			sizes[ s.slug ] ? { ...s, size: sizes[ s.slug ] } : s
 		);
 	}
-	write( `styles/${ key }.json`, { title: look.title, settings, styles: t.styles } );
+	const styles = t.styles;
+	if ( look.buttonFontSize ) {
+		styles.elements.button.typography.fontSize = look.buttonFontSize;
+	}
+	write( `styles/${ key }.json`, { title: look.title, settings, styles } );
 }
 
 module.exports = { LOOKS, ACCENTS };

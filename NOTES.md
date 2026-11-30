@@ -1,7 +1,7 @@
 # Progress notes
 
 ## Current state
-- Phase: H0 (Hub setup) done 2026-11-28 — Hub artboards in design/, canvas.json updated. Next: H1 (Hub tokens), waits for the user's OK.
+- Phase: H2 (Hub frame) written 2026-11-30 from a cloud session (files synced into the theme folder; no shell, so nothing was run or committed). The user still has to: finish H1 fonts (npm install, npm run fonts), run composer lint and npm test, check the Hub header and footer in the browser, then commit H1 + H2. Next: H3 (Hub sections), waits for the user's OK.
 - 1.0.0 submission is on hold until the Hub look (H0–H5) is finished; the release becomes 1.1.0 (user decision 2026-11-28). The Phase 8 manual checks below still apply and get redone in H5.
 - Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
 
@@ -373,11 +373,81 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 | # | Phase | Work |
 | --- | --- | --- |
 | H0 | Setup | Artboards into design/, canvas.json, these notes. Done. |
-| H1 | Tokens | Hub look in the build-styles spec → styles/hub.json; palettes styles/colors (Hub: Sunset, Night City, Frontier); typography pair Anton + Inter (+ JetBrains Mono as mono); light partners; npm run contrast over all new combinations. |
+| H1 | Tokens (done 2026-11-28) | Hub look in the build-styles spec → styles/hub.json; palettes styles/colors (Hub: Sunset, Night City, Frontier); typography pair Anton + Inter (+ JetBrains Mono as mono); light partners; npm run contrast over all new combinations. |
 | H2 | Frame | Notice bar pattern (fan + affiliate), Hub header nav, footer with disclosure and "not affiliated" notice. |
 | H3 | Sections | Hero with platform status, quick facts, edition cards, store table with platform tabs (core Tabs), release tracker parts, similar-games grid, guides grid, quick-answer box, inline buy box, author box. |
 | H4 | Full pages | landing-hub, where-to-buy, release-tracker, games-like patterns; single-post (guide) styling. |
 | H5 | Hardening | composer lint, npm test, axe, .pot, readme changelog, screenshots, version 1.1.0, zips. |
+
+## H1 notes (2026-11-28)
+- Source: design/Hub-Main, Hub-Buy, Hub-PC, Hub-Similar, Hub-Guide (.dc.html), read in full. The five share one <style> block and one palette script.
+- Generated with npm run styles: styles/hub.json (look "Hub"), styles/colors/hub-sunset.json, hub-nightcity.json, hub-frontier.json ("Hub: Sunset", "Hub: Night City", "Hub: Frontier"), styles/typography/hub.json ("Anton and Inter"). All other variation files were regenerated too (new slugs below, heading defaults); their values are unchanged.
+
+### New tokens and slugs (all looks)
+- Palette slugs accent-3 / accent-3-dark: the Hub's third accent (artboard --a3: links, focus ring, card eyebrows, status dots). In Utility, Game and Social it equals the accent, so nothing changes there. Added to theme.json, every palette and dark.css.
+- Dark neutrals in the palette (Hub only): base-dark, surface-dark, surface-2-dark, contrast-dark, muted-dark, border-dark, hairline-dark. The three Hub presets change the neutrals as well as the accents, and a colour palette cannot carry settings.custom (Phase 6 notes), so the Hub palettes carry them as colours. dark.css now reads var(--wp--preset--color--base-dark, var(--wp--custom--dark--base)) and so on: palettes without them (all 12 older ones, theme.json) fall back to settings.custom.dark exactly as before.
+- settings.custom.sectionHeading (medium, wide): h2 size steps at 768 and 1280px, default 39px / 39px (the old hard-coded 768px value). base.css uses them.
+- settings.custom.eyebrow (fontFamily, size, letterSpacing, color): default body font, 13px, 0.08em, muted (the old values). paragraph.css "Eyebrow" uses them. Hub: mono, 12px, 0.14em, accent-2.
+- Every font pair now sets heading text-transform, letter-spacing and line-height (and h1 letter-spacing) in full, so switching from Anton (uppercase) to another pair drops the caps. Values for the older pairs equal theme.json.
+
+### Hub look values
+- Mode: dark by default (custom.colorMode). Fonts: Anton 400 (display, uppercase, line-height 0.95, letter-spacing 0.01em), Inter (body), JetBrains Mono (mono slug; eyebrows, specs). Heading weight 400, button weight 700, button text 15px.
+- h1 clamp(52px, 7vw, 92px), h2 clamp(40px, 5vw, 60px), as in Hub-Main; the base.css steps reuse the same clamp(). Sub-page h1 sizes (Buy, Similar 76px, PC 84px) are pattern-level (H4).
+- Radii: button 12px, card 18px, panel 18px, media 28px, cta 18px, mark round (34px mark, 24px site title). Shadows none (flat cards with a 1px line), no pressed transform, ghost border 2px, large button 56px / 28px / 17px. Hero glow off (the Hub hero is a drawn scene, not a phone).
+- Dark values: the artboards' palettes, unchanged, except border (below). on-accent-dark = the artboards' --on.
+
+### Light values (designed in H1; the artboards are dark only)
+| Preset | base / surface / surface-2 | contrast / muted | border / hairline | accent / accent-2 / accent-3 |
+| --- | --- | --- | --- | --- |
+| Sunset | #FFF5F8 / #FFFFFF / #F8E8F0 | #0E0B1F / #5F5577 | #9787A4 / #EEDCE6 | #C00050 / #9F4D00 / #0D7068 |
+| Night City | #F2F7FA / #FFFFFF / #E3EAF1 | #0A0D12 / #4F5D6C | #7E8CA0 / #D5DEE8 | #6F6606 / #006C80 / #BF002E |
+| Frontier | #F8EFE4 / #FFFFFF / #EFE3D3 | #17110C / #6B5640 | #9C856A / #E3D3BF | #885311 / #A63D11 / #496936 |
+- Method: light base = the preset's dark text colour, contrast = its dark background (an inversion), and each accent darkened in HSL (hue and saturation kept) until it passes 4.5:1 as text on base, surface and surface-2 and on its own 14% tint, with white button text. on-accent is white in light mode.
+- Night City's yellow cannot be text on a light ground, so its light accent is a dark gold (#6F6606). Expect this to look the least like the artboard; it is the price of using the accent for links and the focus ring.
+
+### Deviations from the design (and why)
+- Dark border: the artboards use one --line colour for card edges and the 2px email input border; it is about 1.6:1 on the background, under the 3:1 UI minimum for the input. hairline keeps the artboard value (cards, dividers); border is lighter in the same hue (Sunset #726790, Night City #616E7E, Frontier #7D6B59) and is what inputs and ghost buttons use.
+- Hub loads three font families (Anton, Inter, JetBrains Mono), one more than the plan's "two at most"; the mono face is only downloaded on pages that show an eyebrow or spec text.
+
+### Checks run (2026-11-28)
+- npm run styles: the unchanged generator (before the Hub edits) reproduced all existing variation files byte for byte, so the spec and the files agreed before the change.
+- npm run contrast: 840 checks over 30 combinations (3 looks x 4 palettes + Hub x 3 palettes, light and dark), 0 failures. New pairs: accent-3 as text on base, surface, surface-2 and its tint (all looks); Hub only: accent-2 and accent as text on base/surface/surface-2, button text on accent-3.
+- npm run contrast -- --all: 12 failures, all "Social palette on the Hub look, light mode": Social's gold accent-2 is a tint colour and the Hub sets text in accent-2. Social palettes are not meant for the Hub look; noted, not changed.
+- npm run minify: base, dark and paragraph .min.css rewritten.
+- Not verified yet: the font files (Claude's session has no network; see "How to finish H1"), the Hub look in the browser, npm test. Nothing in the Hub patterns exists yet (H2-H4), so there is no Hub page to compare.
+
+### How to finish H1 (CMD, from the theme folder)
+1. npm install   (adds @fontsource/anton and @fontsource-variable/jetbrains-mono)
+2. npm run fonts   (copies anton-latin(-ext)-400-normal.woff2, jetbrains-mono-latin(-ext)-wght-normal.woff2 and each OFL.txt into assets\fonts)
+3. Open assets\fonts\anton\OFL.txt and assets\fonts\jetbrains-mono\OFL.txt and check the copyright lines match readme.txt (Resources).
+4. npm run contrast, composer lint, npm test (the Utility look must still pass unchanged).
+5. Optional look: Appearance > Editor > Styles > Hub, open any page; set Styles back to Default afterwards.
+
+## H2 notes (2026-11-30)
+- Source: design/Hub-Main.dc.html notice bar, header and footer (the five Hub artboards share them).
+- Done in a cloud session that could read and write the theme folder but had no shell: npm, composer, git and the browser were not available. Rendered markup was checked for block-comment balance, valid JSON attributes and well-formed HTML; PHP passes php -l; npm run minify's own script was run on the two changed files (it reproduced the existing .min files byte for byte first).
+
+### What was added
+- patterns/hub-notice.php ("Hub: fan and affiliate notice", category Hub, insertable): one centred paragraph, "Independent fan site — not affiliated with Rockstar Games or Take-Two Interactive. We may earn a commission from store links. How we earn" linking to #disclosure.
+- patterns/header-hub.php + parts/header-hub.html ("Header (Hub)"): the notice, then the same bar as the Utility header (brand, Main navigation, light/dark toggle, small button). Nav: Where to buy (/where-to-buy/), PC tracker (/pc-release/), Guides (/guides/), Games like GTA VI (/games-like-gta-vi/), plus "Compare prices" as the mobile-menu CTA. Header button "Compare prices" (class appcave-header-download, so it hides below 560px like the Download button).
+- patterns/footer-hub.php + parts/footer-hub.html ("Footer (Hub)"): site title + "Prices, guides and release news for GTA VI and open-world games."; navigation "Footer" (the four hub pages) and "Site" (About, Contact, Privacy policy, Affiliate disclosure → /affiliate-disclosure/); then a group with id="disclosure" holding the affiliate disclosure and the "not affiliated" notice (site name filled from get_bloginfo).
+- theme.json templateParts: header-hub (area header), footer-hub (area footer).
+- functions.php: pattern category appcave-hub ("Hub") for H3/H4.
+- frame.css: .appcave-hub-notice and .appcave-hub-disclosure styles (13px muted, accent-3 links, surface-2 bar with hairline). Sticky: the notice sits inside the sticky header; the header's top is moved up by --appcave-notice-h so the notice scrolls away and the bar stays.
+- theme-toggle.js: a ResizeObserver writes the notice height to --appcave-notice-h on the header. The toggle script loads wherever the toggle button renders, which the Hub header always has. Without JS the whole header (notice included) stays at the top.
+
+### Deviations from the design (and why)
+- The design's <details> mobile menu is the Navigation block overlay, as in the other looks (Phase 2).
+- Footer columns have no headings, as in the design; the two menus are labelled "Footer" and "Site" through their block names (appcave_navigation_label).
+- The footer keeps the theme's 14px legal row spacing; the disclosure text is 13px as in the design.
+
+### How to use it (Site Editor)
+- Appearance > Editor > Templates > (front page, pages, single) > select the header > Replace with "Header (Hub)"; same for the footer with "Footer (Hub)". Or Patterns > Template parts.
+- The "How we earn" link points to #disclosure, which exists only where Footer (Hub) is used.
+
+### Not verified yet
+- Editor validity of the three patterns (open each once; no "unexpected content" warning expected), browser look at 390 and 1280px in light and dark, keyboard pass on the menu, composer lint, npm test, axe. No Playwright test covers the Hub header yet (add in H5 with a Hub demo page).
+- languages/appcave.pot is not regenerated (npm run pot, in H5).
 
 ## Open issues
 - Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.

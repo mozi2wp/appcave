@@ -82,6 +82,8 @@ Fonts (all SIL Open Font License 1.1, https://openfontlicense.org/; each font fo
 * Nunito, Copyright 2014 The Nunito Project Authors, OFL 1.1, https://github.com/googlefonts/nunito
 * Outfit, Copyright 2021 The Outfit Project Authors, OFL 1.1, https://github.com/Outfitio/Outfit-Fonts
 * DM Sans, Copyright 2014 The DM Sans Project Authors, OFL 1.1, https://github.com/googlefonts/dm-fonts
+* Anton, Copyright 2020 The Anton Project Authors, OFL 1.1, https://github.com/googlefonts/AntonFont
+* JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors, OFL 1.1, https://github.com/JetBrains/JetBrainsMono
 
 Icons:
 * assets/icons/*.svg and the sun and moon icons in functions.php: line icons drawn for AppCave in the style of Lucide; several shapes follow Lucide icons. Lucide, Copyright Lucide Contributors, ISC License, https://lucide.dev/license (portions Copyright 2013-2022 Cole Bemis, Feather, MIT License, https://github.com/feathericons/feather).

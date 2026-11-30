@@ -1,13 +1,14 @@
 // Dev tool: WCAG 2.2 contrast check for every look x accent x mode.
 // Run: npm run contrast   (exit code 1 when any pair fails)
 //
-// Looks:    theme.json (Utility) + styles/game.json, styles/social.json.
+// Looks:    theme.json (Utility) + styles/game.json, styles/social.json, styles/hub.json.
 // Palettes: styles/colors/{look}-{accent}.json, checked with their own look
-//           (3 looks x 4 accents x light/dark = 24 combinations).
+//           (3 looks x 4 accents + Hub x 3 palettes, x light/dark = 30 combinations).
 //           Add --all to also check every palette with every look's dark neutrals.
 //           Add --design to check the artboards' original accent values instead.
 // Modes:    light = the palette; dark = the look's settings.custom.dark neutrals
-//           plus the palette's accent-dark, on-accent-dark and accent-2-dark.
+//           (or the palette's own base-dark … hairline-dark, as dark.css does)
+//           plus the palette's accent-dark, on-accent-dark, accent-2-dark and accent-3-dark.
 const fs = require( 'fs' );
 const path = require( 'path' );
 
@@ -109,6 +110,17 @@ const pairs = [
 	[ 'text on accent-2 callout', 'contrast', ( c ) => tint( c[ 'accent-2' ], 0.16, c.surface ), TEXT ],
 	[ 'text on accent-2 CTA tint', 'contrast', ( c ) => tint( c[ 'accent-2' ], 0.16, c.surface ), TEXT ],
 	// Game pressable button: the 4px ledge under the button is decorative, not checked.
+	// Third accent (Hub: links, focus ring, card eyebrows, status dots; the other looks: same as accent).
+	[ 'accent-3 text on base', 'accent-3', 'base', TEXT ],
+	[ 'accent-3 text on surface', 'accent-3', 'surface', TEXT ],
+	[ 'accent-3 text on surface-2', 'accent-3', 'surface-2', TEXT ],
+	[ 'accent-3 text on its 14% tint (surface)', 'accent-3', ( c ) => tint( c[ 'accent-3' ], 0.14, c.surface ), TEXT ],
+	// Hub sets text in accent-2 (eyebrows, figures, platform lists); the other looks use it for tints only.
+	[ 'accent-2 text on base', 'accent-2', 'base', TEXT, [ 'hub' ] ],
+	[ 'accent-2 text on surface', 'accent-2', 'surface', TEXT, [ 'hub' ] ],
+	[ 'accent-2 text on surface-2', 'accent-2', 'surface-2', TEXT, [ 'hub' ] ],
+	[ 'accent text on surface-2', 'accent', 'surface-2', TEXT, [ 'hub' ] ],
+	[ 'button text on accent-3', 'on-accent', 'accent-3', TEXT, [ 'hub' ] ],
 ];
 
 // ── Run ─────────────────────────────────────────────────────────
@@ -129,19 +141,26 @@ for ( const pal of palettes ) {
 		const look = looks[ lookName ];
 		if ( ! look ) continue;
 		const light = pal.map;
+		const ownDark = {};
+		for ( const n of [ 'base', 'surface', 'surface-2', 'contrast', 'muted', 'border', 'hairline' ] ) {
+			if ( light[ `${ n }-dark` ] ) ownDark[ n ] = light[ `${ n }-dark` ];
+		}
 		const dark = {
 			...light,
 			...look.dark,
+			...ownDark,
 			accent: light[ 'accent-dark' ],
 			'on-accent': light[ 'on-accent-dark' ],
 			'accent-2': light[ 'accent-2-dark' ],
+			'accent-3': light[ 'accent-3-dark' ],
 		};
 		for ( const [ mode, values ] of [ [ 'light', light ], [ 'dark', dark ] ] ) {
 			const map = colourMap( values );
 			const combo = `${ lookName } / ${ pal.name } / ${ mode }`;
 			const bad = [];
 			combos++;
-			for ( const [ label, fg, bg, min ] of pairs ) {
+			for ( const [ label, fg, bg, min, only ] of pairs ) {
+				if ( only && ! only.includes( lookName ) ) continue;
 				const f = typeof fg === 'function' ? fg( map ) : map[ fg ];
 				const b = typeof bg === 'function' ? bg( map ) : map[ bg ];
 				if ( ! f || ! b ) continue;

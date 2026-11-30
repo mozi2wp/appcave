@@ -71,6 +71,16 @@
 					"name": "Accent 2 (dark mode)"
 				},
 				{
+					"slug": "accent-3",
+					"color": "#0F7068",
+					"name": "Accent 3"
+				},
+				{
+					"slug": "accent-3-dark",
+					"color": "#5EEAD4",
+					"name": "Accent 3 (dark mode)"
+				},
+				{
 					"slug": "success",
 					"color": "#157F3D",
 					"name": "Success"
@@ -249,7 +259,10 @@
 		"elements": {
 			"heading": {
 				"typography": {
-					"fontWeight": "600"
+					"fontWeight": "600",
+					"textTransform": "none",
+					"letterSpacing": "-0.01em",
+					"lineHeight": "var(--wp--custom--line-height--heading)"
 				}
 			},
 			"button": {

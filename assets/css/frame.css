@@ -431,6 +431,66 @@ html {
 	color: var(--wp--preset--color--contrast);
 }
 
+/* ── Hub notice bar and disclosure (design/Hub-Main.dc.html) ── */
+.appcave-hub-notice {
+	padding-block: 8px;
+	background: var(--wp--preset--color--surface-2);
+	border-bottom: 1px solid var(--wp--preset--color--hairline);
+	color: var(--wp--preset--color--muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.appcave-hub-notice > p {
+	margin-block: 0;
+}
+
+.appcave-hub-notice a,
+.appcave-hub-disclosure a {
+	color: var(--wp--preset--color--accent-3);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.appcave-hub-notice a:hover,
+.appcave-hub-disclosure a:hover {
+	text-decoration: underline;
+}
+
+/* In the Hub header the notice scrolls away and the bar below it stays.
+   theme-toggle.js writes the notice height to --appcave-notice-h; without
+   the script the whole header, notice included, stays at the top. */
+.appcave-header:has(> .appcave-hub-notice) {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--appcave-notice-h, 0px));
+}
+
+@media (max-width: 600px) {
+	.admin-bar .appcave-header:has(> .appcave-hub-notice) {
+		top: calc(0px - var(--appcave-notice-h, 0px));
+	}
+}
+
+.appcave-header > .appcave-hub-notice,
+.appcave-header > .appcave-hub-notice + * {
+	margin-block: 0;
+}
+
+.appcave-footer .appcave-hub-disclosure {
+	font-size: 13px;
+}
+
+.appcave-footer .appcave-hub-disclosure > p {
+	margin-block: 0;
+}
+
+.appcave-footer .appcave-hub-disclosure > p + p {
+	margin-block-start: 8px;
+}
+
+.appcave-hub-disclosure strong {
+	color: var(--wp--preset--color--contrast);
+}
+
 /* ── Post lists, search, single ─────────────────────────────── */
 .appcave-posts__item {
 	padding-block: 24px;

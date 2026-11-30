@@ -84,9 +84,9 @@ test( 'active look loads its own heading font', async ( { page } ) => {
 	await open( page, PAGES[ 0 ].path, 'light', 1280 );
 	const look = await activeLook( page );
 	const preload = await page.locator( 'link[rel="preload"][as="font"]' ).getAttribute( 'href' );
-	const expected = { utility: 'plus-jakarta-sans', game: 'baloo-2', social: 'outfit' }[ look ];
+	const expected = { utility: 'plus-jakarta-sans', game: 'baloo-2', social: 'outfit', hub: 'anton' }[ look ];
 	test.skip( ! expected, `unknown look "${ look }"` );
 	expect( preload, 'preloaded heading font' ).toContain( `/assets/fonts/${ expected }/` );
 	const family = await page.locator( 'h1' ).evaluate( ( el ) => getComputedStyle( el ).fontFamily );
-	expect( family.toLowerCase() ).toContain( { utility: 'plus jakarta sans', game: 'baloo 2', social: 'outfit' }[ look ] );
+	expect( family.toLowerCase() ).toContain( { utility: 'plus jakarta sans', game: 'baloo 2', social: 'outfit', hub: 'anton' }[ look ] );
 } );

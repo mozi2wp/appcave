@@ -71,12 +71,20 @@
 		"elements": {
 			"heading": {
 				"typography": {
-					"fontWeight": "700"
+					"fontWeight": "700",
+					"textTransform": "none",
+					"letterSpacing": "-0.01em",
+					"lineHeight": "var(--wp--custom--line-height--heading)"
 				}
 			},
 			"button": {
 				"typography": {
 					"fontWeight": "600"
+				}
+			},
+			"h1": {
+				"typography": {
+					"letterSpacing": "-0.02em"
 				}
 			}
 		}

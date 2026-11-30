@@ -1,0 +1,151 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Hub: Night City",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#F2F7FA",
+					"name": "Base"
+				},
+				{
+					"slug": "surface",
+					"color": "#FFFFFF",
+					"name": "Surface"
+				},
+				{
+					"slug": "surface-2",
+					"color": "#E3EAF1",
+					"name": "Surface 2"
+				},
+				{
+					"slug": "contrast",
+					"color": "#0A0D12",
+					"name": "Contrast"
+				},
+				{
+					"slug": "muted",
+					"color": "#4F5D6C",
+					"name": "Muted"
+				},
+				{
+					"slug": "border",
+					"color": "#7E8CA0",
+					"name": "Border"
+				},
+				{
+					"slug": "hairline",
+					"color": "#D5DEE8",
+					"name": "Hairline"
+				},
+				{
+					"slug": "accent",
+					"color": "#6F6606",
+					"name": "Accent"
+				},
+				{
+					"slug": "on-accent",
+					"color": "#FFFFFF",
+					"name": "On accent"
+				},
+				{
+					"slug": "accent-2",
+					"color": "#006C80",
+					"name": "Accent 2"
+				},
+				{
+					"slug": "accent-dark",
+					"color": "#F5E642",
+					"name": "Accent (dark mode)"
+				},
+				{
+					"slug": "on-accent-dark",
+					"color": "#0A0D12",
+					"name": "On accent (dark mode)"
+				},
+				{
+					"slug": "accent-2-dark",
+					"color": "#36E0FF",
+					"name": "Accent 2 (dark mode)"
+				},
+				{
+					"slug": "accent-3",
+					"color": "#BF002E",
+					"name": "Accent 3"
+				},
+				{
+					"slug": "accent-3-dark",
+					"color": "#FF6B8F",
+					"name": "Accent 3 (dark mode)"
+				},
+				{
+					"slug": "base-dark",
+					"color": "#0A0D12",
+					"name": "Base (dark mode)"
+				},
+				{
+					"slug": "surface-dark",
+					"color": "#121821",
+					"name": "Surface (dark mode)"
+				},
+				{
+					"slug": "surface-2-dark",
+					"color": "#1B2431",
+					"name": "Surface 2 (dark mode)"
+				},
+				{
+					"slug": "contrast-dark",
+					"color": "#F2F7FA",
+					"name": "Contrast (dark mode)"
+				},
+				{
+					"slug": "muted-dark",
+					"color": "#A9B6C4",
+					"name": "Muted (dark mode)"
+				},
+				{
+					"slug": "border-dark",
+					"color": "#616E7E",
+					"name": "Border (dark mode)"
+				},
+				{
+					"slug": "hairline-dark",
+					"color": "#2C3A4C",
+					"name": "Hairline (dark mode)"
+				},
+				{
+					"slug": "success",
+					"color": "#157F3D",
+					"name": "Success"
+				},
+				{
+					"slug": "warning",
+					"color": "#8F5200",
+					"name": "Warning"
+				},
+				{
+					"slug": "error",
+					"color": "#B42318",
+					"name": "Error"
+				},
+				{
+					"slug": "success-bg",
+					"color": "#E7F5EC",
+					"name": "Success background"
+				},
+				{
+					"slug": "warning-bg",
+					"color": "#FDF3E1",
+					"name": "Warning background"
+				},
+				{
+					"slug": "error-bg",
+					"color": "#FCEBEA",
+					"name": "Error background"
+				}
+			]
+		}
+	}
+}
