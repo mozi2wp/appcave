@@ -1,7 +1,7 @@
 # Progress notes
 
 ## Current state
-- Phase: H4 (Hub full pages) built 2026-12-01 in a cloud session without the user's shell (no git, composer, npm test or WordPress). The user asked to proceed with H4 on 2026-12-01 (H3 test run above). Browser check done by Claude 2026-12-01 (see H4 notes). Pending, by the user: composer lint, npm test, commit and push. After that: H5 (Hub hardening), waits for the user's OK.
+- Phase: H4 (Hub full pages) COMPLETE 2026-12-01: built, browser-checked by Claude, composer lint clean and npm test passing (user, 2026-12-01), committed and pushed by the user. Next: H5 (Hub hardening), waits for the user's OK.
 - 1.0.0 submission is on hold until the Hub look (H0–H5) is finished; the release becomes 1.1.0 (user decision 2026-11-28). The Phase 8 manual checks below still apply and get redone in H5.
 - Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
 
@@ -538,7 +538,7 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
   - Guide: "On this page" renders as <nav aria-label="On this page">, all 4 anchors resolve; related guides show the 2 other posts of the category (current post left out); author box shown.
   - Fixed after the check: (1) byline showed "Updated" with no date when the post was never edited after publishing (core prints nothing then) — appcave_render_hub_byline_date() now falls back to the published date without the label; (2) "By" and the author name wrapped onto two lines — content is flex: none; (3) guide body had no gap between blocks (a hub.css margin reset beat the layout's 28px block gap) — reset removed; App table keeps a 28px top margin; (4) page-title lede sat 8px in from the h1 (constrained layout centres a narrower child with !important auto margins; pre-existing from H3) — lede now full width with end padding to 62ch.
   - Not checked (no tools for it here): axe, colour contrast numbers, keyboard walk-through. These belong to H5.
-- Still pending, by the user: composer lint re-run, npm test re-run, git commit and push (the session cannot type in a terminal).
+- 2026-12-01 12:01: user re-ran composer lint (no errors) and npm test (passing), committed and pushed H4.
 - Not done in H4 (H5): Playwright tests for the Hub pages and guide, axe on them, npm run pot, readme changelog, contrast.js pair "accent on accent tint", screenshots, version 1.1.0, zips.
 
 ## Open issues
