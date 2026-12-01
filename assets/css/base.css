@@ -282,3 +282,16 @@ html:not(.appcave-js) body:not(.editor-styles-wrapper) .is-style-theme-toggle {
 		transform: none;
 	}
 }
+
+/* Comment form (core Comments block, single and Hub guide templates): the
+   "Save my name…" checkbox is about 13px by default, under the 24px target
+   size of WCAG 2.5.8. */
+.comment-form input[type="checkbox"] {
+	flex: none;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	margin-inline-end: 8px;
+	vertical-align: middle;
+	accent-color: var(--wp--preset--color--accent);
+}

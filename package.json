@@ -4,6 +4,7 @@
   "description": "Dev tooling only (Playwright + axe-core). Not shipped in the theme zip.",
   "scripts": {
     "test": "playwright test",
+    "test:hub": "playwright test tests/hub.spec.js --workers=2",
     "test:report": "playwright show-report",
     "fonts": "node tools/copy-fonts.js",
     "contrast": "node tools/contrast.js",

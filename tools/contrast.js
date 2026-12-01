@@ -121,6 +121,10 @@ const pairs = [
 	[ 'accent-2 text on surface-2', 'accent-2', 'surface-2', TEXT, [ 'hub' ] ],
 	[ 'accent text on surface-2', 'accent', 'surface-2', TEXT, [ 'hub' ] ],
 	[ 'button text on accent-3', 'on-accent', 'accent-3', TEXT, [ 'hub' ] ],
+	// AppCave Kit "Recommended" badge in a selected version option (appcave-kit/assets/css/blocks.css):
+	// text color-mix(accent 80%, text) on accent 14% over the option's accent 7% over surface.
+	[ 'Kit badge text on accent tint (selected option)', ( c ) => mix( c.accent, c.contrast, 0.8 ), ( c ) => tint( c.accent, 0.14, mix( c.accent, c.surface, 0.07 ) ), TEXT ],
+	[ 'Kit badge text on accent tint (base)', ( c ) => mix( c.accent, c.contrast, 0.8 ), ( c ) => tint( c.accent, 0.14, c.base ), TEXT ],
 ];
 
 // ── Run ─────────────────────────────────────────────────────────

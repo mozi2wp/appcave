@@ -1,8 +1,8 @@
 # Progress notes
 
 ## Current state
-- Phase: H4 (Hub full pages) COMPLETE 2026-12-01: built, browser-checked by Claude, composer lint clean and npm test passing (user, 2026-12-01), committed and pushed by the user. Next: H5 (Hub hardening), waits for the user's OK.
-- 1.0.0 submission is on hold until the Hub look (H0–H5) is finished; the release becomes 1.1.0 (user decision 2026-11-28). The Phase 8 manual checks below still apply and get redone in H5.
+- Phase: H5 (Hub hardening) BUILT 2026-12-01 by Claude: Hub Playwright tests, contrast pair, touch-target fix, version 1.1.0, readme, .pot; browser-checked (axe on all Hub pages, 3 palettes x light/dark). First test:hub run: 27/30, the 3 guide failures fixed (comment checkbox size, Gravatar allowed). Waiting for the user's re-run: npm run test:hub (Styles on Hub), composer lint, npm test, npm run screenshot, npm run zip, commit and push. See "How to finish H5".
+- Theme release is 1.1.0 (user decision 2026-11-28). AppCave Kit stays 1.0.0: it was never published, and its only change since the 1.0.0 zip is the badge colour (H2).
 - Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
 
 ## Decisions
@@ -540,6 +540,38 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
   - Not checked (no tools for it here): axe, colour contrast numbers, keyboard walk-through. These belong to H5.
 - 2026-12-01 12:01: user re-ran composer lint (no errors) and npm test (passing), committed and pushed H4.
 - Not done in H4 (H5): Playwright tests for the Hub pages and guide, axe on them, npm run pot, readme changelog, contrast.js pair "accent on accent tint", screenshots, version 1.1.0, zips.
+
+## H5 notes (2026-12-01)
+- Done in a cloud session that could read and write the theme folder (not the plugin folder) and drive the built-in browser on http://localhost/dev, but not run the user's shell (no git, composer, npm test). Checked here: node --check on the changed JS, php -l, npm run contrast, npm run minify (only hub.min.css changed), npm run pot (theme).
+
+### What changed
+- tests/hub.spec.js (new; `npm run test:hub`, skipped by a plain `npm test` like screenshot.spec.js): refuses to run unless --wp--custom--look is "hub". On hub-home/, where-to-buy/, pc-release/, games-like-gta-vi/ and the guide post (HUB_GUIDE, default blog/gta-vi-full-map-guide-every-region-test/): axe (same tags as hardening) light + dark, no horizontal scroll at the six widths, screenshots hub-*-{light,dark}-{390,1280}.png, title, one h1, heading outline, no duplicate ids, img alt/width/height, no vague links, every #[AFFILIATE-…] link has rel="sponsored nofollow", notice links to #disclosure in the footer, 44px touch targets, no remote requests, RTL overflow. Plus: notice scrolls away while the bar stays; store tabs by click/arrow/End/Enter; games filter (aria-pressed, count text, aria-live, labelled groups, only matching cards, "All" restores); guide (On this page nav, anchors resolve, author box, related guides leave the current post out); without JavaScript: store panels stacked, filter rows hidden, every game shown.
+- playwright.config.js: hub.spec.js ignored unless named. package.json: script test:hub (2 workers, after the timeouts seen with 6).
+- tools/contrast.js: two pairs for the AppCave Kit "Recommended" badge (color-mix accent 80% + text, on accent 14% over the selected option's accent 7% over surface, and over base). 900 checks, 0 failures, 30 combinations.
+- hub.css (+ .min): the guide category link (.appcave-hub-guide__tag a, guide header and related cards) was 24px tall, under the 44px bar (found by the browser check, the only failure). Now min-height 44px with margin-block -10px: same layout (checked: box and spacing unchanged), bigger hit area.
+- Version 1.1.0 in style.css (description mentions Hub). readme.txt: short description (127 characters), Hub in the description and features, "Affiliate links and trademarks" section, two FAQ entries (Hub setup, sign-up boxes), changelog 1.1.0 (1.0.0 marked internal, never published), Hub scene in Resources. Anton and JetBrains Mono were already listed.
+- languages/appcave.pot regenerated: 1081 strings (was 792). The plugin .pot was not regenerated (plugin folder not connected; its strings did not change in H2–H4).
+
+### Browser check (Claude, 2026-12-01, logged in as admin)
+- Styles set to Hub through the REST API (global styles post 303), then Night City and Frontier, then reset to Default (settings {} and styles {} confirmed).
+- axe-core (the theme's node_modules copy, same tags as hardening.spec.js) on the five Hub pages, light and dark, Sunset, Night City and Frontier: 0 theme violations. The only findings came from being logged in: admin bar aria-allowed-role, and "region" on the skip link (the admin bar's own skip links come first, so axe does not treat the theme's as one). Playwright runs logged out.
+- 390px: no horizontal scroll, one h1, no heading jumps, no duplicate ids, images complete, 30 affiliate links all sponsored + nofollow, #disclosure on every page; one touch-target failure (fixed above).
+- Keyboard: store tabs (click, ArrowRight, End, Enter: right tab selected, tabindex moved, right panel shown); games filter (Enter on "Period crime": 4 of 10 games, count "4 games", aria-live polite, aria-pressed; Shift+Tab walks back through the buttons in order).
+- Not checked here: npm test / test:hub themselves (Playwright cannot reach localhost from Claude's session), composer lint, Theme Check, Plugin Check, screenshot, zips.
+
+### First npm run test:hub (user, 2026-12-01 12:33): 27 passed, 3 failed, all on the guide post
+- axe target-size (light and dark): the core comment form's "Save my name…" checkbox was 13 x 17px (logged out only, so the browser check did not see it). base.css (+ .min) now sets checkboxes in .comment-form to 24 x 24px (checked in the browser with the core markup injected). Also helps single.html in every look.
+- No remote assets: https://secure.gravatar.com/avatar/… from the byline and author box (core avatar blocks). Gravatar is WordPress core, switched by Settings > Discussion > Show Avatars, not a theme asset, so hub.spec.js now allows gravatar.com/avatar/ requests. readme.txt Privacy mentions it.
+
+### How to finish H5 (CMD, from the theme folder)
+1. cd /d D:\XAMPP\htdocs\dev\wp-content\themes\appcave
+2. composer lint
+3. npm test   (Styles on Default)
+4. Appearance > Editor > Styles > Hub, then: npm run test:hub   (then Styles back to Default)
+5. npm run screenshot   (Utility look; open screenshot.png and check it)
+6. WP admin: Tools > Theme Check (AppCave), WP_DEBUG on. Expect only the known REQUIRED/WARNING items that .distignore leaves out.
+7. npm run zip   (writes dist\appcave.1.1.0.zip and dist\appcave-kit.1.0.0.zip)
+8. git add -A && git commit -m "Hub H5: hardening, tests, 1.1.0" && git push
 
 ## Open issues
 - Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.

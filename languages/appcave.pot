@@ -2,293 +2,435 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AppCave 1.0.0\n"
+"Project-Id-Version: AppCave\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T04:27:07+00:00\n"
+"POT-Creation-Date: 2026-12-01T07:11:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "X-Generator: AppCave tools/make-pot.php\n"
 "X-Domain: appcave\n"
 
-#: functions.php:204
+#. translators: %d: number of games shown (always 1).
+#. translators: %d: number of games shown.
+#. translators: %d: number of games.
+#: functions.php:204 functions.php:206 inc/hub.php:387
+#, php-format
+msgid "%d game"
+msgid_plural "%d games"
+msgstr[0] ""
+msgstr[1] ""
+
+#: functions.php:236
 msgid "Pause automatic sliding"
 msgstr ""
 
-#: functions.php:205
+#: functions.php:237
 msgid "Start automatic sliding"
 msgstr ""
 
-#: functions.php:206
+#: functions.php:238
 msgid "Previous screenshots"
 msgstr ""
 
-#: functions.php:207
+#: functions.php:239
 msgid "Next screenshots"
 msgstr ""
 
-#: functions.php:208
+#: functions.php:240
 msgid "Choose screenshot position"
 msgstr ""
 
 #. translators: 1: first visible slide, 2: last visible slide, 3: total slides.
-#: functions.php:210
+#: functions.php:242
 #, php-format
 msgid "Show screenshots %1$s to %2$s of %3$s"
 msgstr ""
 
 #. translators: 1: slide number, 2: total slides.
-#: functions.php:212
+#: functions.php:244
 #, php-format
 msgid "Show screenshot %1$s of %2$s"
 msgstr ""
 
 #. translators: 1: first visible slide, 2: last visible slide, 3: total slides.
-#: functions.php:214
+#: functions.php:246
 #, php-format
 msgid "Showing screenshots %1$s to %2$s of %3$s"
 msgstr ""
 
 #. translators: 1: slide number, 2: total slides.
-#: functions.php:216
+#: functions.php:248
 #, php-format
 msgid "Showing screenshot %1$s of %2$s"
 msgstr ""
 
 #. translators: 1: slide number, 2: total slides.
-#: functions.php:218
+#: functions.php:250
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: functions.php:238
+#: functions.php:270
 msgid "Copied"
 msgstr ""
 
-#: functions.php:239
+#: functions.php:271
 msgid "Checksum copied to clipboard"
 msgstr ""
 
-#: functions.php:240
+#: functions.php:272
 msgid "Could not copy. Select the code and copy it by hand."
 msgstr ""
 
-#: functions.php:250 functions.php:498
+#: functions.php:282 functions.php:541
 msgid "Switch to dark theme"
 msgstr ""
 
-#: functions.php:251
+#: functions.php:283
 msgid "Switch to light theme"
 msgstr ""
 
-#: functions.php:267
+#: functions.php:299
 msgid "Ghost"
 msgstr ""
 
-#: functions.php:274
+#: functions.php:306
 msgid "Small"
 msgstr ""
 
-#: functions.php:281
+#: functions.php:313
 msgid "Ghost small"
 msgstr ""
 
-#: functions.php:288
+#: functions.php:320
 msgid "Light/dark toggle"
 msgstr ""
 
-#: functions.php:295
+#: functions.php:327
 msgid "Card"
 msgstr ""
 
-#: functions.php:302
+#: functions.php:334
 msgid "With app mark"
 msgstr ""
 
-#: functions.php:310
+#: functions.php:342
 msgid "Large"
 msgstr ""
 
-#: functions.php:311
+#: functions.php:343
 msgid "Ghost large"
 msgstr ""
 
-#: functions.php:312
+#: functions.php:344
 msgid "Chip"
 msgstr ""
 
-#: functions.php:313
+#: functions.php:345
 msgid "Extra large (full width)"
 msgstr ""
 
-#: functions.php:316
+#: functions.php:348
 msgid "Alt section"
 msgstr ""
 
-#: functions.php:317
+#: functions.php:349
 msgid "Panel"
 msgstr ""
 
-#: functions.php:318
+#: functions.php:350
 msgid "Numbered steps (vertical)"
 msgstr ""
 
-#: functions.php:319
+#: functions.php:351
 msgid "Timeline"
 msgstr ""
 
-#: functions.php:320
+#: functions.php:352
 msgid "Numbered steps"
 msgstr ""
 
-#: functions.php:321
+#: functions.php:353
 msgid "Link card"
 msgstr ""
 
-#: functions.php:322
+#: functions.php:354
 msgid "Alert: info"
 msgstr ""
 
-#: functions.php:323
+#: functions.php:355
 msgid "Alert: success"
 msgstr ""
 
-#: functions.php:324
+#: functions.php:356
 msgid "Alert: warning"
 msgstr ""
 
-#: functions.php:325
+#: functions.php:357
 msgid "Alert: error"
 msgstr ""
 
-#: functions.php:328
+#: functions.php:360
 msgid "Eyebrow"
 msgstr ""
 
-#: functions.php:329
+#: functions.php:361
 msgid "Lede"
 msgstr ""
 
-#: functions.php:330
+#: functions.php:362
 msgid "Badge"
 msgstr ""
 
-#: functions.php:331
+#: functions.php:363
 msgid "Badge: neutral"
 msgstr ""
 
-#: functions.php:332
+#: functions.php:364
 msgid "Badge: success"
 msgstr ""
 
-#: functions.php:333
+#: functions.php:365
 msgid "Badge: warning"
 msgstr ""
 
-#: functions.php:334
+#: functions.php:366
 msgid "Badge: error"
 msgstr ""
 
-#: functions.php:337
+#: functions.php:369
 msgid "Check marks"
 msgstr ""
 
-#: functions.php:338
+#: functions.php:370
 msgid "Chips"
 msgstr ""
 
-#: functions.php:339
+#: functions.php:371
 msgid "Changes (New, Improved, Fixed)"
 msgstr ""
 
-#: functions.php:340
+#: functions.php:372
 msgid "Rating bars"
 msgstr ""
 
-#: functions.php:341
+#: functions.php:373
 msgid "Links with arrows"
 msgstr ""
 
-#: functions.php:344
+#: functions.php:376
 msgid "Phone frame"
 msgstr ""
 
-#: functions.php:345
+#: functions.php:377
 msgid "Rounded media"
 msgstr ""
 
-#: functions.php:346
+#: functions.php:378
 msgid "Feature icon"
 msgstr ""
 
-#: functions.php:347
+#: functions.php:379
 msgid "App icon"
 msgstr ""
 
-#: functions.php:348
+#: functions.php:380
 msgid "Video poster"
 msgstr ""
 
-#: functions.php:351
+#: functions.php:383
 msgid "Carousel"
 msgstr ""
 
-#: functions.php:354
+#: functions.php:386
 msgid "Accordion"
 msgstr ""
 
-#: functions.php:357
+#: functions.php:389
 msgid "App table"
 msgstr ""
 
-#: functions.php:358
+#: functions.php:390
 msgid "Details list"
 msgstr ""
 
-#: functions.php:361
+#: functions.php:393
 msgid "Pill tabs"
 msgstr ""
 
-#: functions.php:457
+#: functions.php:394
+msgid "Platform tabs"
+msgstr ""
+
+#: functions.php:493
 msgid "App Landing"
 msgstr ""
 
-#: functions.php:458
+#: functions.php:494
 msgid "Sections for an app landing page."
 msgstr ""
 
-#: functions.php:464
+#: functions.php:500
 msgid "App Landing: full pages"
 msgstr ""
 
-#: functions.php:465
+#: functions.php:501
 msgid "Complete landing and download pages."
 msgstr ""
 
-#: functions.php:518
+#: functions.php:507
+msgid "Hub"
+msgstr ""
+
+#: functions.php:508
+msgid "Sections for a game news, release tracker and deals site."
+msgstr ""
+
+#: functions.php:561
 msgid "Skip to content"
 msgstr ""
 
-#: functions.php:699
+#: functions.php:803
 msgid "carousel"
 msgstr ""
 
-#: functions.php:700
+#: functions.php:804
 msgid "App screenshots"
 msgstr ""
 
-#: functions.php:787
+#: functions.php:899 patterns/footer.php:48 patterns/guide-hub.php:26
+msgid "On this page"
+msgstr ""
+
+#: functions.php:1020
 msgid "AppCave works on its own. The free AppCave Kit plugin adds a version picker, version history, a checksum checker and search engine data, all filled in from one settings screen."
 msgstr ""
 
-#: functions.php:789
+#: functions.php:1022
 msgid "Get AppCave Kit"
 msgstr ""
 
-#: functions.php:791
+#: functions.php:1024
 msgid "Dismiss this notice"
+msgstr ""
+
+#: inc/hub.php:188
+msgid "Sign-up form goes here: replace this box with the form block from your newsletter plugin. Ask for the email address only."
+msgstr ""
+
+#: inc/hub.php:215
+msgid "Store"
+msgstr ""
+
+#: inc/hub.php:215
+msgid "Format"
+msgstr ""
+
+#: inc/hub.php:219
+msgid "Store link"
+msgstr ""
+
+#: inc/hub.php:227
+msgid "Go to store"
+msgstr ""
+
+#: inc/hub.php:246
+msgid "Same series and a huge online mode — the easiest pick on PC today."
+msgstr ""
+
+#: inc/hub.php:247
+msgid "Rockstar’s most detailed open world, set in 1899."
+msgstr ""
+
+#: inc/hub.php:248
+msgid "A dense neon city with story-heavy crime and driving."
+msgstr ""
+
+#: inc/hub.php:249
+msgid "Story-first organised crime in early-1900s Sicily."
+msgstr ""
+
+#: inc/hub.php:250
+msgid "A full remake of the 1930s mob classic."
+msgstr ""
+
+#: inc/hub.php:251
+msgid "Undercover in Hong Kong, with great hand-to-hand fights."
+msgstr ""
+
+#: inc/hub.php:252
+msgid "Recruit anyone and hack your way across near-future London."
+msgstr ""
+
+#: inc/hub.php:253
+msgid "A bright, playful San Francisco built for hacking and chaos."
+msgstr ""
+
+#: inc/hub.php:254
+msgid "Over-the-top crime sandbox with co-op."
+msgstr ""
+
+#: inc/hub.php:255
+msgid "Solve crimes in 1940s Los Angeles."
+msgstr ""
+
+#: inc/hub.php:267 patterns/hub-tracker-hero.php:27
+msgid "PC"
+msgstr ""
+
+#: inc/hub.php:268
+msgid "PS5"
+msgstr ""
+
+#: inc/hub.php:269
+msgid "Xbox Series"
+msgstr ""
+
+#: inc/hub.php:270
+msgid "PS4"
+msgstr ""
+
+#: inc/hub.php:271
+msgid "Xbox One"
+msgstr ""
+
+#: inc/hub.php:274
+msgid "Modern city"
+msgstr ""
+
+#: inc/hub.php:275
+msgid "Period crime"
+msgstr ""
+
+#: inc/hub.php:276
+msgid "Near future"
+msgstr ""
+
+#: inc/hub.php:337
+msgid "All"
+msgstr ""
+
+#: inc/hub.php:338
+msgid "Any"
+msgstr ""
+
+#: inc/hub.php:364 patterns/hub-stores.php:53 patterns/hub-stores.php:54
+msgid "Platform"
+msgstr ""
+
+#: inc/hub.php:364
+msgid "Setting"
+msgstr ""
+
+#: inc/hub.php:445
+msgid "See deals"
+msgstr ""
+
+#: inc/hub.php:462
+msgid "No games match both filters. Try another setting."
 msgstr ""
 
 #: inc/sections.php:70 inc/sections.php:117 inc/sections.php:670 patterns/app-info.php:23 patterns/download-game.php:60 patterns/download-social.php:58 patterns/file-details.php:16 patterns/hero-headline.php:45 patterns/hero-mockup.php:21 patterns/landing-game.php:25 patterns/landing-game.php:114 patterns/landing-social.php:25 patterns/landing-social.php:114
@@ -311,7 +453,7 @@ msgstr ""
 msgid "Updated"
 msgstr ""
 
-#: inc/sections.php:75 inc/sections.php:119 inc/sections.php:670 patterns/download-game.php:62 patterns/download-social.php:60 patterns/file-details.php:18
+#: inc/sections.php:75 inc/sections.php:119 inc/sections.php:670 patterns/download-game.php:62 patterns/download-social.php:60 patterns/file-details.php:18 patterns/hub-facts.php:15
 msgid "Released"
 msgstr ""
 
@@ -369,7 +511,7 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: inc/sections.php:670
+#: inc/sections.php:670 patterns/hub-tracker-log.php:34
 msgid "What changed"
 msgstr ""
 
@@ -389,11 +531,11 @@ msgstr ""
 msgid "Spec"
 msgstr ""
 
-#: inc/sections.php:1085
+#: inc/sections.php:1085 patterns/hub-tracker-specs.php:43
 msgid "Minimum"
 msgstr ""
 
-#: inc/sections.php:1085 inc/sections.php:1200
+#: inc/sections.php:1085 inc/sections.php:1200 patterns/hub-tracker-specs.php:43
 msgid "Recommended"
 msgstr ""
 
@@ -1123,7 +1265,7 @@ msgctxt "Pattern description"
 msgid "Frequently asked questions as an accordion (native details, works without JavaScript). Source: design/Main.dc.html section 11."
 msgstr ""
 
-#: patterns/faq.php:18 patterns/header.php:32 patterns/landing-game.php:207 patterns/landing-social.php:198
+#: patterns/faq.php:18 patterns/guide-hub.php:19 patterns/guide-hub.php:94 patterns/header.php:32 patterns/landing-game.php:207 patterns/landing-social.php:198
 msgid "FAQ"
 msgstr ""
 
@@ -1271,6 +1413,76 @@ msgstr ""
 msgid "arm64, armv7"
 msgstr ""
 
+#: patterns/footer-hub.php
+msgctxt "Pattern title"
+msgid "Footer (Hub)"
+msgstr ""
+
+#: patterns/footer-hub.php
+msgctxt "Pattern description"
+msgid "Footer with site name, hub links, site links, affiliate disclosure and \"not affiliated\" notice. Source: design/Hub-Main.dc.html footer."
+msgstr ""
+
+#. translators: %s: site name.
+#: patterns/footer-hub.php:15
+#, php-format
+msgid "%s is an independent fan site and is not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto and all game names are trademarks of their respective owners."
+msgstr ""
+
+#: patterns/footer-hub.php:28
+msgid "Prices, guides and release news for GTA VI and open-world games."
+msgstr ""
+
+#: patterns/footer-hub.php:35
+msgctxt "navigation label"
+msgid "Footer"
+msgstr ""
+
+#: patterns/footer-hub.php:36 patterns/header-hub.php:32 patterns/hub-page-title.php:15
+msgid "Where to buy"
+msgstr ""
+
+#: patterns/footer-hub.php:37 patterns/header-hub.php:33
+msgid "PC tracker"
+msgstr ""
+
+#: patterns/footer-hub.php:38 patterns/header-hub.php:34
+msgid "Guides"
+msgstr ""
+
+#: patterns/footer-hub.php:39 patterns/header-hub.php:35 patterns/hub-games-teaser.php:21
+msgid "Games like GTA VI"
+msgstr ""
+
+#: patterns/footer-hub.php:46
+msgctxt "navigation label"
+msgid "Site"
+msgstr ""
+
+#: patterns/footer-hub.php:47
+msgid "About"
+msgstr ""
+
+#: patterns/footer-hub.php:48 patterns/footer-simple.php:29 patterns/footer.php:69
+msgid "Contact"
+msgstr ""
+
+#: patterns/footer-hub.php:49 patterns/footer.php:67
+msgid "Privacy policy"
+msgstr ""
+
+#: patterns/footer-hub.php:50
+msgid "Affiliate disclosure"
+msgstr ""
+
+#: patterns/footer-hub.php:60
+msgid "Affiliate disclosure:"
+msgstr ""
+
+#: patterns/footer-hub.php:60
+msgid "some links are affiliate links. If you buy through them we may earn a commission, at no extra cost to you. It never changes which games we cover."
+msgstr ""
+
 #: patterns/footer-simple.php
 msgctxt "Pattern title"
 msgid "Footer (simple)"
@@ -1295,10 +1507,6 @@ msgstr ""
 msgid "Terms"
 msgstr ""
 
-#: patterns/footer-simple.php:29 patterns/footer.php:69
-msgid "Contact"
-msgstr ""
-
 #: patterns/footer.php
 msgctxt "Pattern title"
 msgid "Footer"
@@ -1311,10 +1519,6 @@ msgstr ""
 
 #: patterns/footer.php:30
 msgid "This is a fictional app used to demonstrate the AppCave theme. Replace this text with your app's disclaimer."
-msgstr ""
-
-#: patterns/footer.php:48
-msgid "On this page"
 msgstr ""
 
 #: patterns/footer.php:51
@@ -1343,16 +1547,119 @@ msgctxt "navigation label"
 msgid "Legal"
 msgstr ""
 
-#: patterns/footer.php:67
-msgid "Privacy policy"
-msgstr ""
-
 #: patterns/footer.php:68
 msgid "Terms of use"
 msgstr ""
 
 #: patterns/footer.php:70
 msgid "Report a problem"
+msgstr ""
+
+#: patterns/games-like-hub.php
+msgctxt "Pattern title"
+msgid "Games like it page: Hub"
+msgstr ""
+
+#: patterns/games-like-hub.php
+msgctxt "Pattern description"
+msgid "The full \"Games like GTA VI\" page: title with breadcrumbs, the filterable games grid (platform and setting) and a call-to-action band. Use it with the \"Hub page\" template on a page at /games-like-gta-vi/ (the Hub header links there). Source: design/Hub-Similar.dc.html."
+msgstr ""
+
+#: patterns/games-like-hub.php:17
+msgid "Games like"
+msgstr ""
+
+#: patterns/games-like-hub.php:18
+msgid "Open-world crime, big cities and fast cars. Filter by where you play — great for PC players waiting on the port."
+msgstr ""
+
+#: patterns/games-like-hub.php:19
+msgid "Updated [date] · Contains affiliate links"
+msgstr ""
+
+#: patterns/guide-hub.php
+msgctxt "Pattern title"
+msgid "Guide article: Hub"
+msgstr ""
+
+#: patterns/guide-hub.php
+msgctxt "Pattern description"
+msgid "Starter content for a guide: an \"On this page\" box next to the body with a quick answer, three sections (text, inline buy box, steps, table) and an FAQ. The \"On this page\" links point to the section headings' HTML anchors; keep them in step when you rename or add sections. Use it with the \"Hub guide\" template. Source: design/Hub-Guide.dc.html."
+msgstr ""
+
+#: patterns/guide-hub.php:16
+msgid "[Section one]"
+msgstr ""
+
+#: patterns/guide-hub.php:17
+msgid "[Section two]"
+msgstr ""
+
+#: patterns/guide-hub.php:18
+msgid "[Section three]"
+msgstr ""
+
+#: patterns/guide-hub.php:45
+msgid "[Section one heading]"
+msgstr ""
+
+#: patterns/guide-hub.php:49
+msgid "[Body copy. Short paragraphs, the answer first, then detail. Use your own screenshots.]"
+msgstr ""
+
+#: patterns/guide-hub.php:55
+msgid "[Section two heading]"
+msgstr ""
+
+#: patterns/guide-hub.php:59
+msgid "[Body copy.]"
+msgstr ""
+
+#: patterns/guide-hub.php:65 patterns/guide-hub.php:69 patterns/guide-hub.php:73
+msgid "[Step]"
+msgstr ""
+
+#: patterns/guide-hub.php:79
+msgid "[Section three heading]"
+msgstr ""
+
+#: patterns/guide-hub.php:83
+msgid "[Column]"
+msgstr ""
+
+#: patterns/guide-hub.php:84
+msgid "[Cell]"
+msgstr ""
+
+#: patterns/guide-hub.php:99
+msgid "[Question people search]"
+msgstr ""
+
+#: patterns/guide-hub.php:100
+msgid "[Two-sentence answer.]"
+msgstr ""
+
+#: patterns/header-hub.php
+msgctxt "Pattern title"
+msgid "Header (Hub)"
+msgstr ""
+
+#: patterns/header-hub.php
+msgctxt "Pattern description"
+msgid "Fan and affiliate notice bar above a sticky header with site name, hub links, light/dark toggle and a \"Compare prices\" button. Source: design/Hub-Main.dc.html header."
+msgstr ""
+
+#: patterns/header-hub.php:31 patterns/header.php:27
+msgctxt "navigation label"
+msgid "Main"
+msgstr ""
+
+#: patterns/header-hub.php:36 patterns/header-hub.php:46 patterns/hub-buybox.php:33 patterns/hub-hero.php:45
+msgid "Compare prices"
+msgstr ""
+
+#: patterns/header-hub.php:42 patterns/header-simple.php:32 patterns/header.php:39
+msgid "Light/dark"
 msgstr ""
 
 #: patterns/header-simple.php
@@ -1369,10 +1676,6 @@ msgstr ""
 msgid "Back to overview"
 msgstr ""
 
-#: patterns/header-simple.php:32 patterns/header.php:39
-msgid "Light/dark"
-msgstr ""
-
 #: patterns/header.php
 msgctxt "Pattern title"
 msgid "Header"
@@ -1381,11 +1684,6 @@ msgstr ""
 #: patterns/header.php
 msgctxt "Pattern description"
 msgid "Sticky header with app name, section links, light/dark toggle and download button. Source: design/Main.dc.html header."
-msgstr ""
-
-#: patterns/header.php:27
-msgctxt "navigation label"
-msgid "Main"
 msgstr ""
 
 #: patterns/header.php:31
@@ -1468,6 +1766,874 @@ msgstr ""
 
 #: patterns/hero-mockup.php:19
 msgid "Previous versions"
+msgstr ""
+
+#: patterns/hub-answer.php
+msgctxt "Pattern title"
+msgid "Hub: quick answer box"
+msgstr ""
+
+#: patterns/hub-answer.php
+msgctxt "Pattern description"
+msgid "Bordered box with a \"Quick answer\" label and three key points, for the top of a guide. Source: design/Hub-Guide.dc.html \"Quick answer\"."
+msgstr ""
+
+#: patterns/hub-answer.php:15
+msgid "Quick answer"
+msgstr ""
+
+#: patterns/hub-answer.php:20 patterns/hub-answer.php:24 patterns/hub-answer.php:28
+msgid "[Key point]"
+msgstr ""
+
+#: patterns/hub-author.php
+msgctxt "Pattern title"
+msgid "Hub: author box"
+msgstr ""
+
+#: patterns/hub-author.php
+msgctxt "Pattern description"
+msgid "The post author's avatar, name (linked to their posts) and biography (Users > Profile > Biographical Info). Made for the single post template: it reads the current post's author, so place it in the template rather than inside a post. Source: design/Hub-Guide.dc.html \"About the author\"."
+msgstr ""
+
+#: patterns/hub-buybox.php
+msgctxt "Pattern title"
+msgid "Hub: inline buy box"
+msgstr ""
+
+#: patterns/hub-buybox.php
+msgctxt "Pattern description"
+msgid "Compact box for the middle of a guide: \"Don't have it yet?\", the game and list price, platforms, and a \"Compare prices\" button. Source: design/Hub-Guide.dc.html inline affiliate box."
+msgstr ""
+
+#: patterns/hub-buybox.php:17
+msgid "Don’t have it yet?"
+msgstr ""
+
+#: patterns/hub-buybox.php:20
+msgid "GTA VI — from $79.99 list price"
+msgstr ""
+
+#: patterns/hub-buybox.php:24
+msgid "PS5 · Xbox Series X|S · PC not announced"
+msgstr ""
+
+#: patterns/hub-compare.php
+msgctxt "Pattern title"
+msgid "Hub: edition comparison table"
+msgstr ""
+
+#: patterns/hub-compare.php
+msgctxt "Pattern description"
+msgid "Two-edition comparison table (list price, base game, bonus content, disc). Bracketed cells are placeholders to fill from the official store listing. Source: design/Hub-Buy.dc.html editions."
+msgstr ""
+
+#: patterns/hub-compare.php:15
+msgid "List price"
+msgstr ""
+
+#: patterns/hub-compare.php:16
+msgid "Base game"
+msgstr ""
+
+#: patterns/hub-compare.php:16
+msgid "Yes"
+msgstr ""
+
+#: patterns/hub-compare.php:17
+msgid "Bonus content"
+msgstr ""
+
+#: patterns/hub-compare.php:17
+msgid "[From the official listing]"
+msgstr ""
+
+#: patterns/hub-compare.php:18
+msgid "Disc available"
+msgstr ""
+
+#: patterns/hub-compare.php:18
+msgid "[Check]"
+msgstr ""
+
+#: patterns/hub-compare.php:30
+msgid "Editions"
+msgstr ""
+
+#: patterns/hub-compare.php:33
+msgid "Standard vs Ultimate"
+msgstr ""
+
+#: patterns/hub-compare.php:39
+msgid "Feature"
+msgstr ""
+
+#: patterns/hub-compare.php:39 patterns/hub-editions.php:15 patterns/hub-stores.php:13
+msgid "Standard"
+msgstr ""
+
+#: patterns/hub-compare.php:39 patterns/hub-editions.php:16 patterns/hub-stores.php:13
+msgid "Ultimate"
+msgstr ""
+
+#: patterns/hub-cta.php
+msgctxt "Pattern title"
+msgid "Hub: call to action band"
+msgstr ""
+
+#: patterns/hub-cta.php
+msgctxt "Pattern description"
+msgid "Alt-background band with a heading on one side and \"Compare prices\" and \"PC release tracker\" buttons on the other. Source: design/Hub-Similar.dc.html \"Still want the real thing?\"."
+msgstr ""
+
+#: patterns/hub-cta.php:26
+msgid "Still want the real thing?"
+msgstr ""
+
+#: patterns/hub-cta.php:29
+msgid "GTA VI is on PS5 and Xbox now"
+msgstr ""
+
+#: patterns/hub-cta.php:40
+msgid "Compare GTA VI prices"
+msgstr ""
+
+#: patterns/hub-cta.php:45 patterns/hub-hero.php:51
+msgid "PC release tracker"
+msgstr ""
+
+#: patterns/hub-editions.php
+msgctxt "Pattern title"
+msgid "Hub: edition cards"
+msgstr ""
+
+#: patterns/hub-editions.php
+msgctxt "Pattern description"
+msgid "Two edition cards (the second highlighted) with list price and one affiliate button per console (rel=\"sponsored nofollow\"; replace the \"#[AFFILIATE-…]\" links). Source: design/Hub-Main.dc.html section 01."
+msgstr ""
+
+#: patterns/hub-editions.php:15
+msgid "The base game. [Add what’s included from the official store listing.]"
+msgstr ""
+
+#: patterns/hub-editions.php:16
+msgid "Base game plus extras. [Add the bonus content from the official store listing.]"
+msgstr ""
+
+#: patterns/hub-editions.php:27
+msgid "01 · Where to buy"
+msgstr ""
+
+#: patterns/hub-editions.php:29
+msgid "Pick your edition"
+msgstr ""
+
+#: patterns/hub-editions.php:30
+msgid "All stores and platforms →"
+msgstr ""
+
+#: patterns/hub-editions.php:50
+msgid "MSRP"
+msgstr ""
+
+#: patterns/hub-editions.php:63
+msgid "PS5 — see price"
+msgstr ""
+
+#: patterns/hub-editions.php:68
+msgid "Xbox — see price"
+msgstr ""
+
+#: patterns/hub-editions.php:84
+msgid "Prices shown are launch list prices. Store prices change — buttons open the live price at the retailer."
+msgstr ""
+
+#: patterns/hub-facts.php
+msgctxt "Pattern title"
+msgid "Hub: quick facts"
+msgstr ""
+
+#: patterns/hub-facts.php
+msgctxt "Pattern description"
+msgid "Four big facts in a band (release date, consoles, price from, PC version), 2 columns on phones and 4 from 900px. Source: design/Hub-Main.dc.html quick facts."
+msgstr ""
+
+#: patterns/hub-facts.php:15 patterns/hub-tracker-hero.php:14 patterns/hub-tracker-log.php:15
+msgid "Nov 19, 2026"
+msgstr ""
+
+#: patterns/hub-facts.php:16
+msgid "Consoles"
+msgstr ""
+
+#: patterns/hub-facts.php:16
+msgid "PS5 · Xbox Series"
+msgstr ""
+
+#: patterns/hub-facts.php:17
+msgid "Editions from"
+msgstr ""
+
+#: patterns/hub-facts.php:18
+msgid "PC version"
+msgstr ""
+
+#: patterns/hub-facts.php:18 patterns/hub-pc-teaser.php:18 patterns/hub-tracker-specs.php:23
+msgid "TBA"
+msgstr ""
+
+#: patterns/hub-faq.php
+msgctxt "Pattern title"
+msgid "Hub: quick answers (FAQ)"
+msgstr ""
+
+#: patterns/hub-faq.php
+msgctxt "Pattern description"
+msgid "Hub FAQ as an accordion (native details, works without JavaScript), with the Hub's plain eyebrow. Source: design/Hub-Main.dc.html section 05."
+msgstr ""
+
+#: patterns/hub-faq.php:14
+msgid "Is GTA VI on PC?"
+msgstr ""
+
+#: patterns/hub-faq.php:14
+msgid "Not yet. It launched on PS5 and Xbox Series X|S on November 19, 2026. Rockstar says PC comes later and hasn’t set a date."
+msgstr ""
+
+#: patterns/hub-faq.php:15
+msgid "How much does GTA VI cost?"
+msgstr ""
+
+#: patterns/hub-faq.php:15
+msgid "The launch list price is $79.99 for Standard and $99.99 for Ultimate. Retailers sometimes discount — compare before you buy."
+msgstr ""
+
+#: patterns/hub-faq.php:16
+msgid "Which edition should I get?"
+msgstr ""
+
+#: patterns/hub-faq.php:16
+msgid "[Your recommendation, once you’ve compared what each edition includes.]"
+msgstr ""
+
+#: patterns/hub-faq.php:17
+msgid "Is this an official Rockstar site?"
+msgstr ""
+
+#: patterns/hub-faq.php:17
+msgid "No. We’re an independent fan and deals site. We don’t sell the game — store links take you to the retailer."
+msgstr ""
+
+#: patterns/hub-faq.php:24
+msgid "05 · FAQ"
+msgstr ""
+
+#: patterns/hub-faq.php:27
+msgid "Quick answers"
+msgstr ""
+
+#: patterns/hub-games-teaser.php
+msgctxt "Pattern title"
+msgid "Hub: games like it (teaser)"
+msgstr ""
+
+#: patterns/hub-games-teaser.php
+msgctxt "Pattern description"
+msgid "Six compact game cards (name, why it fits, platforms, \"See deals\" affiliate button) under a heading with a link to the full list. Source: design/Hub-Main.dc.html section 04."
+msgstr ""
+
+#: patterns/hub-games-teaser.php:19
+msgid "04 · While you wait"
+msgstr ""
+
+#: patterns/hub-games-teaser.php:22
+msgid "Open-world crime and city games you can play today — most of them on PC."
+msgstr ""
+
+#: patterns/hub-games-teaser.php:23
+msgid "See the full list →"
+msgstr ""
+
+#: patterns/hub-games.php
+msgctxt "Pattern title"
+msgid "Hub: games like it (filterable grid)"
+msgstr ""
+
+#: patterns/hub-games.php
+msgctxt "Pattern description"
+msgid "Ten game cards with cover, setting chip, platform chips and a \"See deals\" affiliate button, plus Platform and Setting filters with a live result count. Filtering needs JavaScript; without it every game is shown and the filters are hidden. Add a game by duplicating a card and setting its classes (appcave-plat-pc, appcave-plat-ps5, appcave-plat-xbox-series, appcave-set-modern, appcave-set-period or appcave-set-future). Source: design/Hub-Similar.dc.html."
+msgstr ""
+
+#: patterns/hub-guide-head.php
+msgctxt "Pattern title"
+msgid "Hub: guide header"
+msgstr ""
+
+#: patterns/hub-guide-head.php
+msgctxt "Pattern description"
+msgid "Header of a single guide for the \"Hub guide\" template: breadcrumbs, category, post title (h1), excerpt as the one-sentence answer, byline (avatar, author, last updated, reading time) and the featured image. Reads the current post, so it belongs in a single-post template. Source: design/Hub-Guide.dc.html article header."
+msgstr ""
+
+#: patterns/hub-guide-head.php:27
+msgctxt "guide byline, before the author name"
+msgid "By"
+msgstr ""
+
+#: patterns/hub-guide-head.php:32
+msgctxt "guide byline, before the last-modified date"
+msgid "Updated"
+msgstr ""
+
+#: patterns/hub-guides.php
+msgctxt "Pattern title"
+msgid "Hub: latest guides"
+msgstr ""
+
+#: patterns/hub-guides.php
+msgctxt "Pattern description"
+msgid "Query Loop of the six latest posts as cards (featured image, category, title, excerpt; the whole card is clickable), under a heading with a link to all guides. Pick a category in the Query Loop settings to show only guides. Source: design/Hub-Main.dc.html section 03."
+msgstr ""
+
+#: patterns/hub-guides.php:21
+msgid "03 · Guides"
+msgstr ""
+
+#: patterns/hub-guides.php:23
+msgid "Play smarter"
+msgstr ""
+
+#: patterns/hub-guides.php:24
+msgid "All guides →"
+msgstr ""
+
+#: patterns/hub-guides.php:51
+msgid "No guides yet. Publish a post and it shows up here."
+msgstr ""
+
+#: patterns/hub-hero.php
+msgctxt "Pattern title"
+msgid "Hub: hero with platform status"
+msgstr ""
+
+#: patterns/hub-hero.php
+msgctxt "Pattern description"
+msgid "Page h1 with an accent line, pitch, \"Compare prices\" and \"PC release tracker\" buttons, and a platform status list (available or not announced; the text says it, the dot only repeats it). The drawn sunset scene takes the palette colours; replace it with your own licensed screenshot. Source: design/Hub-Main.dc.html hero."
+msgstr ""
+
+#: patterns/hub-hero.php:14
+msgid "PS5 — Available"
+msgstr ""
+
+#: patterns/hub-hero.php:15
+msgid "Xbox Series X|S — Available"
+msgstr ""
+
+#: patterns/hub-hero.php:16
+msgid "PC — Not announced"
+msgstr ""
+
+#: patterns/hub-hero.php:31
+msgid "Out now on console · PC date not announced"
+msgstr ""
+
+#: patterns/hub-hero.php:34
+msgid "GTA VI is here."
+msgstr ""
+
+#: patterns/hub-hero.php:34
+msgid "Get it for less."
+msgstr ""
+
+#: patterns/hub-hero.php:38
+msgid "Compare prices for every edition on PS5 and Xbox Series X|S, follow the PC version, and find your next open-world game while you wait."
+msgstr ""
+
+#: patterns/hub-hero.php:74
+msgid "Replace with your licensed screenshot"
+msgstr ""
+
+#: patterns/hub-notice.php
+msgctxt "Pattern title"
+msgid "Hub: fan and affiliate notice"
+msgstr ""
+
+#: patterns/hub-notice.php
+msgctxt "Pattern description"
+msgid "Thin bar saying the site is independent and earns from store links. Source: design/Hub-Main.dc.html notice bar."
+msgstr ""
+
+#: patterns/hub-notice.php:16
+msgid "Independent fan site — not affiliated with Rockstar Games or Take-Two Interactive."
+msgstr ""
+
+#: patterns/hub-notice.php:16
+msgid "We may earn a commission from store links."
+msgstr ""
+
+#: patterns/hub-notice.php:16
+msgid "How we earn"
+msgstr ""
+
+#: patterns/hub-page-title.php
+msgctxt "Pattern title"
+msgid "Hub: page title"
+msgstr ""
+
+#: patterns/hub-page-title.php
+msgctxt "Pattern description"
+msgid "Breadcrumbs (core block, from the page hierarchy), page h1 with an accent word, lede and an \"updated / by / affiliate links\" line. Use once per page, at the top. Source: design/Hub-Buy.dc.html and Hub-Similar.dc.html title."
+msgstr ""
+
+#: patterns/hub-page-title.php:16
+msgid "Every store, every edition, for each platform. Pick yours below — buttons open the retailer’s live price."
+msgstr ""
+
+#: patterns/hub-page-title.php:17
+msgid "Updated [date] · By [author] · Contains affiliate links"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php
+msgctxt "Pattern title"
+msgid "Hub: PC version teaser"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php
+msgctxt "Pattern description"
+msgid "\"Waiting for PC?\" text with a sign-up slot and a link to the tracker, next to a list of past console-to-PC gaps ending in a dashed \"TBA\" card. Source: design/Hub-Main.dc.html section 02."
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:15 patterns/hub-tracker-history.php:15
+msgid "Apr 2008 → Dec 2008"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:15
+msgid "~8 mo"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:16 patterns/hub-tracker-history.php:16
+msgid "Oct 2018 → Nov 2019"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:16
+msgid "13 mo"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:17 patterns/hub-tracker-history.php:17
+msgid "Sep 2013 → Apr 2015"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:17
+msgid "19 mo"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:18
+msgid "Nov 2026 → ?"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:34
+msgid "02 · PC version"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:37
+msgid "Waiting for"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:37
+msgid "PC?"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:41
+msgid "Rockstar has said a PC version is coming later but hasn’t given a date. Its last big games reached PC 8 to 19 months after console. Get one email the day it’s announced."
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:44
+msgid "PC release alert"
+msgstr ""
+
+#: patterns/hub-pc-teaser.php:47
+msgid "Full PC tracker and system requirements →"
+msgstr ""
+
+#: patterns/hub-related.php
+msgctxt "Pattern title"
+msgid "Hub: related guides"
+msgstr ""
+
+#: patterns/hub-related.php
+msgctxt "Pattern description"
+msgid "Three more guides from the same category as the current post (the current post left out), as cards with category and title. Made for the \"Hub guide\" template. Source: design/Hub-Guide.dc.html \"Related guides\"."
+msgstr ""
+
+#: patterns/hub-related.php:22
+msgid "Related guides"
+msgstr ""
+
+#: patterns/hub-related.php:43
+msgid "No other guides in this category yet."
+msgstr ""
+
+#: patterns/hub-stores.php
+msgctxt "Pattern title"
+msgid "Hub: store table with platform tabs"
+msgstr ""
+
+#: patterns/hub-stores.php
+msgctxt "Pattern description"
+msgid "Core Tabs block with the \"Platform tabs\" style: one store table per console (store, format, price per edition, affiliate link) and a \"not on PC yet\" panel with a sign-up slot. Arrow keys, Home and End move between tabs; without JavaScript the panels are shown one after another. Prices are [PRICE] placeholders and links \"#[AFFILIATE-…]\". Source: design/Hub-Buy.dc.html platform tabs."
+msgstr ""
+
+#: patterns/hub-stores.php:16
+msgid "PS5 · Available"
+msgstr ""
+
+#: patterns/hub-stores.php:17
+msgid "PS5 stores"
+msgstr ""
+
+#: patterns/hub-stores.php:19 patterns/hub-stores.php:30
+msgid "Digital"
+msgstr ""
+
+#: patterns/hub-stores.php:20 patterns/hub-stores.php:22 patterns/hub-stores.php:33
+msgid "Disc"
+msgstr ""
+
+#: patterns/hub-stores.php:21 patterns/hub-stores.php:23 patterns/hub-stores.php:31 patterns/hub-stores.php:32 patterns/hub-stores.php:34
+msgid "Disc / Digital code"
+msgstr ""
+
+#: patterns/hub-stores.php:27
+msgid "Xbox Series X|S · Available"
+msgstr ""
+
+#: patterns/hub-stores.php:28
+msgid "Xbox Series X|S stores"
+msgstr ""
+
+#: patterns/hub-stores.php:38
+msgid "PC · TBA"
+msgstr ""
+
+#: patterns/hub-stores.php:49
+msgid "Stores by platform"
+msgstr ""
+
+#: patterns/hub-stores.php:70
+msgid "PC · Not announced"
+msgstr ""
+
+#: patterns/hub-stores.php:73
+msgid "Not on PC — yet"
+msgstr ""
+
+#: patterns/hub-stores.php:77
+msgid "Rockstar says a PC version will come after the console launch. No date, store page or price yet. We’ll add Steam, Epic and Rockstar Store links the day they go live."
+msgstr ""
+
+#: patterns/hub-stores.php:81
+msgid "Follow the PC tracker →"
+msgstr ""
+
+#: patterns/hub-stores.php:88
+msgid "Email me when PC pre-orders open"
+msgstr ""
+
+#: patterns/hub-stores.php:94
+msgid "Games like GTA VI on PC now"
+msgstr ""
+
+#: patterns/hub-stores.php:110
+msgid "Launch list price: $79.99 Standard, $99.99 Ultimate. We may earn a commission when you buy through these links."
+msgstr ""
+
+#: patterns/hub-tips.php
+msgctxt "Pattern title"
+msgid "Hub: buying tips"
+msgstr ""
+
+#: patterns/hub-tips.php
+msgctxt "Pattern description"
+msgid "Three short tip cards under a heading (no disc drive, install size, bundles). Source: design/Hub-Buy.dc.html \"Before you buy\"."
+msgstr ""
+
+#: patterns/hub-tips.php:14
+msgid "No disc drive?"
+msgstr ""
+
+#: patterns/hub-tips.php:14
+msgid "PS5 Digital Edition and Xbox Series S can’t play discs. Buy the digital version."
+msgstr ""
+
+#: patterns/hub-tips.php:15
+msgid "Leave room on your drive"
+msgstr ""
+
+#: patterns/hub-tips.php:15
+msgid "Check the install size on the store page before launch-day downloads. [Add size when confirmed.]"
+msgstr ""
+
+#: patterns/hub-tips.php:16
+msgid "Watch for bundles"
+msgstr ""
+
+#: patterns/hub-tips.php:16
+msgid "Console bundles can cost less than buying separately. [Link bundle deals here.]"
+msgstr ""
+
+#: patterns/hub-tips.php:23
+msgid "Before you buy"
+msgstr ""
+
+#: patterns/hub-tips.php:26
+msgid "Three quick checks"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php
+msgctxt "Pattern title"
+msgid "Hub: release tracker hero"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php
+msgctxt "Pattern description"
+msgid "Page title (breadcrumbs, h1, lede, \"last checked\" line) next to a status card: current status, console launch, past PC gaps and a sign-up slot for the announcement. Use once per page, at the top. Source: design/Hub-PC.dc.html hero."
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:14
+msgid "Console launch"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:15
+msgid "Past PC gaps"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:15
+msgid "8–19 months"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:27
+msgid "release date"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:31
+msgid "Everything confirmed so far about GTA VI on PC — date, stores, price and system requirements. We update this page the moment Rockstar announces anything."
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:35
+msgid "Last checked [date] · By [author]"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:44
+msgid "Status"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:47
+msgid "Not announced"
+msgstr ""
+
+#: patterns/hub-tracker-hero.php:68
+msgid "Get one email when the date drops"
+msgstr ""
+
+#: patterns/hub-tracker-history.php
+msgctxt "Pattern title"
+msgid "Hub: release gap history"
+msgstr ""
+
+#: patterns/hub-tracker-history.php
+msgctxt "Pattern description"
+msgid "Bar list of past console-to-PC gaps in months, with dates and the figure as text (the bar only repeats it). Bar length comes from the row's class appcave-hub-months-N (N = 1 to 24): change it in Advanced > Additional CSS class(es) when you edit a figure. Source: design/Hub-PC.dc.html \"How long PC usually waits\"."
+msgstr ""
+
+#: patterns/hub-tracker-history.php:15
+msgid "~8 months"
+msgstr ""
+
+#: patterns/hub-tracker-history.php:16
+msgid "13 months"
+msgstr ""
+
+#: patterns/hub-tracker-history.php:17
+msgid "19 months"
+msgstr ""
+
+#: patterns/hub-tracker-history.php:24
+msgid "The pattern"
+msgstr ""
+
+#: patterns/hub-tracker-history.php:27
+msgid "How long PC usually waits"
+msgstr ""
+
+#: patterns/hub-tracker-history.php:31
+msgid "Months between console and PC launch for Rockstar’s last big releases. Not a prediction — just history."
+msgstr ""
+
+#: patterns/hub-tracker-known.php
+msgctxt "Pattern title"
+msgid "Hub: confirmed vs unknown"
+msgstr ""
+
+#: patterns/hub-tracker-known.php
+msgctxt "Pattern description"
+msgid "Two cards side by side: what is confirmed (check icon) and what is not announced yet (question icon). Keep only facts with an official source in the first card. Source: design/Hub-PC.dc.html \"What we know\"."
+msgstr ""
+
+#: patterns/hub-tracker-known.php:16
+msgid "Confirmed"
+msgstr ""
+
+#: patterns/hub-tracker-known.php:18
+msgid "A PC version is planned for after the console launch."
+msgstr ""
+
+#: patterns/hub-tracker-known.php:19
+msgid "Rockstar put consoles first because most of its players are there."
+msgstr ""
+
+#: patterns/hub-tracker-known.php:20
+msgid "Console launch: November 19, 2026 on PS5 and Xbox Series X|S."
+msgstr ""
+
+#: patterns/hub-tracker-known.php:25
+msgid "Not announced yet"
+msgstr ""
+
+#: patterns/hub-tracker-known.php:27
+msgid "Release date or window"
+msgstr ""
+
+#: patterns/hub-tracker-known.php:28
+msgid "PC price and editions"
+msgstr ""
+
+#: patterns/hub-tracker-known.php:29
+msgid "Stores (Steam, Epic Games Store, Rockstar Store)"
+msgstr ""
+
+#: patterns/hub-tracker-known.php:30
+msgid "Minimum and recommended system requirements"
+msgstr ""
+
+#: patterns/hub-tracker-known.php:39
+msgid "What we know"
+msgstr ""
+
+#: patterns/hub-tracker-known.php:42
+msgid "Confirmed vs still unknown"
+msgstr ""
+
+#: patterns/hub-tracker-log.php
+msgctxt "Pattern title"
+msgid "Hub: update log and \"play now\" card"
+msgstr ""
+
+#: patterns/hub-tracker-log.php
+msgctxt "Pattern description"
+msgid "Dated update log (newest first; the date is the bold part of each item) next to a card pointing to games you can play on PC today. Source: design/Hub-PC.dc.html \"Update log\" and \"Can't wait?\"."
+msgstr ""
+
+#: patterns/hub-tracker-log.php:14
+msgid "[Date]"
+msgstr ""
+
+#: patterns/hub-tracker-log.php:14
+msgid "[What changed — e.g. \"Store listing spotted on Steam.\"]"
+msgstr ""
+
+#: patterns/hub-tracker-log.php:15
+msgid "Console launch. No PC date given."
+msgstr ""
+
+#: patterns/hub-tracker-log.php:31
+msgid "Update log"
+msgstr ""
+
+#: patterns/hub-tracker-log.php:53
+msgid "Play on PC today"
+msgstr ""
+
+#: patterns/hub-tracker-log.php:56
+msgid "Can’t wait?"
+msgstr ""
+
+#: patterns/hub-tracker-log.php:60
+msgid "GTA V, Red Dead Redemption 2, Cyberpunk 2077 and more open-world games are on PC right now."
+msgstr ""
+
+#: patterns/hub-tracker-log.php:67
+msgid "Games like GTA VI on PC"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php
+msgctxt "Pattern title"
+msgid "Hub: system requirements (to be announced)"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php
+msgctxt "Pattern description"
+msgid "Minimum and recommended PC requirements table with every cell \"TBA\", to fill from the official store page once published. Source: design/Hub-PC.dc.html \"System requirements\"."
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:14
+msgid "Operating system"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:15
+msgid "Processor"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:16
+msgid "Graphics card"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:17
+msgid "Memory"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:18
+msgid "Storage"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:30
+msgid "PC specs"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:33
+msgid "System requirements"
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:37
+msgid "Rockstar hasn’t published PC requirements. We’ll fill this table from the official store page — no guesses."
+msgstr ""
+
+#: patterns/hub-tracker-specs.php:43
+msgid "Part"
+msgstr ""
+
+#: patterns/hub-tracker-stores.php
+msgctxt "Pattern title"
+msgid "Hub: upcoming store cards"
+msgstr ""
+
+#: patterns/hub-tracker-stores.php
+msgctxt "Pattern description"
+msgid "Three dashed cards for stores that will sell the game, each marked \"Not listed yet\" (plain text, not a link). Swap the label for an affiliate button once a store page goes live. Source: design/Hub-PC.dc.html \"Where it'll be sold\"."
+msgstr ""
+
+#: patterns/hub-tracker-stores.php:19
+msgid "PC stores"
+msgstr ""
+
+#: patterns/hub-tracker-stores.php:22
+msgid "Where it’ll be sold"
+msgstr ""
+
+#: patterns/hub-tracker-stores.php:37
+msgid "No store page yet. [Swap in the affiliate link once listed.]"
+msgstr ""
+
+#: patterns/hub-tracker-stores.php:41
+msgid "Not listed yet"
 msgstr ""
 
 #: patterns/icon-list.php
@@ -2124,6 +3290,16 @@ msgstr ""
 msgid "Version 3.2.0 · 186 MB · Android 8.0+ · Rated Everyone"
 msgstr ""
 
+#: patterns/landing-hub.php
+msgctxt "Pattern title"
+msgid "Landing page: Hub (Sunset Wire)"
+msgstr ""
+
+#: patterns/landing-hub.php
+msgctxt "Pattern description"
+msgid "The full Hub home page: hero with platform status, quick facts, edition cards, PC tracker teaser, latest guides, games like it and FAQ. Use it with the \"Hub page\" template (Hub header and footer), or on the front page after switching its header and footer to the Hub parts. Source: design/Hub-Main.dc.html."
+msgstr ""
+
 #: patterns/landing-social.php
 msgctxt "Pattern title"
 msgid "Landing page: Social (Circlet)"
@@ -2656,6 +3832,16 @@ msgstr ""
 #: patterns/privacy.php
 msgctxt "Pattern description"
 msgid "Six privacy points with icons, then a permissions card (Optional badges and a \"Never requested\" list) next to a card that sends people to the download page. Source: design/Social-Main.dc.html section 06."
+msgstr ""
+
+#: patterns/release-tracker-hub.php
+msgctxt "Pattern title"
+msgid "Release tracker page: Hub"
+msgstr ""
+
+#: patterns/release-tracker-hub.php
+msgctxt "Pattern description"
+msgid "The full PC release tracker: title with status card, confirmed vs unknown, past console-to-PC gaps, system requirements, PC stores and an update log. Use it with the \"Hub page\" template on a page at /pc-release/ (the Hub header links there). Source: design/Hub-PC.dc.html."
 msgstr ""
 
 #: patterns/requirements.php
@@ -3217,6 +4403,16 @@ msgstr ""
 msgid "Open Kitebox and tap Scan. In a few seconds you'll see your storage split into duplicates, large files and app cache. Tap a group to review it, untick anything you want to keep, then tap Move to bin. Files stay in the bin for 30 days in case you change your mind."
 msgstr ""
 
+#: patterns/where-to-buy-hub.php
+msgctxt "Pattern title"
+msgid "Where to buy page: Hub"
+msgstr ""
+
+#: patterns/where-to-buy-hub.php
+msgctxt "Pattern description"
+msgid "The full \"Where to buy\" page: title with breadcrumbs, store tables in platform tabs (PS5, Xbox, PC), Standard vs Ultimate comparison and three buying tips. Use it with the \"Hub page\" template on a page at /where-to-buy/ (the Hub header links there). Source: design/Hub-Buy.dc.html."
+msgstr ""
+
 #: styles/colors/game-orange.json
 msgctxt "Style variation name"
 msgid "Game: Orange"
@@ -3235,6 +4431,21 @@ msgstr ""
 #: styles/colors/game-violet.json
 msgctxt "Style variation name"
 msgid "Game: Violet"
+msgstr ""
+
+#: styles/colors/hub-frontier.json
+msgctxt "Style variation name"
+msgid "Hub: Frontier"
+msgstr ""
+
+#: styles/colors/hub-nightcity.json
+msgctxt "Style variation name"
+msgid "Hub: Night City"
+msgstr ""
+
+#: styles/colors/hub-sunset.json
+msgctxt "Style variation name"
+msgid "Hub: Sunset"
 msgstr ""
 
 #: styles/colors/social-indigo.json
@@ -3282,6 +4493,11 @@ msgctxt "Style variation name"
 msgid "Game"
 msgstr ""
 
+#: styles/hub.json
+msgctxt "Style variation name"
+msgid "Hub"
+msgstr ""
+
 #: styles/social.json
 msgctxt "Style variation name"
 msgid "Social"
@@ -3290,6 +4506,11 @@ msgstr ""
 #: styles/typography/game.json
 msgctxt "Style variation name"
 msgid "Baloo 2 and Nunito"
+msgstr ""
+
+#: styles/typography/hub.json
+msgctxt "Style variation name"
+msgid "Anton and Inter"
 msgstr ""
 
 #: styles/typography/social.json
@@ -3323,6 +4544,16 @@ msgid "Footer (simple)"
 msgstr ""
 
 #: theme.json
+msgctxt "Template part name"
+msgid "Header (Hub)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer (Hub)"
+msgstr ""
+
+#: theme.json
 msgctxt "Custom template name"
 msgid "Page without title"
 msgstr ""
@@ -3330,4 +4561,14 @@ msgstr ""
 #: theme.json
 msgctxt "Custom template name"
 msgid "Download page"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Hub page"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Hub guide"
 msgstr ""

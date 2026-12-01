@@ -987,7 +987,10 @@ p.appcave-hub-games__empty.is-shown,
 .wp-block-post-terms.appcave-hub-guide__tag a {
 	display: inline-flex;
 	align-items: center;
-	min-height: 24px;
+	/* 44px hit area (touch-target bar) without moving the layout: the
+	   negative block margin takes back the extra 20px. */
+	min-height: 44px;
+	margin-block: -10px;
 	color: var(--wp--preset--color--accent-3);
 	text-decoration: none;
 }
