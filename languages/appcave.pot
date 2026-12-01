@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T07:11:13+00:00\n"
+"POT-Creation-Date: 2026-12-01T18:43:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -342,7 +342,7 @@ msgid "Same series and a huge online mode — the easiest pick on PC today."
 msgstr ""
 
 #: inc/hub.php:247
-msgid "Rockstar’s most detailed open world, set in 1899."
+msgid "Northline’s most detailed open world, set in 1899."
 msgstr ""
 
 #: inc/hub.php:248
@@ -1426,11 +1426,11 @@ msgstr ""
 #. translators: %s: site name.
 #: patterns/footer-hub.php:15
 #, php-format
-msgid "%s is an independent fan site and is not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto and all game names are trademarks of their respective owners."
+msgid "%s is an independent fan site and is not affiliated with, endorsed or sponsored by the game’s developer or publisher. All game names are trademarks of their respective owners."
 msgstr ""
 
 #: patterns/footer-hub.php:28
-msgid "Prices, guides and release news for GTA VI and open-world games."
+msgid "Prices, guides and release news for Open City 6 and open-world games."
 msgstr ""
 
 #: patterns/footer-hub.php:35
@@ -1451,7 +1451,7 @@ msgid "Guides"
 msgstr ""
 
 #: patterns/footer-hub.php:39 patterns/header-hub.php:35 patterns/hub-games-teaser.php:21
-msgid "Games like GTA VI"
+msgid "Games like Open City 6"
 msgstr ""
 
 #: patterns/footer-hub.php:46
@@ -1562,7 +1562,7 @@ msgstr ""
 
 #: patterns/games-like-hub.php
 msgctxt "Pattern description"
-msgid "The full \"Games like GTA VI\" page: title with breadcrumbs, the filterable games grid (platform and setting) and a call-to-action band. Use it with the \"Hub page\" template on a page at /games-like-gta-vi/ (the Hub header links there). Source: design/Hub-Similar.dc.html."
+msgid "The full \"Games like Open City 6\" page: title with breadcrumbs, the filterable games grid (platform and setting) and a call-to-action band. Use it with the \"Hub page\" template on a page at /games-like-open-city-6/ (the Hub header links there). Source: design/Hub-Similar.dc.html."
 msgstr ""
 
 #: patterns/games-like-hub.php:17
@@ -1811,7 +1811,7 @@ msgid "Don’t have it yet?"
 msgstr ""
 
 #: patterns/hub-buybox.php:20
-msgid "GTA VI — from $79.99 list price"
+msgid "Open City 6 — from $79.99 list price"
 msgstr ""
 
 #: patterns/hub-buybox.php:24
@@ -1891,11 +1891,11 @@ msgid "Still want the real thing?"
 msgstr ""
 
 #: patterns/hub-cta.php:29
-msgid "GTA VI is on PS5 and Xbox now"
+msgid "Open City 6 is on PS5 and Xbox now"
 msgstr ""
 
 #: patterns/hub-cta.php:40
-msgid "Compare GTA VI prices"
+msgid "Compare Open City 6 prices"
 msgstr ""
 
 #: patterns/hub-cta.php:45 patterns/hub-hero.php:51
@@ -1993,15 +1993,15 @@ msgid "Hub FAQ as an accordion (native details, works without JavaScript), with 
 msgstr ""
 
 #: patterns/hub-faq.php:14
-msgid "Is GTA VI on PC?"
+msgid "Is Open City 6 on PC?"
 msgstr ""
 
 #: patterns/hub-faq.php:14
-msgid "Not yet. It launched on PS5 and Xbox Series X|S on November 19, 2026. Rockstar says PC comes later and hasn’t set a date."
+msgid "Not yet. It launched on PS5 and Xbox Series X|S on November 19, 2026. Northline Studios says PC comes later and hasn’t set a date."
 msgstr ""
 
 #: patterns/hub-faq.php:15
-msgid "How much does GTA VI cost?"
+msgid "How much does Open City 6 cost?"
 msgstr ""
 
 #: patterns/hub-faq.php:15
@@ -2017,7 +2017,7 @@ msgid "[Your recommendation, once you’ve compared what each edition includes.]
 msgstr ""
 
 #: patterns/hub-faq.php:17
-msgid "Is this an official Rockstar site?"
+msgid "Is this an official Northline site?"
 msgstr ""
 
 #: patterns/hub-faq.php:17
@@ -2137,7 +2137,7 @@ msgid "Out now on console · PC date not announced"
 msgstr ""
 
 #: patterns/hub-hero.php:34
-msgid "GTA VI is here."
+msgid "Open City 6 is here."
 msgstr ""
 
 #: patterns/hub-hero.php:34
@@ -2163,7 +2163,7 @@ msgid "Thin bar saying the site is independent and earns from store links. Sourc
 msgstr ""
 
 #: patterns/hub-notice.php:16
-msgid "Independent fan site — not affiliated with Rockstar Games or Take-Two Interactive."
+msgid "Independent fan site — not affiliated with the game’s developer or publisher."
 msgstr ""
 
 #: patterns/hub-notice.php:16
@@ -2243,7 +2243,7 @@ msgid "PC?"
 msgstr ""
 
 #: patterns/hub-pc-teaser.php:41
-msgid "Rockstar has said a PC version is coming later but hasn’t given a date. Its last big games reached PC 8 to 19 months after console. Get one email the day it’s announced."
+msgid "Northline Studios has said a PC version is coming later but hasn’t given a date. Its last big games reached PC 8 to 19 months after console. Get one email the day it’s announced."
 msgstr ""
 
 #: patterns/hub-pc-teaser.php:44
@@ -2327,7 +2327,7 @@ msgid "Not on PC — yet"
 msgstr ""
 
 #: patterns/hub-stores.php:77
-msgid "Rockstar says a PC version will come after the console launch. No date, store page or price yet. We’ll add Steam, Epic and Rockstar Store links the day they go live."
+msgid "Northline Studios says a PC version will come after the console launch. No date, store page or price yet. We’ll add Steam, Epic and Northline Store links the day they go live."
 msgstr ""
 
 #: patterns/hub-stores.php:81
@@ -2339,7 +2339,7 @@ msgid "Email me when PC pre-orders open"
 msgstr ""
 
 #: patterns/hub-stores.php:94
-msgid "Games like GTA VI on PC now"
+msgid "Games like Open City 6 on PC now"
 msgstr ""
 
 #: patterns/hub-stores.php:110
@@ -2415,7 +2415,7 @@ msgid "release date"
 msgstr ""
 
 #: patterns/hub-tracker-hero.php:31
-msgid "Everything confirmed so far about GTA VI on PC — date, stores, price and system requirements. We update this page the moment Rockstar announces anything."
+msgid "Everything confirmed so far about Open City 6 on PC — date, stores, price and system requirements. We update this page the moment Northline Studios announces anything."
 msgstr ""
 
 #: patterns/hub-tracker-hero.php:35
@@ -2465,7 +2465,7 @@ msgid "How long PC usually waits"
 msgstr ""
 
 #: patterns/hub-tracker-history.php:31
-msgid "Months between console and PC launch for Rockstar’s last big releases. Not a prediction — just history."
+msgid "Months between console and PC launch for Northline’s last big releases. Not a prediction — just history."
 msgstr ""
 
 #: patterns/hub-tracker-known.php
@@ -2487,7 +2487,7 @@ msgid "A PC version is planned for after the console launch."
 msgstr ""
 
 #: patterns/hub-tracker-known.php:19
-msgid "Rockstar put consoles first because most of its players are there."
+msgid "Northline Studios put consoles first because most of its players are there."
 msgstr ""
 
 #: patterns/hub-tracker-known.php:20
@@ -2507,7 +2507,7 @@ msgid "PC price and editions"
 msgstr ""
 
 #: patterns/hub-tracker-known.php:29
-msgid "Stores (Steam, Epic Games Store, Rockstar Store)"
+msgid "Stores (Steam, Epic Games Store, Northline Store)"
 msgstr ""
 
 #: patterns/hub-tracker-known.php:30
@@ -2557,11 +2557,11 @@ msgid "Can’t wait?"
 msgstr ""
 
 #: patterns/hub-tracker-log.php:60
-msgid "GTA V, Red Dead Redemption 2, Cyberpunk 2077 and more open-world games are on PC right now."
+msgid "Open City 5, Frontier Rider 2, Neon Circuit 2088 and more open-world games are on PC right now."
 msgstr ""
 
 #: patterns/hub-tracker-log.php:67
-msgid "Games like GTA VI on PC"
+msgid "Games like Open City 6 on PC"
 msgstr ""
 
 #: patterns/hub-tracker-specs.php
@@ -2603,7 +2603,7 @@ msgid "System requirements"
 msgstr ""
 
 #: patterns/hub-tracker-specs.php:37
-msgid "Rockstar hasn’t published PC requirements. We’ll fill this table from the official store page — no guesses."
+msgid "Northline Studios hasn’t published PC requirements. We’ll fill this table from the official store page — no guesses."
 msgstr ""
 
 #: patterns/hub-tracker-specs.php:43

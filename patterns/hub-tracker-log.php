@@ -57,14 +57,14 @@ appcave_section_open(
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p><?php echo esc_html__( 'GTA V, Red Dead Redemption 2, Cyberpunk 2077 and more open-world games are on PC right now.', 'appcave' ); ?></p>
+			<p><?php echo esc_html__( 'Open City 5, Frontier Rider 2, Neon Circuit 2088 and more open-world games are on PC right now.', 'appcave' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<?php
 			appcave_hub_buttons(
 				array(
 					array(
-						'label' => __( 'Games like GTA VI on PC', 'appcave' ),
+						'label' => __( 'Games like Open City 6 on PC', 'appcave' ),
 						'url'   => appcave_hub_url( 'similar' ),
 					),
 				)

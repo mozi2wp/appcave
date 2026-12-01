@@ -16,6 +16,7 @@ playwright.config.js
 PLAN.md
 NOTES.md
 CLAUDE.md
+README.md
 RUNBOOK.md
 tools
 *.zip

@@ -31,7 +31,7 @@ appcave_section_open(
 		<?php appcave_hub_eyebrow( __( 'Out now on console · PC date not announced', 'appcave' ) ); ?>
 
 		<!-- wp:heading {"level":1} -->
-		<h1 class="wp-block-heading" id="hero-title"><?php echo esc_html__( 'GTA VI is here.', 'appcave' ); ?><br><?php echo appcave_hub_mark( __( 'Get it for less.', 'appcave' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_html(). ?></h1>
+		<h1 class="wp-block-heading" id="hero-title"><?php echo esc_html__( 'Open City 6 is here.', 'appcave' ); ?><br><?php echo appcave_hub_mark( __( 'Get it for less.', 'appcave' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_html(). ?></h1>
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"is-style-lede appcave-hero__lede"} -->

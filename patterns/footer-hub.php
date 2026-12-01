@@ -12,7 +12,7 @@
 
 $appcave_notice = sprintf(
 	/* translators: %s: site name. */
-	__( '%s is an independent fan site and is not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto and all game names are trademarks of their respective owners.', 'appcave' ),
+	__( '%s is an independent fan site and is not affiliated with, endorsed or sponsored by the game’s developer or publisher. All game names are trademarks of their respective owners.', 'appcave' ),
 	get_bloginfo( 'name' )
 );
 ?>
@@ -25,7 +25,7 @@ $appcave_notice = sprintf(
 			<!-- wp:site-title {"level":0,"isLink":false,"className":"appcave-footer__name"} /-->
 
 			<!-- wp:paragraph {"className":"appcave-footer__text"} -->
-			<p class="appcave-footer__text"><?php echo esc_html__( 'Prices, guides and release news for GTA VI and open-world games.', 'appcave' ); ?></p>
+			<p class="appcave-footer__text"><?php echo esc_html__( 'Prices, guides and release news for Open City 6 and open-world games.', 'appcave' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -36,7 +36,7 @@ $appcave_notice = sprintf(
 				<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Where to buy', 'appcave' ); ?>","url":"<?php echo esc_url( home_url( '/where-to-buy/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 				<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'PC tracker', 'appcave' ); ?>","url":"<?php echo esc_url( home_url( '/pc-release/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 				<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Guides', 'appcave' ); ?>","url":"<?php echo esc_url( home_url( '/guides/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
-				<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Games like GTA VI', 'appcave' ); ?>","url":"<?php echo esc_url( home_url( '/games-like-gta-vi/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Games like Open City 6', 'appcave' ); ?>","url":"<?php echo esc_url( home_url( '/games-like-open-city-6/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- /wp:navigation -->
 		</div>
 		<!-- /wp:group -->

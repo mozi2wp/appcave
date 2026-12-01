@@ -10,7 +10,7 @@
  * @package AppCave
  */
 
-$appcave_stores = array( 'Steam', 'Epic Games Store', 'Rockstar Store' );
+$appcave_stores = array( 'Steam', 'Epic Games Store', 'Northline Store' );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"appcave-section appcave-hub-upcoming","style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"constrained"}} -->
 <section id="pc-stores" class="wp-block-group alignfull appcave-section appcave-hub-upcoming">

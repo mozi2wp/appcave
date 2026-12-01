@@ -3,7 +3,7 @@
  * Title: Landing page: Hub (Sunset Wire)
  * Slug: appcave/landing-hub
  * Categories: appcave-pages, appcave-hub
- * Keywords: landing, home, page, full page, hub, game, deals, gta vi, sunset wire
+ * Keywords: landing, home, page, full page, hub, game, deals, open city 6, sunset wire
  * Block Types: core/post-content
  * Post Types: page, wp_template
  * Viewport Width: 1280

@@ -12,10 +12,10 @@
 
 // Game, dates, gap, is the open one.
 $appcave_gaps = array(
-	array( 'GTA IV', __( 'Apr 2008 → Dec 2008', 'appcave' ), __( '~8 mo', 'appcave' ), false ),
-	array( 'Red Dead Redemption 2', __( 'Oct 2018 → Nov 2019', 'appcave' ), __( '13 mo', 'appcave' ), false ),
-	array( 'GTA V', __( 'Sep 2013 → Apr 2015', 'appcave' ), __( '19 mo', 'appcave' ), false ),
-	array( 'GTA VI', __( 'Nov 2026 → ?', 'appcave' ), __( 'TBA', 'appcave' ), true ),
+	array( 'Open City 4', __( 'Apr 2008 → Dec 2008', 'appcave' ), __( '~8 mo', 'appcave' ), false ),
+	array( 'Frontier Rider 2', __( 'Oct 2018 → Nov 2019', 'appcave' ), __( '13 mo', 'appcave' ), false ),
+	array( 'Open City 5', __( 'Sep 2013 → Apr 2015', 'appcave' ), __( '19 mo', 'appcave' ), false ),
+	array( 'Open City 6', __( 'Nov 2026 → ?', 'appcave' ), __( 'TBA', 'appcave' ), true ),
 );
 
 appcave_section_open(
@@ -38,7 +38,7 @@ appcave_section_open(
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"is-style-lede"} -->
-		<p class="is-style-lede"><?php echo esc_html__( 'Rockstar has said a PC version is coming later but hasn’t given a date. Its last big games reached PC 8 to 19 months after console. Get one email the day it’s announced.', 'appcave' ); ?></p>
+		<p class="is-style-lede"><?php echo esc_html__( 'Northline Studios has said a PC version is coming later but hasn’t given a date. Its last big games reached PC 8 to 19 months after console. Get one email the day it’s announced.', 'appcave' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<?php appcave_hub_alert_slot( __( 'PC release alert', 'appcave' ) ); ?>

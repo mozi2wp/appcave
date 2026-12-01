@@ -24,11 +24,11 @@ $appcave_facts = array(
 			<!-- wp:breadcrumbs /-->
 
 			<!-- wp:heading {"level":1} -->
-			<h1 class="wp-block-heading" id="page-title">GTA VI <?php echo appcave_hub_mark( __( 'PC', 'appcave' ), 'accent-3' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_html(). ?> <?php echo esc_html__( 'release date', 'appcave' ); ?></h1>
+			<h1 class="wp-block-heading" id="page-title">Open City 6 <?php echo appcave_hub_mark( __( 'PC', 'appcave' ), 'accent-3' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_html(). ?> <?php echo esc_html__( 'release date', 'appcave' ); ?></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"is-style-lede"} -->
-			<p class="is-style-lede"><?php echo esc_html__( 'Everything confirmed so far about GTA VI on PC — date, stores, price and system requirements. We update this page the moment Rockstar announces anything.', 'appcave' ); ?></p>
+			<p class="is-style-lede"><?php echo esc_html__( 'Everything confirmed so far about Open City 6 on PC — date, stores, price and system requirements. We update this page the moment Northline Studios announces anything.', 'appcave' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"appcave-hub-meta"} -->

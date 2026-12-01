@@ -74,7 +74,7 @@ $appcave_buttons .= '<button type="button" role="tab">' . esc_html( $appcave_pc_
 				<!-- /wp:heading -->
 
 				<!-- wp:paragraph -->
-				<p><?php echo esc_html__( 'Rockstar says a PC version will come after the console launch. No date, store page or price yet. We’ll add Steam, Epic and Rockstar Store links the day they go live.', 'appcave' ); ?></p>
+				<p><?php echo esc_html__( 'Northline Studios says a PC version will come after the console launch. No date, store page or price yet. We’ll add Steam, Epic and Northline Store links the day they go live.', 'appcave' ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph {"className":"appcave-hub-more"} -->
@@ -91,7 +91,7 @@ $appcave_buttons .= '<button type="button" role="tab">' . esc_html( $appcave_pc_
 				appcave_hub_buttons(
 					array(
 						array(
-							'label' => __( 'Games like GTA VI on PC now', 'appcave' ),
+							'label' => __( 'Games like Open City 6 on PC now', 'appcave' ),
 							'url'   => appcave_hub_url( 'similar' ),
 							'style' => 'ghost',
 						),

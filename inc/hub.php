@@ -29,7 +29,7 @@ function appcave_hub_url( $key ) {
 		'buy'     => '/where-to-buy/',
 		'pc'      => '/pc-release/',
 		'guides'  => '/guides/',
-		'similar' => '/games-like-gta-vi/',
+		'similar' => '/games-like-open-city-6/',
 	);
 	return home_url( isset( $paths[ $key ] ) ? $paths[ $key ] : '/' );
 }
@@ -234,7 +234,7 @@ function appcave_hub_store_table( $caption, $stores, $editions ) {
 }
 
 /**
- * Demo list of games like GTA VI.
+ * Demo list of games like Open City 6.
  *
  * Each entry: name, affiliate key, setting (modern, period, future), one-line
  * reason, platform slugs. Platform availability checked 2026-11-28.
@@ -243,16 +243,16 @@ function appcave_hub_store_table( $caption, $stores, $editions ) {
  */
 function appcave_hub_demo_games() {
 	return array(
-		array( 'GTA V', 'GTA5', 'modern', __( 'Same series and a huge online mode — the easiest pick on PC today.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series', 'ps4', 'xbox-one' ) ),
-		array( 'Red Dead Redemption 2', 'RDR2', 'period', __( 'Rockstar’s most detailed open world, set in 1899.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
-		array( 'Cyberpunk 2077', 'CP2077', 'future', __( 'A dense neon city with story-heavy crime and driving.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series' ) ),
-		array( 'Mafia: The Old Country', 'MAFIA-TOC', 'period', __( 'Story-first organised crime in early-1900s Sicily.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series' ) ),
-		array( 'Mafia: Definitive Edition', 'MAFIA-DE', 'period', __( 'A full remake of the 1930s mob classic.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
-		array( 'Sleeping Dogs: Definitive Edition', 'SLEEPINGDOGS', 'modern', __( 'Undercover in Hong Kong, with great hand-to-hand fights.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
-		array( 'Watch Dogs: Legion', 'WDL', 'future', __( 'Recruit anyone and hack your way across near-future London.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series', 'ps4', 'xbox-one' ) ),
-		array( 'Watch Dogs 2', 'WD2', 'modern', __( 'A bright, playful San Francisco built for hacking and chaos.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
-		array( 'Saints Row', 'SAINTSROW', 'modern', __( 'Over-the-top crime sandbox with co-op.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series', 'ps4', 'xbox-one' ) ),
-		array( 'L.A. Noire', 'LANOIRE', 'period', __( 'Solve crimes in 1940s Los Angeles.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
+		array( 'Open City 5', 'OC5', 'modern', __( 'Same series and a huge online mode — the easiest pick on PC today.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series', 'ps4', 'xbox-one' ) ),
+		array( 'Frontier Rider 2', 'FR2', 'period', __( 'Northline’s most detailed open world, set in 1899.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
+		array( 'Neon Circuit 2088', 'NC2088', 'future', __( 'A dense neon city with story-heavy crime and driving.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series' ) ),
+		array( 'Old Country Blood', 'OCB', 'period', __( 'Story-first organised crime in early-1900s Sicily.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series' ) ),
+		array( 'Old Harbor: Definitive Edition', 'OLDHARBOR', 'period', __( 'A full remake of the 1930s mob classic.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
+		array( 'Jade Harbour: Definitive Edition', 'JADEHARBOUR', 'modern', __( 'Undercover in Hong Kong, with great hand-to-hand fights.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
+		array( 'Signal Breach: London', 'SBL', 'future', __( 'Recruit anyone and hack your way across near-future London.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series', 'ps4', 'xbox-one' ) ),
+		array( 'Signal Breach 2', 'SB2', 'modern', __( 'A bright, playful San Francisco built for hacking and chaos.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
+		array( 'Crown Street', 'CROWNST', 'modern', __( 'Over-the-top crime sandbox with co-op.', 'appcave' ), array( 'pc', 'ps5', 'xbox-series', 'ps4', 'xbox-one' ) ),
+		array( 'Blue Line Noir', 'BLUENOIR', 'period', __( 'Solve crimes in 1940s Los Angeles.', 'appcave' ), array( 'pc', 'ps4', 'xbox-one' ) ),
 	);
 }
 
@@ -296,7 +296,7 @@ function appcave_hub_filter_button( $group, $value, $label ) {
 }
 
 /**
- * Games grid (games like GTA VI).
+ * Games grid (games like Open City 6).
  *
  * The "full" variant (Similar page) has a cover image, setting chip, platform
  * chips and two filter rows; the "teaser" variant (home page) is a compact

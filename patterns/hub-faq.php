@@ -11,10 +11,10 @@
  */
 
 $appcave_items = array(
-	array( __( 'Is GTA VI on PC?', 'appcave' ), __( 'Not yet. It launched on PS5 and Xbox Series X|S on November 19, 2026. Rockstar says PC comes later and hasn’t set a date.', 'appcave' ) ),
-	array( __( 'How much does GTA VI cost?', 'appcave' ), __( 'The launch list price is $79.99 for Standard and $99.99 for Ultimate. Retailers sometimes discount — compare before you buy.', 'appcave' ) ),
+	array( __( 'Is Open City 6 on PC?', 'appcave' ), __( 'Not yet. It launched on PS5 and Xbox Series X|S on November 19, 2026. Northline Studios says PC comes later and hasn’t set a date.', 'appcave' ) ),
+	array( __( 'How much does Open City 6 cost?', 'appcave' ), __( 'The launch list price is $79.99 for Standard and $99.99 for Ultimate. Retailers sometimes discount — compare before you buy.', 'appcave' ) ),
 	array( __( 'Which edition should I get?', 'appcave' ), __( '[Your recommendation, once you’ve compared what each edition includes.]', 'appcave' ) ),
-	array( __( 'Is this an official Rockstar site?', 'appcave' ), __( 'No. We’re an independent fan and deals site. We don’t sell the game — store links take you to the retailer.', 'appcave' ) ),
+	array( __( 'Is this an official Northline site?', 'appcave' ), __( 'No. We’re an independent fan and deals site. We don’t sell the game — store links take you to the retailer.', 'appcave' ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"appcave-section appcave-hub-faq","style":{"spacing":{"blockGap":"28px"}},"layout":{"type":"constrained","contentSize":"860px"}} -->

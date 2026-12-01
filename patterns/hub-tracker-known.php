@@ -16,7 +16,7 @@ $appcave_cards = array(
 		__( 'Confirmed', 'appcave' ),
 		array(
 			__( 'A PC version is planned for after the console launch.', 'appcave' ),
-			__( 'Rockstar put consoles first because most of its players are there.', 'appcave' ),
+			__( 'Northline Studios put consoles first because most of its players are there.', 'appcave' ),
 			__( 'Console launch: November 19, 2026 on PS5 and Xbox Series X|S.', 'appcave' ),
 		),
 	),
@@ -26,7 +26,7 @@ $appcave_cards = array(
 		array(
 			__( 'Release date or window', 'appcave' ),
 			__( 'PC price and editions', 'appcave' ),
-			__( 'Stores (Steam, Epic Games Store, Rockstar Store)', 'appcave' ),
+			__( 'Stores (Steam, Epic Games Store, Northline Store)', 'appcave' ),
 			__( 'Minimum and recommended system requirements', 'appcave' ),
 		),
 	),

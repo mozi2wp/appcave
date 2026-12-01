@@ -12,7 +12,7 @@
 
 appcave_hub_page_title(
 	array(
-		'title_html' => esc_html__( 'Where to buy', 'appcave' ) . ' ' . appcave_hub_mark( 'GTA VI' ),
+		'title_html' => esc_html__( 'Where to buy', 'appcave' ) . ' ' . appcave_hub_mark( 'Open City 6' ),
 		'lede'       => __( 'Every store, every edition, for each platform. Pick yours below — buttons open the retailer’s live price.', 'appcave' ),
 		'meta'       => __( 'Updated [date] · By [author] · Contains affiliate links', 'appcave' ),
 	)

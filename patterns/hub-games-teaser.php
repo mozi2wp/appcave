@@ -18,7 +18,7 @@ appcave_hub_games(
 		'head'    => array(
 			'eyebrow'  => __( '04 · While you wait', 'appcave' ),
 			'title_id' => 'similar-title',
-			'title'    => __( 'Games like GTA VI', 'appcave' ),
+			'title'    => __( 'Games like Open City 6', 'appcave' ),
 			'lede'     => __( 'Open-world crime and city games you can play today — most of them on PC.', 'appcave' ),
 			'link'     => array( __( 'See the full list →', 'appcave' ), appcave_hub_url( 'similar' ) ),
 		),

@@ -34,7 +34,7 @@ foreach ( $appcave_parts as $appcave_part ) {
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"appcave-hub-head__lede"} -->
-		<p class="appcave-hub-head__lede"><?php echo esc_html__( 'Rockstar hasn’t published PC requirements. We’ll fill this table from the official store page — no guesses.', 'appcave' ); ?></p>
+		<p class="appcave-hub-head__lede"><?php echo esc_html__( 'Northline Studios hasn’t published PC requirements. We’ll fill this table from the official store page — no guesses.', 'appcave' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

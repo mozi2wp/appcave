@@ -26,7 +26,7 @@ appcave_section_open(
 		<?php appcave_hub_eyebrow( __( 'Still want the real thing?', 'appcave' ) ); ?>
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading" id="cta-title"><?php echo esc_html__( 'GTA VI is on PS5 and Xbox now', 'appcave' ); ?></h2>
+		<h2 class="wp-block-heading" id="cta-title"><?php echo esc_html__( 'Open City 6 is on PS5 and Xbox now', 'appcave' ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:column -->
@@ -37,7 +37,7 @@ appcave_section_open(
 		appcave_hub_buttons(
 			array(
 				array(
-					'label' => __( 'Compare GTA VI prices', 'appcave' ),
+					'label' => __( 'Compare Open City 6 prices', 'appcave' ),
 					'url'   => appcave_hub_url( 'buy' ),
 					'style' => 'large',
 				),

@@ -17,7 +17,7 @@
 		<?php appcave_hub_eyebrow( __( 'Don’t have it yet?', 'appcave' ) ); ?>
 
 		<!-- wp:paragraph {"className":"appcave-hub-buybox__title"} -->
-		<p class="appcave-hub-buybox__title"><?php echo esc_html__( 'GTA VI — from $79.99 list price', 'appcave' ); ?></p>
+		<p class="appcave-hub-buybox__title"><?php echo esc_html__( 'Open City 6 — from $79.99 list price', 'appcave' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"className":"appcave-hub-buybox__meta"} -->

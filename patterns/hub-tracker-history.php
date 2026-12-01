@@ -12,9 +12,9 @@
 
 // Game, dates, months (bar), label.
 $appcave_rows = array(
-	array( 'GTA IV', __( 'Apr 2008 → Dec 2008', 'appcave' ), 8, __( '~8 months', 'appcave' ) ),
-	array( 'Red Dead Redemption 2', __( 'Oct 2018 → Nov 2019', 'appcave' ), 13, __( '13 months', 'appcave' ) ),
-	array( 'GTA V', __( 'Sep 2013 → Apr 2015', 'appcave' ), 19, __( '19 months', 'appcave' ) ),
+	array( 'Open City 4', __( 'Apr 2008 → Dec 2008', 'appcave' ), 8, __( '~8 months', 'appcave' ) ),
+	array( 'Frontier Rider 2', __( 'Oct 2018 → Nov 2019', 'appcave' ), 13, __( '13 months', 'appcave' ) ),
+	array( 'Open City 5', __( 'Sep 2013 → Apr 2015', 'appcave' ), 19, __( '19 months', 'appcave' ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"appcave-section is-style-alt-section appcave-hub-history","style":{"spacing":{"blockGap":"28px"}},"layout":{"type":"constrained"}} -->
@@ -28,7 +28,7 @@ $appcave_rows = array(
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"appcave-hub-head__lede"} -->
-		<p class="appcave-hub-head__lede"><?php echo esc_html__( 'Months between console and PC launch for Rockstar’s last big releases. Not a prediction — just history.', 'appcave' ); ?></p>
+		<p class="appcave-hub-head__lede"><?php echo esc_html__( 'Months between console and PC launch for Northline’s last big releases. Not a prediction — just history.', 'appcave' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

@@ -1,6 +1,8 @@
 # Progress notes
 
 ## Current state
+- 2026-12-01 (later): first test:hub after the rename: 22/30. All 8 failures are 404s on games-like-open-city-6/ and blog/open-city-6-full-map-guide-every-region-test/ (local page/post slugs not renamed yet), not theme bugs. Store copy SEO pass: readme.txt short description and intro, the outdated "real game" trademark paragraph rewritten, style.css Description, subject tag "entertainment" added; new GitHub README.md (left out of the zip via .distignore). Black-hat SEO for GitHub declined.
+- 2026-12-01: Hub demo de-branded for WordPress.org review: "GTA VI" → "Open City 6" (slug /games-like-open-city-6/), Rockstar → made-up studio "Northline Studios" (Northline Store), Rockstar/Take-Two disclaimers now say "the game’s developer or publisher", all other real game names in the similar-games list and PC history replaced with made-up ones. Platform and store names (PC, PS5, Xbox, Steam, Epic) kept. Files: 19 Hub patterns, inc/hub.php, tests/hub.spec.js, languages/appcave.pot. design/ left unchanged (reference only, not shipped). Local test pages still hold the old copy: re-insert the Hub patterns and change the page slug games-like-gta-vi → games-like-open-city-6 (and the guide post slug) before npm run test:hub; rebuild the zip.
 - Phase: H5 (Hub hardening) BUILT 2026-12-01 by Claude: Hub Playwright tests, contrast pair, touch-target fix, version 1.1.0, readme, .pot; browser-checked (axe on all Hub pages, 3 palettes x light/dark). First test:hub run: 27/30, the 3 guide failures fixed (comment checkbox size, Gravatar allowed). Waiting for the user's re-run: npm run test:hub (Styles on Hub), composer lint, npm test, npm run screenshot, npm run zip, commit and push. See "How to finish H5".
 - Theme release is 1.1.0 (user decision 2026-11-28). AppCave Kit stays 1.0.0: it was never published, and its only change since the 1.0.0 zip is the badge colour (H2).
 - Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
@@ -16,7 +18,7 @@
 - Repo root: this folder (D:\XAMPP\htdocs\dev\wp-content\themes\appcave). Git initialised locally, no remote yet. The plugin will get its own folder under wp-content\plugins in Phase 7.
 - Shell: Windows CMD only (no PowerShell). The runbook's PowerShell commands do not apply.
 - Fourth look "Hub" (game hub / affiliate site, design "Sunset Wire") added before the first submission; ships in 1.1.0 (user, 2026-11-28).
-- Hub demo copy keeps the real "GTA VI" text, not a made-up game name (user's choice, 2026-11-28; review risk noted under Open issues).
+- Hub demo copy uses a made-up game, "Open City 6" by "Northline Studios", with made-up similar games; platform and store names stay real (user, 2026-12-01, for WordPress.org approval; replaces the 2026-11-28 choice to keep "GTA VI").
 - Hub gets light values too, so light/dark/auto and the header toggle work as in the other looks (user, 2026-11-28). The Hub artboards are dark only; light values are designed in H1.
 
 ## Findings (checked 2026-11-27)
@@ -582,5 +584,5 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 - Front page: Settings > Reading must use a static page. front-page.html renders post content, so "Your latest posts" on the front page shows the wrong thing.
 - For Phase 3: the 3-column card grid in the design (.grid-3: 2 columns from 640px, 3 from 1024px) needs its own pattern layout; the fixture's auto-fill grid is only a stand-in.
 - (Done in Phase 8) Theme URI and Author URI placeholders removed; add real URLs in a later release.
-- Hub demo copy names GTA VI, Rockstar and Take-Two (user's choice). WordPress.org review may flag third-party trademarks or demo content that reads as real; if it does, swap the demo name in the Hub patterns only.
+- (Done 2026-12-01) Hub demo copy no longer names GTA VI, Rockstar, Take-Two or other real games. Platform/store names (PlayStation, Xbox, Steam, Epic) remain; swap them too if review objects.
 - (Decided in H3) Hub similar-games filter: small view script with a no-JS fallback (see H3 notes).

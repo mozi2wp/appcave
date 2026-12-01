@@ -8,7 +8,7 @@
 // A plain "npm test" skips this file (playwright.config.js).
 //
 // Pages (NOTES.md, H4): hub-home/, where-to-buy/, pc-release/,
-// games-like-gta-vi/ (all on the "Hub page" template) and one post on the
+// games-like-open-city-6/ (all on the "Hub page" template) and one post on the
 // "Hub guide" template with the "Guide article: Hub" starter and at least two
 // more posts in its category. Override the guide with set HUB_GUIDE=blog/slug/
 const path = require( 'path' );
@@ -17,12 +17,12 @@ const AxeBuilder = require( '@axe-core/playwright' ).default;
 
 const SHOTS = path.join( __dirname, 'screenshots' );
 const WIDTHS = [ 320, 390, 768, 1024, 1280, 1920 ];
-const GUIDE = process.env.HUB_GUIDE || 'blog/gta-vi-full-map-guide-every-region-test/';
+const GUIDE = process.env.HUB_GUIDE || 'blog/open-city-6-full-map-guide-every-region-test/';
 const PAGES = [
 	{ name: 'hub-home', path: process.env.HUB_HOME || 'hub-home/' },
 	{ name: 'hub-buy', path: process.env.HUB_BUY || 'where-to-buy/' },
 	{ name: 'hub-pc', path: process.env.HUB_PC || 'pc-release/' },
-	{ name: 'hub-games', path: process.env.HUB_GAMES || 'games-like-gta-vi/' },
+	{ name: 'hub-games', path: process.env.HUB_GAMES || 'games-like-open-city-6/' },
 	{ name: 'hub-guide', path: GUIDE },
 ];
 

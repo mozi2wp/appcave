@@ -13,7 +13,7 @@
 $appcave_buy     = home_url( '/where-to-buy/' );
 $appcave_pc      = home_url( '/pc-release/' );
 $appcave_guides  = home_url( '/guides/' );
-$appcave_similar = home_url( '/games-like-gta-vi/' );
+$appcave_similar = home_url( '/games-like-open-city-6/' );
 ?>
 <!-- wp:pattern {"slug":"appcave/hub-notice"} /-->
 
@@ -32,7 +32,7 @@ $appcave_similar = home_url( '/games-like-gta-vi/' );
 			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Where to buy', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_buy ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'PC tracker', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_pc ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Guides', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_guides ); ?>","kind":"custom","isTopLevelLink":true} /-->
-			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Games like GTA VI', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_similar ); ?>","kind":"custom","isTopLevelLink":true} /-->
+			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Games like Open City 6', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_similar ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Compare prices', 'appcave' ); ?>","url":"<?php echo esc_url( $appcave_buy ); ?>","kind":"custom","isTopLevelLink":true,"className":"appcave-nav-cta"} /-->
 		<!-- /wp:navigation -->
 

@@ -6,11 +6,11 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A block theme for one-app landing and download pages and game hub sites, with four looks and light, dark and automatic modes.
+Block theme for app landing pages, APK download pages and game hub sites. Four looks, light and dark modes, and 60+ editable patterns.
 
 == Description ==
 
-AppCave is a block theme for a site about one Android app that has no website of its own. It gives you a landing page and a download page, built entirely from patterns you can edit in the Site Editor. A fourth look, Hub, turns it into a fan and buying-guide site for a game and similar games.
+AppCave is a free block theme for building an app landing page and an APK download page for one Android app, with no page builder. Every section is a pattern you can edit in the Site Editor. A fourth look, Hub, turns it into a game fan site with a where-to-buy page, a PC release tracker, a "games like…" list and buying guides.
 
 * Four looks, chosen under Appearance > Editor > Styles: Utility (the default), Game, Social and Hub. Each look has its own fonts, shapes and colours; Utility, Game and Social offer four accent colours, Hub three palettes (Sunset, Night City, Frontier).
 * Light, dark and automatic colour modes. Visitors switch with the button in the header; their choice is remembered in their browser only.
@@ -33,7 +33,7 @@ AppCave only lays out pages. You are responsible for the app files you offer for
 
 = Affiliate links and trademarks (Hub look) =
 
-Store buttons in the Hub patterns are placeholders marked rel="sponsored nofollow", as search engines ask for paid links. Replace them with your own affiliate links and keep the notice and disclosure, which many affiliate programmes and consumer laws require. The Hub demo text names a real game and its publisher only as example copy; the theme is not affiliated with them. Replace the names, prices ([PRICE]) and dates with your own, and check the facts before you publish.
+Store buttons in the Hub patterns are placeholders marked rel="sponsored nofollow", as search engines ask for paid links. Replace them with your own affiliate links and keep the notice and disclosure, which many affiliate programmes and consumer laws require. The Hub demo text uses a made-up game ("Open City 6") and made-up studio and game names. Replace the names, prices ([PRICE]) and dates with your own, and check the facts before you publish. If you write about a real game, keep the "not affiliated" notice in the header and footer.
 
 = Privacy =
 
