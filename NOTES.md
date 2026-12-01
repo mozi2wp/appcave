@@ -1,7 +1,7 @@
 # Progress notes
 
 ## Current state
-- Phase: H4 (Hub full pages) built 2026-12-01 in a cloud session without the user's shell (no git, composer, npm test or WordPress). The user asked to proceed with H4 on 2026-12-01 (H3 test run above). Pending, by the user: commit, composer lint, npm test, editor and browser check of the new pages (see "How to finish H4"). After that: H5 (Hub hardening), waits for the user's OK.
+- Phase: H4 (Hub full pages) built 2026-12-01 in a cloud session without the user's shell (no git, composer, npm test or WordPress). The user asked to proceed with H4 on 2026-12-01 (H3 test run above). Browser check done by Claude 2026-12-01 (see H4 notes). Pending, by the user: composer lint, npm test, commit and push. After that: H5 (Hub hardening), waits for the user's OK.
 - 1.0.0 submission is on hold until the Hub look (H0–H5) is finished; the release becomes 1.1.0 (user decision 2026-11-28). The Phase 8 manual checks below still apply and get redone in H5.
 - Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
 
@@ -500,7 +500,7 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 
 ## H4 notes (2026-12-01)
 - Sources: design/Hub-Main, Hub-Buy, Hub-PC, Hub-Similar, Hub-Guide (.dc.html), read in full.
-- Done in a cloud session that could read and write the theme folder but not run the user's shell. Checked here: php -l on every changed PHP file; every new pattern and both templates rendered with WordPress stubs and checked for balanced block comments, valid JSON attributes and well-formed HTML; hub-page-title renders byte for byte as before the refactor; npm run minify (reproduced the existing hub.min.css first); a static preview of the Hub guide template in headless Chrome (Hub tokens, dark and light, 1280 and 390px).
+- Done in a cloud session that could read and write the theme folder but not run the user's shell. Checked here: php -l on every changed PHP file; every new pattern and both templates rendered with WordPress stubs and checked for balanced block comments, valid JSON attributes and well-formed HTML; hub-page-title renders the same markup as before the refactor (only a trailing tab added, from the phpcs indent fix); npm run minify (reproduced the existing hub.min.css first); a static preview of the Hub guide template in headless Chrome (Hub tokens, dark and light, 1280 and 390px).
 
 ### What was added
 - Full-page patterns (categories Pages + Hub, starter content for new pages): landing-hub ("Landing page: Hub (Sunset Wire)": hero, facts, editions, PC teaser, guides, games teaser, FAQ), where-to-buy-hub (page title, store tabs, edition comparison, tips), release-tracker-hub (tracker hero, known/unknown, history, specs, PC stores, log), games-like-hub (title with Similar copy, filterable games grid, CTA band). All assemble the H3 section patterns.
@@ -531,6 +531,14 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 4. Appearance > Editor > Styles > Hub. Create four pages: Where to buy (slug where-to-buy), PC release (pc-release), Games like GTA VI (games-like-gta-vi), and a test home page. Give each the "Hub page" template and pick its starter pattern (or insert the full-page pattern from Patterns > Pages). No "unexpected content" warning expected.
 5. A post: set the template to "Hub guide", insert "Guide article: Hub", add an excerpt, a category and a featured image; publish two more posts in the same category to see Related guides. Check the On this page links, 390 and 1280px, light and dark, and the heading outline (one h1).
 6. Set Styles back to Default.
+- composer lint 2026-12-01: 1 error, inc/hub.php ScopeIndent on the closing <?php of appcave_hub_page_title(); fixed (tab indent). The first write-back of that fix did not land (the file copy sent an older version); it was written again and checked by size at 10:45. npm test 2026-12-01: 82 passed, 1 skipped (known clipboard skip).
+- Browser check 2026-12-01 (Claude, built-in browser on http://localhost/dev, Styles set to Hub, then back to Default; global styles post 303 left empty = Default as before):
+  - Created and kept as test content: pages "Hub home (test)" /hub-home/ (331), "Where to buy GTA VI" /where-to-buy/ (332), "GTA VI PC release" /pc-release/ (333), "Games like GTA VI" /games-like-gta-vi/ (334), all on "Hub page"; category "GTA VI guides" (40); posts 335–337 "(test)" on "Hub guide" (335 has the guide starter). Delete them when no longer needed.
+  - Every page: one h1, no duplicate ids, no broken images, no horizontal scroll at 1280 and 390px, all <section>s labelled, hub.css loaded; editor: no invalid blocks in any page, post, template or new pattern.
+  - Guide: "On this page" renders as <nav aria-label="On this page">, all 4 anchors resolve; related guides show the 2 other posts of the category (current post left out); author box shown.
+  - Fixed after the check: (1) byline showed "Updated" with no date when the post was never edited after publishing (core prints nothing then) — appcave_render_hub_byline_date() now falls back to the published date without the label; (2) "By" and the author name wrapped onto two lines — content is flex: none; (3) guide body had no gap between blocks (a hub.css margin reset beat the layout's 28px block gap) — reset removed; App table keeps a 28px top margin; (4) page-title lede sat 8px in from the h1 (constrained layout centres a narrower child with !important auto margins; pre-existing from H3) — lede now full width with end padding to 62ch.
+  - Not checked (no tools for it here): axe, colour contrast numbers, keyboard walk-through. These belong to H5.
+- Still pending, by the user: composer lint re-run, npm test re-run, git commit and push (the session cannot type in a terminal).
 - Not done in H4 (H5): Playwright tests for the Hub pages and guide, axe on them, npm run pot, readme changelog, contrast.js pair "accent on accent tint", screenshots, version 1.1.0, zips.
 
 ## Open issues

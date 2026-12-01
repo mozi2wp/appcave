@@ -1125,6 +1125,16 @@ p.appcave-hub-buybox__meta {
 	padding-block: 32px 80px;
 }
 
+/*
+ * Page title lede: the constrained layout centres any child narrower than the
+ * content width (auto margins, !important), so the 62ch limit is made with
+ * end padding instead, keeping the lede flush with the h1.
+ */
+.appcave-hub-title > p.is-style-lede {
+	max-width: none;
+	padding-inline-end: max(0px, 100% - 62ch);
+}
+
 /* ── Single guide: "Hub guide" template (Hub-Guide) ─────────── */
 /* Template sections sit flush; each sets its own padding. */
 .appcave-hub-guide-main > *,
@@ -1184,7 +1194,7 @@ h1.appcave-hub-guide-head__title {
 
 .appcave-hub-byline__author .wp-block-post-author__content {
 	display: flex;
-	flex-wrap: wrap;
+	flex: none;
 	gap: 4px;
 }
 
@@ -1262,11 +1272,6 @@ h1.appcave-hub-guide-head__title {
 	min-width: 0;
 }
 
-.appcave-hub-guide-body > *,
-.appcave-hub-guide-faq > * {
-	margin-block: 0;
-}
-
 .wp-block-group.appcave-hub-toc {
 	padding: 20px;
 	font-size: 16px;
@@ -1294,6 +1299,11 @@ ul.wp-block-list.appcave-hub-toc__list a {
 
 ul.wp-block-list.appcave-hub-toc__list a:hover {
 	text-decoration: underline;
+}
+
+/* table.css zeroes the App table's margin; keep the body's 28px gap. */
+.appcave-hub-guide-body > .wp-block-table.appcave-hub-guide-table {
+	margin-block-start: 28px;
 }
 
 .wp-block-table.appcave-hub-guide-table table {

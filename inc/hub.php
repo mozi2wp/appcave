@@ -496,5 +496,5 @@ function appcave_hub_page_title( $a ) {
 	<!-- /wp:paragraph -->
 </section>
 <!-- /wp:group -->
-<?php
+	<?php
 }

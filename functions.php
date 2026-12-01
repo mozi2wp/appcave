@@ -903,6 +903,31 @@ function appcave_render_hub_toc( $block_content, $block ) {
 add_filter( 'render_block_core/group', 'appcave_render_hub_toc', 10, 2 );
 
 /**
+ * Hub guide byline (pattern appcave/hub-guide-head): "Updated [date]" shows the
+ * last-modified date, which core leaves empty while the post was never edited
+ * after publishing. Then the published date is shown, without the label.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_render_hub_byline_date( $block_content, $block ) {
+	if ( ! appcave_block_has_class( $block, 'appcave-hub-byline__updated' ) || false !== strpos( $block_content, '<time' ) ) {
+		return $block_content;
+	}
+	$post_id = get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+	return sprintf(
+		'<div class="wp-block-post-date appcave-hub-byline__updated"><time datetime="%1$s">%2$s</time></div>',
+		esc_attr( (string) get_the_date( 'c', $post_id ) ),
+		esc_html( (string) get_the_date( '', $post_id ) )
+	);
+}
+add_filter( 'render_block_core/group', 'appcave_render_hub_byline_date', 10, 2 );
+
+/**
  * Hub related guides (pattern appcave/hub-related): posts from the current
  * post's categories, without the current post. The Query block carries the
  * flag "appcaveRelated" in its query attribute.
