@@ -12,7 +12,8 @@
     "minify": "node tools/minify.js",
     "pot": "php tools/make-pot.php . appcave languages/appcave.pot \"AppCave\" && php tools/make-pot.php ../../plugins/appcave-kit appcave-kit ../../plugins/appcave-kit/languages/appcave-kit.pot \"AppCave Kit\"",
     "zip": "node tools/minify.js --check && node tools/build-zip.js",
-    "screenshot": "playwright test tests/screenshot.spec.js"
+    "screenshot": "playwright test tests/screenshot.spec.js",
+    "kit-shots": "playwright test tests/kit-shots.spec.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4",
