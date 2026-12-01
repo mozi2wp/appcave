@@ -1,7 +1,7 @@
 # Progress notes
 
 ## Current state
-- Phase: H3 (Hub sections) built 2026-12-01 in a cloud session without the user's shell (no git, composer, npm test or WordPress). Pending, by the user: commit, composer lint, npm test, editor validity and browser check of the 22 Hub patterns (see "How to finish H3"). After that: H4 (Hub full pages), waits for the user's OK.
+- Phase: H4 (Hub full pages) built 2026-12-01 in a cloud session without the user's shell (no git, composer, npm test or WordPress). The user asked to proceed with H4 on 2026-12-01 (H3 test run above). Pending, by the user: commit, composer lint, npm test, editor and browser check of the new pages (see "How to finish H4"). After that: H5 (Hub hardening), waits for the user's OK.
 - 1.0.0 submission is on hold until the Hub look (H0–H5) is finished; the release becomes 1.1.0 (user decision 2026-11-28). The Phase 8 manual checks below still apply and get redone in H5.
 - Before submitting (user, manual): optional site title "Kitebox" + new screenshot + npm run zip; Lighthouse, Rich Results Test, theme unit test data, Arabic RTL; name check on wordpress.org; find the source of the extra JSON-LD/meta description on the local site.
 
@@ -497,6 +497,41 @@ Source canvas: https://claude.ai/artifact/JTXvQxYjrtKBChwz5XD43t ("GTA VI Hub").
 - npm test: 80 passed, 1 skipped, 2 timeouts (frame.spec.js and landing.spec.js, light, front page, 6 workers). Same kind as the H2 run; the front page has no Hub section, and the size report shows hub.css is not loaded there. Re-run those two with --workers=1.
 - Not done in H3 (H5): Playwright tests for the Hub pages, npm run pot, readme changelog, contrast.js pair "accent on accent tint".
 - Size: hub.min.css is about 24 KB, loaded only on pages with Hub sections.
+
+## H4 notes (2026-12-01)
+- Sources: design/Hub-Main, Hub-Buy, Hub-PC, Hub-Similar, Hub-Guide (.dc.html), read in full.
+- Done in a cloud session that could read and write the theme folder but not run the user's shell. Checked here: php -l on every changed PHP file; every new pattern and both templates rendered with WordPress stubs and checked for balanced block comments, valid JSON attributes and well-formed HTML; hub-page-title renders byte for byte as before the refactor; npm run minify (reproduced the existing hub.min.css first); a static preview of the Hub guide template in headless Chrome (Hub tokens, dark and light, 1280 and 390px).
+
+### What was added
+- Full-page patterns (categories Pages + Hub, starter content for new pages): landing-hub ("Landing page: Hub (Sunset Wire)": hero, facts, editions, PC teaser, guides, games teaser, FAQ), where-to-buy-hub (page title, store tabs, edition comparison, tips), release-tracker-hub (tracker hero, known/unknown, history, specs, PC stores, log), games-like-hub (title with Similar copy, filterable games grid, CTA band). All assemble the H3 section patterns.
+- inc/hub.php: appcave_hub_page_title() (breadcrumbs, h1, lede, meta). hub-page-title.php now calls it (output unchanged); games-like-hub uses it with the Similar page copy.
+- templates/page-hub.html, custom template "Hub page" (pages): Hub header and footer, no page title (the patterns bring their own h1).
+- templates/hub-guide.html, custom template "Hub guide" (posts): Hub header; patterns hub-guide-head (breadcrumbs, category, h1, excerpt as the one-line answer, byline with avatar, author, last updated, reading time, 21:9 featured image), post content at 976px (= design 1040px wrap), author box (hub-author), comments, hub-related; Hub footer.
+- patterns/guide-hub.php ("Guide article: Hub", starter content for posts): "On this page" box beside the body (quick answer, three sections with buy box, steps and table, FAQ). The box is a Group rendered as <nav aria-label="On this page"> (appcave_render_hub_toc).
+- patterns/hub-guide-head.php and hub-related.php: template pieces, Inserter: no. Related guides = 3 posts from the current post's categories, current post left out (query flag "appcaveRelated", filter appcave_related_guides_query on query_loop_block_query_vars).
+- theme.json customTemplates: page-hub, hub-guide.
+- hub.css (+ .min): guide header, byline, body type (18px / 1.75, muted copy, 38px h2), TOC layout (flex 1 1 220px / 999 1 560px as in the design), guide table, FAQ, author/comments spacing, related cards (64px band). Guide h1 clamp(42px, 5.5vw, 68px). Sub-page h1 sizes (Buy/Similar 76px, PC 84px) were already in H3.
+
+### Decisions taken in H4
+- Full-page pattern slugs: landing-hub, where-to-buy-hub, release-tracker-hub, games-like-hub (same "<page>-<look>" form as landing-game). Template slug "hub-guide" (not single-hub-guide, which the hierarchy could read as a post type "hub").
+- Guide byline strings ("By", "Updated") live in a PHP pattern so they are translatable; templates hold no text.
+- Reading time: core Time to Read block (in core since 6.9, checked 2026-12-01). It prints "N minutes", not the design's "[N] min read".
+
+### Deviations from the design (and why)
+- Front page: front-page.html wins over any page template in the WordPress hierarchy, so "Hub page" does not apply to the static front page. For a Hub home: Site Editor > Templates > Front Page > replace the header and footer with "Header (Hub)" / "Footer (Hub)", then insert "Landing page: Hub" in the front page.
+- The author box sits under the whole 976px column, not only under the body column: it reads the post author, so it must be in the template, outside the post content where the TOC layout lives.
+- The excerpt is the lede. Without a hand-written excerpt WordPress makes one from the content, which starts with "On this page…"; write an excerpt for each guide.
+- "On this page" links are static anchors (section-one…, guide-faq), as core has no table-of-contents block; keep them in step with the headings' HTML anchors.
+- Guide eyebrow shows the category only (design "[Category] · GTA VI"), so the template does not carry a game name.
+
+### How to finish H4 (CMD, from the theme folder)
+1. git add -A && git commit -m "Hub H4: full pages and guide template"
+2. composer lint
+3. npm test  (Styles on Default; tokens.spec.js expects Utility)
+4. Appearance > Editor > Styles > Hub. Create four pages: Where to buy (slug where-to-buy), PC release (pc-release), Games like GTA VI (games-like-gta-vi), and a test home page. Give each the "Hub page" template and pick its starter pattern (or insert the full-page pattern from Patterns > Pages). No "unexpected content" warning expected.
+5. A post: set the template to "Hub guide", insert "Guide article: Hub", add an excerpt, a category and a featured image; publish two more posts in the same category to see Related guides. Check the On this page links, 390 and 1280px, light and dark, and the heading outline (one h1).
+6. Set Styles back to Default.
+- Not done in H4 (H5): Playwright tests for the Hub pages and guide, axe on them, npm run pot, readme changelog, contrast.js pair "accent on accent tint", screenshots, version 1.1.0, zips.
 
 ## Open issues
 - Newsletter: which service to connect (plugin phase or a form plugin) is still open; the theme pattern only provides the slot.

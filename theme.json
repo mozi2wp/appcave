@@ -353,6 +353,8 @@
 	],
 	"customTemplates": [
 		{ "name": "page-no-title", "title": "Page without title", "postTypes": [ "page" ] },
-		{ "name": "page-download", "title": "Download page", "postTypes": [ "page" ] }
+		{ "name": "page-download", "title": "Download page", "postTypes": [ "page" ] },
+		{ "name": "page-hub", "title": "Hub page", "postTypes": [ "page" ] },
+		{ "name": "hub-guide", "title": "Hub guide", "postTypes": [ "post" ] }
 	]
 }

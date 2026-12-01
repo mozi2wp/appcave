@@ -24,6 +24,8 @@
  * Hub H3 (sections): Hub section builders in inc/hub.php, hub.css (loaded
  * only where a Hub section is), "Platform tabs" style, games-grid filter
  * script and the inline drawn hero scene.
+ * Hub H4 (full pages): "Hub page" and "Hub guide" templates, guide "On this
+ * page" box as a nav landmark, related guides query.
  *
  * @package AppCave
  */
@@ -874,6 +876,55 @@ function appcave_inline_hub_scene( $block_content, $block ) {
 	);
 }
 add_filter( 'render_block_core/image', 'appcave_inline_hub_scene', 10, 2 );
+
+/**
+ * Hub guide "On this page" box (pattern appcave/guide-hub): a Group cannot be
+ * saved as <nav>, so the box is rendered as one, labelled, as in the design.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function appcave_render_hub_toc( $block_content, $block ) {
+	if ( ! appcave_block_has_class( $block, 'appcave-hub-toc' ) ) {
+		return $block_content;
+	}
+	$html = trim( $block_content );
+	if ( 0 !== strpos( $html, '<div' ) || '</div>' !== substr( $html, -6 ) ) {
+		return $block_content;
+	}
+	$html = '<nav' . substr( $html, 4, -6 ) . '</nav>';
+	$tags = new WP_HTML_Tag_Processor( $html );
+	if ( $tags->next_tag( 'nav' ) && null === $tags->get_attribute( 'aria-label' ) ) {
+		$tags->set_attribute( 'aria-label', __( 'On this page', 'appcave' ) );
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/group', 'appcave_render_hub_toc', 10, 2 );
+
+/**
+ * Hub related guides (pattern appcave/hub-related): posts from the current
+ * post's categories, without the current post. The Query block carries the
+ * flag "appcaveRelated" in its query attribute.
+ *
+ * @param array    $query Query vars.
+ * @param WP_Block $block Post Template block.
+ * @return array
+ */
+function appcave_related_guides_query( $query, $block ) {
+	if ( empty( $block->context['query']['appcaveRelated'] ) || ! is_singular( 'post' ) ) {
+		return $query;
+	}
+	$post_id                      = get_queried_object_id();
+	$query['post__not_in']        = array_merge( isset( $query['post__not_in'] ) ? (array) $query['post__not_in'] : array(), array( $post_id ) );
+	$query['ignore_sticky_posts'] = true;
+	$categories                   = wp_get_post_categories( $post_id );
+	if ( ! empty( $categories ) ) {
+		$query['category__in'] = $categories;
+	}
+	return $query;
+}
+add_filter( 'query_loop_block_query_vars', 'appcave_related_guides_query', 10, 2 );
 
 /**
  * Core Tabs: give WordPress the tabs' derived state on the server, so the page

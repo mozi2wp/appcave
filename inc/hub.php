@@ -465,3 +465,36 @@ function appcave_hub_games( $a ) {
 	<?php
 	appcave_section_close();
 }
+
+/**
+ * Hub page title: breadcrumbs, h1 with an accent word, lede and a mono meta
+ * line (design/Hub-Buy and Hub-Similar title section). Used by the
+ * "Hub: page title" pattern and the Hub full-page patterns.
+ *
+ * @param array $a Arguments, listed below.
+ *
+ *     - string $title_html h1 content, already escaped (text with appcave_hub_mark()).
+ *     - string $lede       Lede paragraph.
+ *     - string $meta       "Updated [date] · …" line.
+ */
+function appcave_hub_page_title( $a ) {
+	?>
+<!-- wp:group {"tagName":"section","align":"full","className":"appcave-hub-title","style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull appcave-hub-title">
+	<!-- wp:breadcrumbs /-->
+
+	<!-- wp:heading {"level":1} -->
+	<h1 class="wp-block-heading" id="page-title"><?php echo $a['title_html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the caller (esc_html() / appcave_hub_mark()). ?></h1>
+	<!-- /wp:heading -->
+
+	<!-- wp:paragraph {"className":"is-style-lede"} -->
+	<p class="is-style-lede"><?php echo esc_html( $a['lede'] ); ?></p>
+	<!-- /wp:paragraph -->
+
+	<!-- wp:paragraph {"className":"appcave-hub-meta"} -->
+	<p class="appcave-hub-meta"><?php echo esc_html( $a['meta'] ); ?></p>
+	<!-- /wp:paragraph -->
+</section>
+<!-- /wp:group -->
+<?php
+}

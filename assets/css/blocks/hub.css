@@ -43,7 +43,8 @@ p.appcave-hub-more {
 }
 
 p.appcave-hub-more a,
-.appcave-hub-title .wp-block-breadcrumbs a {
+.appcave-hub-title .wp-block-breadcrumbs a,
+.appcave-hub-guide-head .wp-block-breadcrumbs a {
 	color: var(--wp--preset--color--accent-3);
 	font-weight: 700;
 	text-decoration: none;
@@ -56,7 +57,8 @@ p.appcave-hub-more a {
 }
 
 p.appcave-hub-more a:hover,
-.appcave-hub-title .wp-block-breadcrumbs a:hover {
+.appcave-hub-title .wp-block-breadcrumbs a:hover,
+.appcave-hub-guide-head .wp-block-breadcrumbs a:hover {
 	text-decoration: underline;
 }
 
@@ -1121,4 +1123,229 @@ p.appcave-hub-buybox__meta {
 
 .wp-block-group.appcave-section.appcave-hub-games--full {
 	padding-block: 32px 80px;
+}
+
+/* ── Single guide: "Hub guide" template (Hub-Guide) ─────────── */
+/* Template sections sit flush; each sets its own padding. */
+.appcave-hub-guide-main > *,
+.appcave-hub-guide-article > * {
+	margin-block: 0;
+}
+
+.wp-block-group.appcave-hub-guide-head {
+	padding-block: 24px 36px; /* design 40px, less the 44px breadcrumb row */
+	border-bottom: 1px solid var(--wp--preset--color--hairline);
+}
+
+.wp-block-group.appcave-hub-guide-head > * {
+	margin-block: 0;
+}
+
+.wp-block-group.appcave-hub-guide-head > * + * {
+	margin-block-start: 16px;
+}
+
+.wp-block-group.appcave-hub-guide-head > .wp-block-breadcrumbs + * {
+	margin-block-start: 4px;
+}
+
+h1.appcave-hub-guide-head__title {
+	font-size: clamp(42px, 5.5vw, 68px);
+}
+
+.wp-block-post-excerpt.appcave-hub-guide-head__lede {
+	color: var(--wp--preset--color--muted);
+	font-size: 19px;
+}
+
+/* Width on the paragraph: the block itself keeps the layout's auto margins. */
+.wp-block-post-excerpt.appcave-hub-guide-head__lede p {
+	max-width: 64ch;
+	margin: 0;
+}
+
+/* Byline: avatar · By author · Updated date · reading time. */
+.wp-block-group.appcave-hub-byline {
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+}
+
+.wp-block-group.appcave-hub-byline > *,
+.appcave-hub-byline p {
+	margin: 0;
+}
+
+.wp-block-avatar.appcave-hub-byline__avatar img {
+	display: block;
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: 50%;
+	background: var(--wp--preset--color--surface-2);
+}
+
+.appcave-hub-byline__author .wp-block-post-author__content {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.appcave-hub-byline__author .wp-block-post-author__byline {
+	margin: 0;
+	font-size: inherit;
+}
+
+.appcave-hub-byline__author .wp-block-post-author__name {
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
+	font-weight: 700;
+}
+
+.appcave-hub-byline__updated::before,
+.appcave-hub-byline__time::before {
+	content: "·";
+	content: "·" / "";
+	margin-inline-end: 8px;
+}
+
+.wp-block-post-featured-image.appcave-hub-guide-head__image {
+	margin-block-start: 28px;
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: 22px;
+	background: var(--wp--preset--color--surface-2);
+}
+
+.wp-block-post-featured-image.appcave-hub-guide-head__image img {
+	display: block;
+}
+
+/* Body: 18px / 1.75, body copy muted, section headings 38px (design). */
+.wp-block-post-content.appcave-hub-guide-content {
+	padding-block: 40px 0;
+	font-size: 18px;
+	line-height: 1.75;
+}
+
+.appcave-hub-guide-content > p,
+.appcave-hub-guide-content > .wp-block-list,
+.appcave-hub-guide-body > p,
+.appcave-hub-guide-body > .wp-block-list {
+	color: var(--wp--preset--color--muted);
+}
+
+.appcave-hub-guide-content > .wp-block-list,
+.appcave-hub-guide-body > .wp-block-list {
+	padding-inline-start: 24px;
+}
+
+.appcave-hub-guide-content > .wp-block-list > li + li,
+.appcave-hub-guide-body > .wp-block-list > li + li {
+	margin-block-start: 8px;
+}
+
+.appcave-hub-guide-content > h2.wp-block-heading,
+.appcave-hub-guide-body > h2.wp-block-heading,
+.appcave-hub-guide-faq > h2.wp-block-heading {
+	font-size: clamp(30px, 4vw, 38px);
+}
+
+/* Starter layout: "On this page" box beside the body, stacked when narrow. */
+.wp-block-group.appcave-hub-guide-layout {
+	align-items: flex-start;
+}
+
+.wp-block-group.appcave-hub-guide-layout > .appcave-hub-toc {
+	flex: 1 1 220px;
+}
+
+.wp-block-group.appcave-hub-guide-layout > .appcave-hub-guide-body {
+	flex: 999 1 560px;
+	min-width: 0;
+}
+
+.appcave-hub-guide-body > *,
+.appcave-hub-guide-faq > * {
+	margin-block: 0;
+}
+
+.wp-block-group.appcave-hub-toc {
+	padding: 20px;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.wp-block-group.appcave-hub-toc > * {
+	margin-block: 0;
+}
+
+ul.wp-block-list.appcave-hub-toc__list {
+	margin-block-start: 6px;
+	padding: 0;
+	list-style: none;
+}
+
+ul.wp-block-list.appcave-hub-toc__list a {
+	display: flex;
+	align-items: center;
+	min-height: 36px;
+	color: var(--wp--preset--color--accent-3);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+ul.wp-block-list.appcave-hub-toc__list a:hover {
+	text-decoration: underline;
+}
+
+.wp-block-table.appcave-hub-guide-table table {
+	min-width: 480px;
+	font-size: 16px;
+}
+
+.wp-block-table.appcave-hub-guide-table thead th {
+	color: var(--wp--preset--color--muted);
+	font: 600 12px/1 var(--wp--preset--font-family--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.appcave-hub-guide-faq .wp-block-details.is-style-accordion > summary {
+	font-family: var(--wp--preset--font-family--body);
+	font-size: inherit;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.appcave-hub-guide-faq .wp-block-details.is-style-accordion p {
+	color: var(--wp--preset--color--muted);
+}
+
+/* Author box and comments under the body. */
+.wp-block-group.appcave-hub-guide-foot {
+	padding-block: 28px 72px;
+}
+
+.wp-block-group.appcave-hub-guide-comments:has(.wp-block-comments > *) {
+	padding-block-end: 72px;
+}
+
+/* Related guides: text-only cards (category + title). */
+.wp-block-group.appcave-section.appcave-hub-related {
+	padding-block: 64px;
+}
+
+.wp-block-group.appcave-hub-related > * {
+	margin-block: 0;
+}
+
+.wp-block-group.appcave-hub-related > * + * {
+	margin-block-start: 24px;
+}
+
+.wp-block-group.appcave-hub-guide--text .appcave-hub-guide__body {
+	padding: 22px;
+}
+
+.wp-block-group.appcave-hub-guide--text .wp-block-post-title {
+	font-size: 19px;
 }
